@@ -1,0 +1,202 @@
+# 幕间 Interlude
+
+> 一句话，生成一出能玩的戏。
+
+**Vibe Coding 挑战赛 · 个人赛道 · 方向 10（智能游戏原型与交互式叙事工坊）**
+
+在线试玩：**<https://mujian.lokumi.cloud>** · 断网也能演的种子模式：<https://mujian.lokumi.cloud/?demo=1>
+
+输入一句前提，模型化身一个小剧组——读本、选角、分幕、写戏。你每做一个选择，下一幕按你的选择和状态**现场生成**；舞台用纸剧场风格的 SVG 实时布景，导演视图同步展示角色、状态与每一次生成的轨迹。三分钟玩完一部三幕短剧，带走一张 1080×1440 的结局海报。
+
+| 首页 | 排练 | 舞台 |
+|---|---|---|
+| ![首页](docs/assets/screenshots/01-home.png) | ![排练](docs/assets/screenshots/02-rehearsal.png) | ![舞台](docs/assets/screenshots/03-stage.png) |
+| **门控（火漆印解锁）** | **结局页** | **导出的结局海报** |
+| ![门控](docs/assets/screenshots/04-gate.png) | ![结局](docs/assets/screenshots/05-ending.png) | ![海报](docs/assets/screenshots/05-ending-poster.png) |
+
+> 全部截图来自 `dist/` 构建产物 + 本地假 LLM（不调用外部模型），无控制台报错；原图在 [`docs/assets/screenshots/`](docs/assets/screenshots/)。
+
+## 它是什么
+
+AI 已经会写故事，但写出来的是「文章」，不是「作品」。幕间把 LLM 变成一个小剧组，输出的不是一段文字，而是一个**可玩的状态机**：
+
+- **渐进式生成**：全剧固定三幕。第一幕开演前只写读本 / 选角 / 分幕 / 第一幕，之后每一幕都在玩家选完之后才请求生成（请求里带着此前所有选择与状态），不是从预置分支里挑。
+- **状态驱动**：信任 `trust` / 压力 `pressure` / 真相 `truth` 三个隐藏值（0–100，初始 50）决定门控选项与结局。门控选项只在状态达标后出现（第二幕信任 ≥ 62、第三幕真相 ≥ 68），带火漆印「解锁」。
+- **纸剧场渲染**：模型只输出 `SceneSpec`（地点 / 时间 / 调色板 / 道具 / 氛围），前端用分层 SVG 确定性渲染——不发一次生图请求，风格统一、零等待、刷新不跳变。5 套角色剪影各有**正面 / 背面两版**：说话人正面朝向观众（带五官与衣服正面线稿），其余角色背对观众（后脑、背缝、后领）。
+- **双视图**：舞台负责好看；导演视图（`D` 键或「导演」按钮）展示结构图、角色秘密、状态条与每次生成的耗时 / 模型 / 原始输出摘要，负责可信。
+- **永远演得完**：模型坏 JSON 自动修复一次；失败 / 超时重试后降级到内置种子剧本；断网直接进入种子演示（`?demo=1`），零网络完整演完三幕并导出海报；刷新可从 localStorage 恢复上一场。
+- **两套皮肤**：纸剧场 `theatre`（默认）与旧报纸 `newspaper`（报头外框、纸面舞台、翻页转场），以及 375px 移动端适配。
+- **结局海报**：结局由状态判定原型、模型写收束；`html-to-image` 导出 1080×1440 PNG。
+
+## 五部内置种子剧本
+
+种子是预写的完整剧作（Zod `SeedFile` 严格校验），共用同一数值骨架：穷举 17 条合法路径，四结局可达 3 / 4 / 3 / 7。
+
+| 文件 | id · 片名 · 类型 | 一句前提 | 人物（角色） | 三幕 | 四结局（原型） |
+|---|---|---|---|---|---|
+| `night-piano.json` | `seed-night-piano` ·《夜半琴声》· 校园心理 | 保研公示前夜，我的申请表被撕碎了，而深夜的天台传来琴声。 | 周野（镜像）、陈望（对手）、秦姨（见证者） | 夜半琴声 → 白天的表格 → 公示前夜 | 雨停之前（崩解）· 把话说出口（坦白）· 未寄出的信（未寄出的信）· 余温（余温） |
+| `bus.json` | `seed-bus` ·《最后一班校车》· 校园悬疑 | 末班校车在雨里抛锚，车上多了一个不该出现的人。 | 苏禾（见证者）、林遥（镜像）、老许（引路人） | 末班车 → 雨里的名单 → 终点站 | 车门之外（崩解）· 到站之前（坦白）· 半张车票（未寄出的信）· 照常回家（余温） |
+| `desk.json` | `seed-desk` ·《第七个工位》· 职场 | 入职第一天，我发现工位上坐着另一个「我」。 | 沈默（镜像）、唐洁（对手）、姜博（引路人） | 第七个工位 → 周报 → 转正表 | 凌晨三点（崩解）· 两个名字（坦白）· 草稿箱（未寄出的信）· 照常打卡（余温） |
+| `zero.json` | `seed-zero` ·《零点协议》· 科幻 | 零点前七分钟，主控室收到一条最高权限指令——签发人，是我三年前亲手除名的搭档。 | 陆沉（镜像 · tall）、程砚（对手 · sharp）、韩震（引路人 · sturdy） | 零点前 → 离线签名 → 零点 | 静默重启（崩解）· 零点之后（坦白）· 离线日志（未寄出的信）· 照常值守（余温） |
+| `overtime.json` | `seed-overtime` ·《加时赛》· 成长 | 总决赛决胜局开始前，官方通知我们：队里有人收了钱，要输掉这一局。 | 江野（镜像 · tall）、裴锐（对手 · sharp）、秦川（引路人 · sturdy） | 决胜局前 → 录音 → 登台 | 退赛声明（崩解）· 一起上场（坦白）· 未交的声明（未寄出的信）· 明年再来（余温） |
+
+- 所有种子均为男性向剧本，**不带 `contentNote`**（不含内容提示）；《夜半琴声》保留校园心理题材的引导提示。
+- 选择入口：`?demo=1&seed=zero` / `overtime` / `bus` / `desk` / `piano`（也接受完整种子 id）；首页「设置 → 演示模式」列出全部五部；断网开演与降级时按 `brief.genre` 精确匹配或按前提关键词挑选（科幻 / 零点 / 主控 → 零点协议；决赛 / 战队 / 电竞 / 加时赛 → 加时赛）。
+- 种子用字全部包含在 `public/fonts/` 的三份 woff2 子集内（思源宋体 600 / 700、霞鹜文楷 400）。
+
+## 快速开始
+
+要求：Node ≥ 20（开发使用 24）、pnpm ≥ 9。
+
+```bash
+pnpm install
+cp .env.example .env    # 填入你自己的模型网关配置；不要提交 .env
+pnpm dev                # vite: http://localhost:5173 + API: http://localhost:8787（vite 代理 /api）
+```
+
+打开 <http://localhost:5173>，写下任意一句前提，点「开演」。不想配置模型也可以直接演示：
+
+- <http://localhost:5173/?demo=1>（《夜半琴声》，零网络）
+- <http://localhost:5173/?demo=1&seed=zero> / `?demo=1&seed=overtime`
+
+### 环境变量（`.env`）
+
+| 变量 | 必填 | 默认 | 说明 |
+|---|---|---|---|
+| `LLM_BASE_URL` | 否 | `https://api.deepseek.com/v1` | OpenAI 兼容网关的 base URL |
+| `LLM_API_KEY` | 生产必填 | — | 仅存服务端；不进入前端 bundle，不写日志 |
+| `LLM_MODEL` | 否 | `deepseek-chat` | 模型名（透传给网关） |
+| `PORT` | 否 | `8787` | 服务端口 |
+| `DEMO_MODE` | 否 | `0` | `1` 时 `/api/config` 告知前端处于演示模式（不请求模型） |
+| `RATE_LIMIT_PER_10MIN` | 否 | `30` | 每 IP 每 10 分钟生成请求上限 |
+| `HOST` | 否 | 全部网卡 | 监听地址；线上实例用 `127.0.0.1` |
+| `TLS_CERT_PATH` / `TLS_KEY_PATH` | 否 | — | 两者同时配置时 Node 直接起 HTTPS（否则走 HTTP + 反代 / 隧道终止 TLS） |
+
+浏览器里也可以在「设置」中临时填自己的模型 Key（只存本地 `localStorage`，经 `x-llm-key` 头透传，服务端不落盘）。服务端只记录 `{stage, ms, attempts, ok}`，不记录故事正文与 Key。
+
+### 生产构建
+
+```bash
+pnpm build              # tsc --noEmit && vite build → dist/
+pnpm start              # tsx server/index.ts：同源托管 dist/ + /api（默认 8787）
+```
+
+## 脚本
+
+| 命令 | 作用 |
+|---|---|
+| `pnpm dev` | 并行启动 Vite 前端与 Hono API（热更新） |
+| `pnpm dev:web` / `pnpm dev:server` | 单独启动任一端 |
+| `pnpm build` | 类型检查 + 构建 `dist/` |
+| `pnpm start` | 生产单进程（静态托管 + `/api`） |
+| `pnpm typecheck` | `tsc --noEmit`（TS strict） |
+| `pnpm test` | Vitest：33 个文件 / 381 项（单元 + 组件 SSR + 真实 HTTP/SSE E2E） |
+| `pnpm check:bundle` | 首屏 JS gzip 预算 300 kB、导演视图独立懒加载、五部种子已打包 |
+| `pnpm smoke [baseUrl] [--llm]` | 只读健康检查 7 项；加 `--llm` 再按顺序调用五个生成端点（消耗模型额度） |
+| `pnpm verify` | `typecheck → test → build → check:bundle` |
+| `pnpm m1` | M1 验收：一条命令用真实模型生成完整故事（需配置 `.env`，会消耗额度） |
+
+## 架构
+
+```mermaid
+flowchart LR
+  subgraph Browser["浏览器（React 18 + Zustand）"]
+    UI["React UI<br/>home / rehearsal / stage / interlude / ending"]
+    ST["Zustand Store<br/>story · runtime · ui · net"]
+    SVG["Scene Renderer<br/>SceneSpec → 分层 SVG 纸剧场"]
+    DIR["Director Overlay<br/>（懒加载 chunk）"]
+    LS[("localStorage<br/>interlude.session.v1")]
+  end
+  subgraph Node["Node 进程（Hono，无状态）"]
+    API["/api/story/*<br/>brief · cast · outline · act · ending"]
+    VAL["zod 校验 + 一次修复<br/>（SSE：stage / delta / done / error）"]
+    PR["Prompt Builder"]
+  end
+  LLM["LLM Provider<br/>OpenAI 兼容协议"]
+
+  UI -->|"POST（SSE）"| API
+  API --> PR --> LLM
+  LLM --> VAL --> API
+  API --> ST
+  ST <--> LS
+  ST --> SVG
+  ST --> DIR
+```
+
+- 服务端不存故事、不存会话：每次 `act` / `ending` 请求都由客户端携带此前全部 `state` 与 `path`；刷新后从 localStorage 恢复并继续请求。
+- 五阶段管线：`brief`（读本）→ `cast`（选角：3 个角色，含欲望 / 秘密 / 声线）→ `outline`（分幕：三幕目标 + 结局骨架）→ `act`（第一幕）；每次选择后 `act {index: 2|3}` → 最终 `ending`（服务端先按状态判定结局原型，模型只写收束，原型与写好的结局不一致时回退内置模板）。
+- 数值规则：结局判定顺序 `崩解（pressure ≥ 75）→ 坦白（trust ≥ 65 且 truth ≥ 60）→ 未寄出的信（truth ≥ 65）→ 余温`；三幕共用同一数值骨架，绑定 `outline.endings` 顺序。
+
+### 目录结构（节选）
+
+```
+mujian/
+├─ docs/                    # 设计文档（见下方索引）与截图 docs/assets/screenshots/
+├─ public/                  # 字体子集（OFL）、纸纹、全息结局卡图集、holo
+├─ shared/                  # 前后端共用：schema.ts（zod）、constants.ts
+├─ server/                  # Hono：app.ts / index.ts、routes/story.ts、llm/{client,prompts,parse,validate,repair}.ts、lib/{env,rateLimit,logger}.ts
+├─ src/
+│  ├─ App.tsx               # 阶段路由：home / rehearsal / stage / interlude / ending
+│  ├─ store/useStoryStore.ts
+│  ├─ engine/               # state.ts（状态/门控）、endings.ts、validate.ts、graph.ts（simulatePaths）
+│  ├─ net/                  # client.ts / sse.ts / pipeline.ts
+│  ├─ lib/                  # seed.ts、params.ts、poster.ts、session.ts、settings.ts、trace.ts、copy.ts…
+│  ├─ render/               # 分层 SVG 纸剧场：Scene.tsx、silhouettes.ts（正/背面 5 套）、layout.ts、palette.ts、presets/（10 地点）、props/（20 道具）、layers/
+│  ├─ components/           # home / rehearsal / stage / ending / director / shared
+│  ├─ data/seeds/           # 五部种子：night-piano / bus / desk / zero / overtime
+│  └─ styles/               # tokens.css / global.css（theatre 与 newspaper 两套）
+├─ scripts/                 # check-bundle.mjs、smoke.ts、m1.ts
+├─ tests/                   # Vitest：单元 / 组件 / E2E（e2e-d9.test.ts 为真实 HTTP/SSE + 假 OpenAI）
+├─ deploy/                  # Caddyfile、mujian.service、cloudflared.yml、start-online.ps1
+├─ Dockerfile
+└─ package.json
+```
+
+## 测试与质量
+
+- `pnpm verify` 全绿：**33 个测试文件 / 381 项测试**；`pnpm build` 产出 `dist/assets/index-*.js` 首屏 gzip **127.31 kB**（预算 300 kB），首屏 CSS gzip 15.37 kB，`DirectorOverlay-*.js` 为独立懒加载 chunk（gzip 3.68 kB），五部种子全部打包。
+- 测试覆盖：状态 / 门控 / 结局判定、`simulatePaths` 穷举（17 条路径、四结局 3 / 4 / 3 / 7）、zod 校验与修复、SSE 解析、真实 HTTP/SSE 四条路径 E2E、慢网限速、幕间断网降级、刷新恢复、导演视图、两套皮肤、375px 移动端断点渲染、五部种子校验、角色正 / 背面剪影与 `data-facing`、场景节点数 < 300、海报导出逻辑等。
+- 浏览器验收（D10，Edge headless + 本地假 LLM + 真实 Hono 托管 `dist/`）：从首页开演一路玩到《把话说出口》结局并真实点击「保存海报」导出 1080×1440 PNG；《零点协议》《加时赛》第一幕对白逐拍校验「说话人 1 个正面 + 配角 2 个背面 + 仅 1 个五官路径」；全程控制台 0 error / 0 exception。
+- 线上冒烟：`pnpm smoke https://mujian.lokumi.cloud` 7 项只读检查通过（`/api/health`、`/api/config` 不泄露、首页、静态资源、SPA 回退、API 404、五端点空体 400）。线上 `--llm` 完整生成未执行（节省模型额度；完整链路已在本地假模型与 E2E 中验证）。
+
+## 渲染：角色正面 / 背面（D10）
+
+- `src/render/silhouettes.ts` 为 5 套剪影（`tall / sharp / soft / small / sturdy`）各维护两套 140×300 造型：
+  - **正面**：`SILHOUETTE_PATHS` + `SILHOUETTE_HIGHLIGHTS` + `SILHOUETTE_DETAILS`（衣领、门襟、纽扣、口袋、裤线等）+ **`SILHOUETTE_FACES`**（眉、眼、鼻、嘴，5 套表情各不相同）。
+  - **背面**：`SILHOUETTE_BACK_PATHS`（后脑发型 / 发髻 / 兜帽、同款衣身背面）+ `SILHOUETTE_BACK_HIGHLIGHTS` + `SILHOUETTE_BACK_DETAILS`（发旋、后领、育克、背缝、后开衩、后袋、袖折、鞋底），**不画五官**。
+- `CharacterLayer` 按 `actor.speaker` 选择：说话人画正面（并输出 `data-facing="front"` 与唯一一条 `.scene__actor-face`），其余角色画背面（`data-facing="back"`）；叙述 / 内心时全部角色背对观众，主角背影 `PLAYER_PATH` 位于前景。结局卡与海报的 `CastRow` 同样使用正面五官版。
+
+## 部署
+
+- 线上实例：**<https://mujian.lokumi.cloud>**（Cloudflare Tunnel `mujian` → 本机 `127.0.0.1:8795` 的生产进程）。启动 / 重启：`deploy/start-online.ps1`（日志在 `%LOCALAPPDATA%\mujian\`）。
+- 任意 VPS / Docker：见 [`docs/14-deployment.md`](docs/14-deployment.md)（`Dockerfile`、`deploy/Caddyfile`、`deploy/mujian.service`、HTTPS 直连与反代两种方式、健康检查与冒烟脚本）。
+- 部署后自检：`pnpm smoke https://<host>`。
+
+## 文档索引
+
+| 文档 | 内容 |
+|---|---|
+| [docs/00-overview.md](docs/00-overview.md) | 定位、问题、方案、差异化、成功标准 |
+| [docs/01-product-spec.md](docs/01-product-spec.md) | 用户旅程、页面、功能需求、验收标准 |
+| [docs/02-architecture.md](docs/02-architecture.md) | 技术选型、目录结构、数据流、部署 |
+| [docs/03-data-model.md](docs/03-data-model.md) | zod Schema、运行时状态、持久化 |
+| [docs/04-narrative-engine.md](docs/04-narrative-engine.md) | 三幕结构、状态数值、门控、结局判定 |
+| [docs/05-generation-prompts.md](docs/05-generation-prompts.md) | 五阶段管线与 prompt、修复与降级 |
+| [docs/06-scene-renderer.md](docs/06-scene-renderer.md) | 纸剧场视觉、SceneSpec → SVG、角色正 / 背面、地点与道具库 |
+| [docs/07-frontend-design.md](docs/07-frontend-design.md) | 组件树、状态机、打字机、双视图 |
+| [docs/08-visual-system.md](docs/08-visual-system.md) | 设计原则、主题 tokens、字体、动效、海报 |
+| [docs/09-api-contract.md](docs/09-api-contract.md) | 端点、SSE 协议、错误码、curl 示例 |
+| [docs/10-demo-pitch.md](docs/10-demo-pitch.md) | 3 分钟逐秒脚本、兜底方案、评审问答、提交材料清单 |
+| [docs/11-roadmap.md](docs/11-roadmap.md) | D1–D10 排期与每日进度 |
+| [docs/12-testing.md](docs/12-testing.md) | 测试分层、E2E、发布清单 |
+| [docs/13-seed-story.md](docs/13-seed-story.md) | 种子剧本（《夜半琴声》全文 + 其余四部摘要） |
+| [docs/14-deployment.md](docs/14-deployment.md) | 单进程部署、HTTPS、健康检查、线上实例 |
+| [docs/15-a4.md](docs/15-a4.md) | 一页 A4 说明（问题、方案、技术、差异化、指标） |
+| [docs/16-teleprompter.md](docs/16-teleprompter.md) | 3 分钟录屏提词卡（开录前清单、逐秒口播、数值说明、兜底与检查） |
+
+## 边界与说明
+
+- 固定三幕、三状态、三个配角、四个结局原型；更长的剧情与自定义角色卡留待 v1.1。
+- 画面全部为确定性 SVG，不调用生图 API；不引入来源不明的素材。
+- 字体：思源宋体 Noto Serif SC（600 / 700）与霞鹜文楷 LXGW WenKai（400）以 woff2 子集随项目打包（OFL 许可，许可文本见 `public/fonts/OFL-*.txt` 与 `docs/08-visual-system.md` §11）；等宽与无衬线小字使用 JetBrains Mono / Inter / 系统字体回落。全息结局卡图集（`public/holo/`、`holo_cards/`）为项目自有。
+- 心理题材种子《夜半琴声》在结局页展示学校心理中心引导提示；其余四部种子与生成剧目不带内容提示。

@@ -1,0 +1,730 @@
+{
+  "version": 1,
+  "story": {
+    "id": "seed-night-piano",
+    "createdAt": 1797000000000,
+    "premise": "保研公示前夜，我的申请表被撕碎了，而深夜的天台传来琴声。",
+    "brief": {
+      "title": "夜半琴声",
+      "logline": "保研公示前夜，你的申请表被撕碎，深夜的天台却传来本该封存的琴声。",
+      "genre": "校园心理",
+      "tone": "克制、悬疑、温柔",
+      "setting": "南方某大学老校区，梅雨季",
+      "protagonist": "你，大三，保研边缘，习惯把求救说成没事",
+      "dramaticQuestion": "申请表是谁撕的？",
+      "themeQuestion": "当努力和求救一样难说出口，你会选哪一种？",
+      "contentNote": "涉及学业压力与心理困境"
+    },
+    "cast": [
+      {
+        "id": "zhouye",
+        "name": "周野",
+        "role": "镜像",
+        "identity": "室友，钢琴十级，从不参加演出",
+        "desire": "守住一个不为人知的承诺",
+        "secret": "每晚去天台，是因为你说过听见琴声才睡得着",
+        "voice": "话少，句子短，常用反问；越认真越轻",
+        "silhouette": "tall",
+        "color": "#6f7d63"
+      },
+      {
+        "id": "chenwang",
+        "name": "陈望",
+        "role": "对手",
+        "identity": "辅导员助理，保研材料经办人",
+        "desire": "让每一份流程都无懈可击",
+        "secret": "早就看出表是你自己撕的，却替你压下了监控申请",
+        "voice": "礼貌、精确，每句话像在念表格；从不提高音量",
+        "silhouette": "sharp",
+        "color": "#8a6a52"
+      },
+      {
+        "id": "qinyi",
+        "name": "秦姨",
+        "role": "见证者",
+        "identity": "宿管，夜班二十年",
+        "desire": "让这栋楼的孩子都平安毕业",
+        "secret": "给周野留了天台钥匙，也知道你半夜不睡",
+        "voice": "絮叨，爱用吃的打比方；说到要紧事反而放轻",
+        "silhouette": "soft",
+        "color": "#9b8574"
+      }
+    ],
+    "outline": {
+      "title": "夜半琴声",
+      "logline": "保研公示前夜，你的申请表被撕碎，深夜的天台却传来本该封存的琴声。",
+      "acts": [
+        {
+          "index": 1,
+          "title": "夜半琴声",
+          "goal": "找到琴声来源，发现纸片",
+          "turn": "弹琴的是周野，他脚边有申请表的一角",
+          "scene": {
+            "theme": "theatre",
+            "palette": "cold",
+            "location": "rooftop",
+            "time": "rain",
+            "props": [
+              "piano",
+              "railing",
+              "rain",
+              "moon"
+            ],
+            "mood": "eerie",
+            "focus": "盖着防尘布的旧钢琴"
+          }
+        },
+        {
+          "index": 2,
+          "title": "白天的表格",
+          "goal": "在截止前补齐材料",
+          "turn": "陈望暗示可以当作没发生，但你要在谎言上签字",
+          "scene": {
+            "theme": "theatre",
+            "palette": "warm",
+            "location": "corridor",
+            "time": "day",
+            "props": [
+              "poster",
+              "clock",
+              "letter",
+              "window"
+            ],
+            "mood": "tense",
+            "focus": "摊开的新申请表"
+          }
+        },
+        {
+          "index": 3,
+          "title": "公示前夜",
+          "goal": "决定说不说",
+          "turn": "周野说出琴声的原因，撕表的人是你自己",
+          "scene": {
+            "theme": "theatre",
+            "palette": "cold",
+            "location": "rooftop",
+            "time": "night",
+            "props": [
+              "piano",
+              "railing",
+              "moon"
+            ],
+            "mood": "calm",
+            "focus": "悬在琴键上的手"
+          }
+        }
+      ],
+      "endings": [
+        {
+          "id": "e_break",
+          "title": "雨停之前",
+          "archetype": "崩解",
+          "rule": [
+            {
+              "key": "pressure",
+              "gte": 75
+            }
+          ],
+          "oneLine": "你在雨里撑不住了，秦姨找到了你。"
+        },
+        {
+          "id": "e_confess",
+          "title": "把话说出口",
+          "archetype": "坦白",
+          "rule": [
+            {
+              "key": "trust",
+              "gte": 65
+            },
+            {
+              "key": "truth",
+              "gte": 60
+            }
+          ],
+          "oneLine": "你说出表是自己撕的，周野陪你去了心理中心。"
+        },
+        {
+          "id": "e_letter",
+          "title": "未寄出的信",
+          "archetype": "未寄出的信",
+          "rule": [
+            {
+              "key": "truth",
+              "gte": 65
+            }
+          ],
+          "oneLine": "你看清了全部，却还没有力气把它交给任何人。"
+        },
+        {
+          "id": "e_ember",
+          "title": "余温",
+          "archetype": "余温",
+          "rule": [],
+          "oneLine": "名单公布，生活继续，琴声还在。"
+        }
+      ]
+    },
+    "acts": [
+      {
+        "id": "act1",
+        "index": 1,
+        "title": "夜半琴声",
+        "goal": "找到琴声来源，发现纸片",
+        "scene": {
+          "theme": "theatre",
+          "palette": "cold",
+          "location": "rooftop",
+          "time": "rain",
+          "props": [
+            "piano",
+            "railing",
+            "rain",
+            "moon"
+          ],
+          "mood": "eerie",
+          "focus": "盖着防尘布的旧钢琴"
+        },
+        "beats": [
+          {
+            "id": "a1b1",
+            "speaker": null,
+            "kind": "narration",
+            "text": "公示前夜，你在打印店门口站了很久。申请表不见了，桌上只剩一圈被水泡开的纸屑。"
+          },
+          {
+            "id": "a1b2",
+            "speaker": null,
+            "kind": "narration",
+            "text": "凌晨一点，雨还没停。你翻来覆去睡不着，直到天台传来琴声——那间琴房三年前就封了。"
+          },
+          {
+            "id": "a1b3",
+            "speaker": null,
+            "kind": "narration",
+            "text": "你披上外套上楼。推开门，雨声里，周野坐在一架盖着防尘布的旧钢琴前。"
+          },
+          {
+            "id": "a1b4",
+            "speaker": "zhouye",
+            "kind": "dialogue",
+            "text": "睡不着？"
+          },
+          {
+            "id": "a1b5",
+            "speaker": null,
+            "kind": "inner",
+            "text": "他没开灯。琴盖落了灰，只有一排琴键是干净的——像有人每晚都来擦。"
+          },
+          {
+            "id": "a1b6",
+            "speaker": "zhouye",
+            "kind": "dialogue",
+            "text": "别站着。坐过来，这首快弹完了。"
+          },
+          {
+            "id": "a1b7",
+            "speaker": null,
+            "kind": "inner",
+            "text": "你走近才发现，他脚边有一角纸片，边缘的锯齿和你桌上那堆一模一样。"
+          },
+          {
+            "id": "a1b8",
+            "speaker": null,
+            "kind": "narration",
+            "text": "琴声停了。他把手从琴键上收回去，像收起一件不该被看见的东西。"
+          }
+        ],
+        "choices": [
+          {
+            "id": "c1a",
+            "text": "你动过我的申请表？",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": -12
+              },
+              {
+                "key": "pressure",
+                "delta": 12
+              }
+            ]
+          },
+          {
+            "id": "c1b",
+            "text": "坐下来，听完这首曲子",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": 12
+              },
+              {
+                "key": "truth",
+                "delta": 8
+              }
+            ]
+          },
+          {
+            "id": "c1c",
+            "text": "拍下琴房和纸片，转身下楼",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": -8
+              },
+              {
+                "key": "truth",
+                "delta": 18
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "act2",
+        "index": 2,
+        "title": "白天的表格",
+        "goal": "在截止前补齐材料",
+        "scene": {
+          "theme": "theatre",
+          "palette": "warm",
+          "location": "corridor",
+          "time": "day",
+          "props": [
+            "poster",
+            "clock",
+            "letter",
+            "window"
+          ],
+          "mood": "tense",
+          "focus": "摊开的新申请表"
+        },
+        "beats": [
+          {
+            "id": "a2b1",
+            "speaker": null,
+            "kind": "narration",
+            "text": "上午十点，行政楼走廊。公示栏旁的倒计时牌翻到最后一页，陈望把一沓材料推到你面前，最上面是一份新的申请表。"
+          },
+          {
+            "id": "a2b2",
+            "speaker": "chenwang",
+            "kind": "dialogue",
+            "text": "原件找不到了？没关系，流程里总有补救的办法。"
+          },
+          {
+            "id": "a2b3",
+            "speaker": null,
+            "kind": "inner",
+            "text": "他的钢笔停在「申请人确认」一栏，墨水洇开一个小点。他记得你几点交表，却没问表是怎么丢的。"
+          },
+          {
+            "id": "a2b4",
+            "speaker": "chenwang",
+            "kind": "dialogue",
+            "text": "监控我帮你问过了。那层楼的摄像头，上周就坏了。流程上，这叫不可抗力。"
+          },
+          {
+            "id": "a2b5",
+            "speaker": null,
+            "kind": "narration",
+            "text": "走廊尽头，周野抱着一摞琴谱站着。像是路过，又像是特意等在这里。他没有看你。"
+          },
+          {
+            "id": "a2b6",
+            "speaker": "zhouye",
+            "kind": "dialogue",
+            "text": "表可以再打一份。人不行。"
+          },
+          {
+            "id": "a2b7",
+            "speaker": null,
+            "kind": "inner",
+            "text": "陈望的笔悬在半空。你忽然分不清，他是在替你留后路，还是在等你欠他一个人情。"
+          },
+          {
+            "id": "a2b8",
+            "speaker": "chenwang",
+            "kind": "dialogue",
+            "text": "签吧。签完，这件事就没有发生过。"
+          }
+        ],
+        "choices": [
+          {
+            "id": "c2a",
+            "text": "签字，把这件事翻过去",
+            "effects": [
+              {
+                "key": "pressure",
+                "delta": -18
+              },
+              {
+                "key": "truth",
+                "delta": -12
+              }
+            ]
+          },
+          {
+            "id": "c2b",
+            "text": "放下笔，先弄清楚是谁撕的",
+            "effects": [
+              {
+                "key": "pressure",
+                "delta": 18
+              },
+              {
+                "key": "truth",
+                "delta": 12
+              }
+            ]
+          },
+          {
+            "id": "c2c",
+            "text": "周野，你来说",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": 12
+              },
+              {
+                "key": "truth",
+                "delta": 12
+              }
+            ],
+            "requires": [
+              {
+                "key": "trust",
+                "gte": 62
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "act3",
+        "index": 3,
+        "title": "公示前夜",
+        "goal": "决定说不说",
+        "scene": {
+          "theme": "theatre",
+          "palette": "cold",
+          "location": "rooftop",
+          "time": "night",
+          "props": [
+            "piano",
+            "railing",
+            "moon"
+          ],
+          "mood": "calm",
+          "focus": "悬在琴键上的手"
+        },
+        "beats": [
+          {
+            "id": "a3b1",
+            "speaker": null,
+            "kind": "narration",
+            "text": "公示前夜，雨停了。楼下公示栏的灯提前亮起，白得刺眼。你又一次听见琴声。"
+          },
+          {
+            "id": "a3b2",
+            "speaker": "zhouye",
+            "kind": "dialogue",
+            "text": "你第一次说听见琴声才睡得着，是三个月前。"
+          },
+          {
+            "id": "a3b3",
+            "speaker": "zhouye",
+            "kind": "dialogue",
+            "text": "那天你坐在楼梯上，抱着电脑哭。我什么都没说，只是把琴搬了上来。"
+          },
+          {
+            "id": "a3b4",
+            "speaker": null,
+            "kind": "narration",
+            "text": "封了三年的琴房，钥匙是秦姨给的。她说，规矩是死的，睡不着的人是真的。"
+          },
+          {
+            "id": "a3b5",
+            "speaker": "zhouye",
+            "kind": "dialogue",
+            "text": "表是三天前撕的吧。你桌上那堆碎纸，我替你收进信封了。"
+          },
+          {
+            "id": "a3b6",
+            "speaker": null,
+            "kind": "inner",
+            "text": "你想起那张被撕碎的表。撕它的人，一直是你自己。"
+          },
+          {
+            "id": "a3b7",
+            "speaker": "zhouye",
+            "kind": "dialogue",
+            "text": "今晚这首，弹完就不弹了。你说一声，我就停。"
+          },
+          {
+            "id": "a3b8",
+            "speaker": null,
+            "kind": "narration",
+            "text": "他的手悬在琴键上。楼下，公示栏的灯亮着。"
+          }
+        ],
+        "choices": [
+          {
+            "id": "c3a",
+            "text": "别停。等我一下",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": 12
+              },
+              {
+                "key": "pressure",
+                "delta": -8
+              }
+            ]
+          },
+          {
+            "id": "c3b",
+            "text": "弹完就下去吧，明天再说",
+            "effects": [
+              {
+                "key": "pressure",
+                "delta": 8
+              },
+              {
+                "key": "truth",
+                "delta": -8
+              }
+            ]
+          },
+          {
+            "id": "c3c",
+            "text": "陪我去一趟心理中心，现在",
+            "effects": [
+              {
+                "key": "truth",
+                "delta": 18
+              },
+              {
+                "key": "pressure",
+                "delta": -18
+              }
+            ],
+            "requires": [
+              {
+                "key": "truth",
+                "gte": 68
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fallback": true
+  },
+  "endings": [
+    {
+      "id": "e_break",
+      "title": "雨停之前",
+      "archetype": "崩解",
+      "scene": {
+        "theme": "theatre",
+        "palette": "cold",
+        "location": "rooftop",
+        "time": "dawn",
+        "props": [
+          "railing",
+          "rain",
+          "umbrella"
+        ],
+        "mood": "tense",
+        "focus": "楼梯口的伞"
+      },
+      "beats": [
+        {
+          "id": "e1b1",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你说不下去。雨声把每个字都吞掉了。"
+        },
+        {
+          "id": "e1b2",
+          "speaker": null,
+          "kind": "narration",
+          "text": "秦姨是踩着拖鞋上来的，手里还攥着一串钥匙。伞歪在你头顶，她自己半边肩膀全湿了。"
+        },
+        {
+          "id": "e1b3",
+          "speaker": "qinyi",
+          "kind": "dialogue",
+          "text": "先下去。姜汤我煮多了，不喝也浪费。"
+        },
+        {
+          "id": "e1b4",
+          "speaker": null,
+          "kind": "narration",
+          "text": "楼梯间的声控灯一层一层亮起来。她没问表的事，只问你今天吃没吃饭。"
+        },
+        {
+          "id": "e1b5",
+          "speaker": "qinyi",
+          "kind": "dialogue",
+          "text": "撑不住不丢人。明早我陪你去心理中心，咱排第一个号。"
+        }
+      ],
+      "quote": "雨停之前，先有人把伞举到了你头顶。"
+    },
+    {
+      "id": "e_confess",
+      "title": "把话说出口",
+      "archetype": "坦白",
+      "scene": {
+        "theme": "theatre",
+        "palette": "warm",
+        "location": "rooftop",
+        "time": "dawn",
+        "props": [
+          "piano",
+          "railing",
+          "moon"
+        ],
+        "mood": "hopeful",
+        "focus": "合上的琴盖"
+      },
+      "beats": [
+        {
+          "id": "e2b1",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你说，表是我自己撕的。说完，耳朵里只剩雨后的滴水声。"
+        },
+        {
+          "id": "e2b2",
+          "speaker": "zhouye",
+          "kind": "dialogue",
+          "text": "我知道。我等你先说。"
+        },
+        {
+          "id": "e2b3",
+          "speaker": null,
+          "kind": "narration",
+          "text": "他把琴盖合上，陪你走下楼。走到楼梯口，他忽然停了一下。"
+        },
+        {
+          "id": "e2b4",
+          "speaker": "zhouye",
+          "kind": "dialogue",
+          "text": "延期申请我替你问过陈望了。他说，流程里确实有补救的办法。"
+        },
+        {
+          "id": "e2b5",
+          "speaker": null,
+          "kind": "narration",
+          "text": "行政楼刚开门，陈望在门口等。一页纸的延期申请，你写了三行，第一次没有写「我没事」。"
+        }
+      ],
+      "quote": "琴声没有停，是你先停了下来。"
+    },
+    {
+      "id": "e_letter",
+      "title": "未寄出的信",
+      "archetype": "未寄出的信",
+      "scene": {
+        "theme": "theatre",
+        "palette": "warm",
+        "location": "library",
+        "time": "day",
+        "props": [
+          "letter",
+          "lamp",
+          "window"
+        ],
+        "mood": "calm",
+        "focus": "写到一半的信"
+      },
+      "beats": [
+        {
+          "id": "e3b1",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你在图书馆写到天黑，把全部经过写了下来。写到「表是我撕的」时，笔尖停住了。"
+        },
+        {
+          "id": "e3b2",
+          "speaker": null,
+          "kind": "narration",
+          "text": "信没有交出去，夹在琴谱里。周野翻到那一页，什么也没问，只把它重新夹平整。"
+        },
+        {
+          "id": "e3b3",
+          "speaker": null,
+          "kind": "narration",
+          "text": "第二周，你开始每周三下午去心理中心。第一次，你在门口坐了四十分钟，什么也没说。"
+        },
+        {
+          "id": "e3b4",
+          "speaker": null,
+          "kind": "narration",
+          "text": "第三次，你终于开口：那天晚上的琴声，其实很好听。"
+        },
+        {
+          "id": "e3b5",
+          "speaker": null,
+          "kind": "narration",
+          "text": "信还在琴谱里。但你开始相信，总有一天，你会亲手把它递出去。"
+        }
+      ],
+      "quote": "有些话写下来，就不算没说。"
+    },
+    {
+      "id": "e_ember",
+      "title": "余温",
+      "archetype": "余温",
+      "scene": {
+        "theme": "theatre",
+        "palette": "noir",
+        "location": "rooftop",
+        "time": "night",
+        "props": [
+          "piano",
+          "railing",
+          "moon"
+        ],
+        "mood": "calm",
+        "focus": "空着的琴凳"
+      },
+      "beats": [
+        {
+          "id": "e4b1",
+          "speaker": null,
+          "kind": "narration",
+          "text": "名单在上午十点公布。没有你的名字。"
+        },
+        {
+          "id": "e4b2",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你从行政楼出来，天很亮，亮得有点不真实。手机里两条未读：周野问「下来吃饭吗」，陈望说「材料我先帮你留着」。"
+        },
+        {
+          "id": "e4b3",
+          "speaker": null,
+          "kind": "narration",
+          "text": "晚上，天台又有琴声。你在楼梯口站了一会儿，没有上去。"
+        },
+        {
+          "id": "e4b4",
+          "speaker": "qinyi",
+          "kind": "dialogue",
+          "text": "汤趁热喝。喝完再上楼，琴又不会跑。"
+        },
+        {
+          "id": "e4b5",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你接过碗，笑了一下。第一次觉得，明天好像也可以再来一次。"
+        }
+      ],
+      "quote": "名单上没有你的名字，天台上还有琴声。"
+    }
+  ]
+}

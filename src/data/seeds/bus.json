@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "story": {
+    "id": "seed-bus",
+    "createdAt": 1797292800000,
+    "premise": "末班校车在雨里抛锚，车上多了一个不该出现的人。",
+    "brief": {
+      "title": "最后一班校车",
+      "logline": "雨夜，末班校车在半路抛锚，车上多了一个三年前就该下车的人。",
+      "genre": "校园悬疑",
+      "tone": "悬疑、克制、微暖",
+      "setting": "南方小城，周五晚的末班校车",
+      "protagonist": "你，高二住校生，每周五坐末班车回家",
+      "dramaticQuestion": "车上多出来的那个人是谁？",
+      "themeQuestion": "如果真相会让你失去唯一的朋友，你还要问下去吗？"
+    },
+    "cast": [
+      {
+        "id": "suhe",
+        "name": "苏禾",
+        "role": "见证者",
+        "identity": "三年前转走的同班同学",
+        "desire": "有人记起那晚谁坐在最后一排",
+        "secret": "那晚她替你捡起了掉在车门口的乘车名单",
+        "voice": "轻、慢，像在念别人的名字",
+        "silhouette": "soft",
+        "color": "#7d8fa6"
+      },
+      {
+        "id": "linyao",
+        "name": "林遥",
+        "role": "镜像",
+        "identity": "你的同桌，每周五一起坐末班车",
+        "desire": "你什么都别问，照常回家",
+        "secret": "三年前改掉名单最后一行的，是她",
+        "voice": "快人快语，笑里带着小心",
+        "silhouette": "tall",
+        "color": "#6f8f7a"
+      },
+      {
+        "id": "laoxu",
+        "name": "老许",
+        "role": "引路人",
+        "identity": "开了十二年末班校车的老司机",
+        "desire": "把每一个孩子都送到站",
+        "secret": "车不是抛锚，是他自己熄的火",
+        "voice": "低哑，带点本地口音",
+        "silhouette": "sturdy",
+        "color": "#9b8574"
+      }
+    ],
+    "outline": {
+      "title": "最后一班校车",
+      "logline": "雨夜，末班校车在半路抛锚，车上多了一个三年前就该下车的人。",
+      "acts": [
+        {
+          "index": 1,
+          "title": "末班车",
+          "goal": "弄清车上多出来的人是谁",
+          "turn": "苏禾报出你三年前的座位号，手里攥着半张旧车票",
+          "scene": {
+            "theme": "theatre",
+            "palette": "cold",
+            "location": "busstop",
+            "time": "rain",
+            "props": ["railing", "umbrella", "rain", "clock"],
+            "mood": "eerie",
+            "focus": "雨棚下熄了灯的末班车"
+          }
+        },
+        {
+          "index": 2,
+          "title": "雨里的名单",
+          "goal": "在雨停前找到那晚的乘车名单",
+          "turn": "林遥承认改过名单，苏禾却替你背了三年",
+          "scene": {
+            "theme": "theatre",
+            "palette": "cold",
+            "location": "gate",
+            "time": "night",
+            "props": ["poster", "lamp", "phone", "rain"],
+            "mood": "tense",
+            "focus": "校门口淋湿的公告栏"
+          }
+        },
+        {
+          "index": 3,
+          "title": "终点站",
+          "goal": "决定要不要说出那晚的真相",
+          "turn": "老许把车停进终点站，说抛锚是他故意的",
+          "scene": {
+            "theme": "theatre",
+            "palette": "cold",
+            "location": "busstop",
+            "time": "dawn",
+            "props": ["railing", "umbrella", "moon", "lamp"],
+            "mood": "calm",
+            "focus": "终点站亮着的路灯"
+          }
+        }
+      ],
+      "endings": [
+        {
+          "id": "e_break",
+          "title": "车门之外",
+          "archetype": "崩解",
+          "rule": [{ "key": "pressure", "gte": 75 }],
+          "oneLine": "雨太大，你推开车门跑了下去，把问题留在车上。"
+        },
+        {
+          "id": "e_confess",
+          "title": "到站之前",
+          "archetype": "坦白",
+          "rule": [
+            { "key": "trust", "gte": 65 },
+            { "key": "truth", "gte": 60 }
+          ],
+          "oneLine": "你说出那晚看见的一切，林遥陪你走回了学校。"
+        },
+        {
+          "id": "e_letter",
+          "title": "半张车票",
+          "archetype": "未寄出的信",
+          "rule": [{ "key": "truth", "gte": 65 }],
+          "oneLine": "你把真相写进信里，却还没想好寄给谁。"
+        },
+        {
+          "id": "e_ember",
+          "title": "照常回家",
+          "archetype": "余温",
+          "rule": [],
+          "oneLine": "车修好了，雨停了，谁也没有再提那晚。"
+        }
+      ]
+    },
+    "acts": [
+      {
+        "id": "act1",
+        "index": 1,
+        "title": "末班车",
+        "goal": "弄清车上多出来的人是谁",
+        "scene": {
+          "theme": "theatre",
+          "palette": "cold",
+          "location": "busstop",
+          "time": "rain",
+          "props": ["railing", "umbrella", "rain", "clock"],
+          "mood": "eerie",
+          "focus": "雨棚下熄了灯的末班车"
+        },
+        "beats": [
+          { "id": "a1b1", "speaker": null, "kind": "narration", "text": "周五晚自习下课，你赶上最后一班校车。雨下得很大，车窗上全是水痕。" },
+          { "id": "a1b2", "speaker": null, "kind": "narration", "text": "车开到半路忽然熄了火。老许骂了一句，拎起手电下车去看。" },
+          { "id": "a1b3", "speaker": null, "kind": "inner", "text": "车厢里只剩你和林遥。可你数了数，后排靠窗的位置上，还坐着一个人。" },
+          { "id": "a1b4", "speaker": "suhe", "kind": "dialogue", "text": "这个位置，以前是你的吧？" },
+          { "id": "a1b5", "speaker": null, "kind": "inner", "text": "她抬起头。校服是三年前的旧款，胸口的名牌写着——苏禾。" },
+          { "id": "a1b6", "speaker": "linyao", "kind": "dialogue", "text": "别回头。她早就转学了，你忘了？" },
+          { "id": "a1b7", "speaker": null, "kind": "narration", "text": "车灯闪了两下。你看见苏禾手里攥着半张旧车票，票根上的日期是三年前的今天。" },
+          { "id": "a1b8", "speaker": "suhe", "kind": "dialogue", "text": "那晚最后一排坐的是谁，你还记得吗？" }
+        ],
+        "choices": [
+          {
+            "id": "c1a",
+            "text": "你到底是人是鬼？",
+            "effects": [
+              { "key": "trust", "delta": -12 },
+              { "key": "pressure", "delta": 12 }
+            ]
+          },
+          {
+            "id": "c1b",
+            "text": "先听她把话说完",
+            "effects": [
+              { "key": "trust", "delta": 12 },
+              { "key": "truth", "delta": 8 }
+            ]
+          },
+          {
+            "id": "c1c",
+            "text": "打开手机，拍下车票和名牌",
+            "effects": [
+              { "key": "trust", "delta": -8 },
+              { "key": "truth", "delta": 18 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "act2",
+        "index": 2,
+        "title": "雨里的名单",
+        "goal": "在雨停前找到那晚的乘车名单",
+        "scene": {
+          "theme": "theatre",
+          "palette": "cold",
+          "location": "gate",
+          "time": "night",
+          "props": ["poster", "lamp", "phone", "rain"],
+          "mood": "tense",
+          "focus": "校门口淋湿的公告栏"
+        },
+        "beats": [
+          { "id": "a2b1", "speaker": null, "kind": "narration", "text": "车终于重新发动，停在校门口。公告栏被雨淋得发白，上面贴着一张三年前的表彰名单。" },
+          { "id": "a2b2", "speaker": null, "kind": "inner", "text": "最后一排那一栏的名字被撕掉了，只剩一个模糊的印记。" },
+          { "id": "a2b3", "speaker": "linyao", "kind": "dialogue", "text": "一张旧名单而已。雨这么大，我们快回家吧。" },
+          { "id": "a2b4", "speaker": null, "kind": "narration", "text": "苏禾没有跟下车。她隔着车窗指了指名单，又指了指林遥。" },
+          { "id": "a2b5", "speaker": "suhe", "kind": "dialogue", "text": "名单上是六个名字。可那晚，车上一共七个人。" },
+          { "id": "a2b6", "speaker": null, "kind": "inner", "text": "你想起三年前那个雨夜：校车在同一个路口抛锚，第二天，苏禾就再也没来过学校。" },
+          { "id": "a2b7", "speaker": "linyao", "kind": "dialogue", "text": "别查了。有些事忘了，对大家都好。" },
+          { "id": "a2b8", "speaker": null, "kind": "narration", "text": "林遥的手一直插在校服口袋里，指节发白，像攥着一张纸。" }
+        ],
+        "choices": [
+          {
+            "id": "c2a",
+            "text": "把名单的事咽回去",
+            "effects": [
+              { "key": "pressure", "delta": -18 },
+              { "key": "truth", "delta": -12 }
+            ]
+          },
+          {
+            "id": "c2b",
+            "text": "把公告栏的玻璃擦干净",
+            "effects": [
+              { "key": "pressure", "delta": 18 },
+              { "key": "truth", "delta": 12 }
+            ]
+          },
+          {
+            "id": "c2c",
+            "text": "林遥，你口袋里是什么",
+            "effects": [
+              { "key": "trust", "delta": 12 },
+              { "key": "truth", "delta": 12 }
+            ],
+            "requires": [{ "key": "trust", "gte": 62 }]
+          }
+        ]
+      },
+      {
+        "id": "act3",
+        "index": 3,
+        "title": "终点站",
+        "goal": "决定要不要说出那晚的真相",
+        "scene": {
+          "theme": "theatre",
+          "palette": "cold",
+          "location": "busstop",
+          "time": "dawn",
+          "props": ["railing", "umbrella", "moon", "lamp"],
+          "mood": "calm",
+          "focus": "终点站亮着的路灯"
+        },
+        "beats": [
+          { "id": "a3b1", "speaker": null, "kind": "narration", "text": "天快亮时，老许把车开到了终点站。雨小了，路灯还亮着。" },
+          { "id": "a3b2", "speaker": "laoxu", "kind": "dialogue", "text": "三年前那晚，也是我开这趟车。" },
+          { "id": "a3b3", "speaker": null, "kind": "inner", "text": "他没有回头。后视镜里，他的眼睛比路灯还亮。" },
+          { "id": "a3b4", "speaker": "laoxu", "kind": "dialogue", "text": "那晚车没坏。是有人往油箱里掺了水，就为了让车停在那盏路灯下。" },
+          { "id": "a3b5", "speaker": null, "kind": "narration", "text": "苏禾坐在最后一排，手里那半张车票被雨气洇软了。" },
+          { "id": "a3b6", "speaker": "suhe", "kind": "dialogue", "text": "那天我捡到名单，看见最后一行的名字被改了。改名字的人，是你最好的朋友。" },
+          { "id": "a3b7", "speaker": "linyao", "kind": "dialogue", "text": "我只是想让你能回家。那晚如果记名，被处分的就是你。" },
+          { "id": "a3b8", "speaker": null, "kind": "inner", "text": "你站在车门边，手里攥着那半张车票。远处，早班车的灯正慢慢亮起来。" }
+        ],
+        "choices": [
+          {
+            "id": "c3a",
+            "text": "林遥，先跟我去说清楚",
+            "effects": [
+              { "key": "trust", "delta": 12 },
+              { "key": "pressure", "delta": -8 }
+            ]
+          },
+          {
+            "id": "c3b",
+            "text": "把车票塞回口袋，下车",
+            "effects": [
+              { "key": "pressure", "delta": 8 },
+              { "key": "truth", "delta": -8 }
+            ]
+          },
+          {
+            "id": "c3c",
+            "text": "老许，麻烦把车开回学校",
+            "effects": [
+              { "key": "truth", "delta": 18 },
+              { "key": "pressure", "delta": -18 }
+            ],
+            "requires": [{ "key": "truth", "gte": 68 }]
+          }
+        ]
+      }
+    ],
+    "fallback": true
+  },
+  "endings": [
+    {
+      "id": "e_break",
+      "title": "车门之外",
+      "archetype": "崩解",
+      "scene": {
+        "theme": "theatre",
+        "palette": "cold",
+        "location": "busstop",
+        "time": "rain",
+        "props": ["railing", "umbrella", "rain", "lamp"],
+        "mood": "tense",
+        "focus": "敞开的车门与雨幕"
+      },
+      "beats": [
+        { "id": "e1b1", "speaker": null, "kind": "narration", "text": "你说不下去。雨声把每个字都吞回了车里。" },
+        { "id": "e1b2", "speaker": null, "kind": "narration", "text": "你转身推开车门，跳进积水里。校服很快就湿透了。" },
+        { "id": "e1b3", "speaker": "linyao", "kind": "dialogue", "text": "等等——至少把伞带上！" },
+        { "id": "e1b4", "speaker": null, "kind": "narration", "text": "你没有回头。终点站的路灯在雨里糊成一团，像一只不肯闭上的眼睛。" },
+        { "id": "e1b5", "speaker": null, "kind": "narration", "text": "第二天，老许在校车最后一排捡到半张车票。他把票夹进了驾驶座上的旧本子里。" }
+      ],
+      "quote": "车门之外，雨一直没有停。"
+    },
+    {
+      "id": "e_confess",
+      "title": "到站之前",
+      "archetype": "坦白",
+      "scene": {
+        "theme": "theatre",
+        "palette": "warm",
+        "location": "busstop",
+        "time": "dawn",
+        "props": ["railing", "umbrella", "moon"],
+        "mood": "hopeful",
+        "focus": "天光里的终点站"
+      },
+      "beats": [
+        { "id": "e2b1", "speaker": null, "kind": "narration", "text": "你转过身，看着林遥：三年前的事，我们一起说清楚。" },
+        { "id": "e2b2", "speaker": null, "kind": "narration", "text": "林遥沉默了很久，慢慢从口袋里掏出一张折得发皱的旧名单。" },
+        { "id": "e2b3", "speaker": "linyao", "kind": "dialogue", "text": "对不起。我一直以为，只要没人提起，那晚就不算发生过。" },
+        { "id": "e2b4", "speaker": "suhe", "kind": "dialogue", "text": "谢谢你们。我等的不是一句对不起，是有人肯把真话说出来。" },
+        { "id": "e2b5", "speaker": null, "kind": "narration", "text": "老许调转车头，把车开回校门口。天亮了，公告栏上的旧名单被换成了新的。" }
+      ],
+      "quote": "天亮了，终点站也可以是起点。"
+    },
+    {
+      "id": "e_letter",
+      "title": "半张车票",
+      "archetype": "未寄出的信",
+      "scene": {
+        "theme": "theatre",
+        "palette": "cold",
+        "location": "library",
+        "time": "night",
+        "props": ["letter", "lamp", "books"],
+        "mood": "calm",
+        "focus": "摊在桌上的信纸"
+      },
+      "beats": [
+        { "id": "e3b1", "speaker": null, "kind": "narration", "text": "你回到宿舍，把那半张车票压在台灯下，写了很长的一封信。" },
+        { "id": "e3b2", "speaker": null, "kind": "narration", "text": "你写下了那晚的座位、被改过的名单，还有林遥发抖的手。" },
+        { "id": "e3b3", "speaker": null, "kind": "inner", "text": "只要把这封信交给教务处，一切就会回到它该有的样子。" },
+        { "id": "e3b4", "speaker": null, "kind": "narration", "text": "天亮了。你把信纸折好，放进书包最里层。" },
+        { "id": "e3b5", "speaker": null, "kind": "narration", "text": "教务处贴出通知：末班车下周照常开。你点点头，没有提那封信。" }
+      ],
+      "quote": "你写下了全部真相，还差一个收信人。"
+    },
+    {
+      "id": "e_ember",
+      "title": "照常回家",
+      "archetype": "余温",
+      "scene": {
+        "theme": "theatre",
+        "palette": "warm",
+        "location": "busstop",
+        "time": "day",
+        "props": ["railing", "umbrella", "lamp"],
+        "mood": "hopeful",
+        "focus": "白天的站牌"
+      },
+      "beats": [
+        { "id": "e4b1", "speaker": null, "kind": "narration", "text": "车修好了。老许重新发动车子，雨刷一下一下把水痕推开。" },
+        { "id": "e4b2", "speaker": null, "kind": "narration", "text": "你坐回林遥身边。谁都没有再提那半张车票。" },
+        { "id": "e4b3", "speaker": "linyao", "kind": "dialogue", "text": "明天早上，还是老地方等你？" },
+        { "id": "e4b4", "speaker": null, "kind": "narration", "text": "你轻轻点了点头。车窗外，天边慢慢亮起来。" },
+        { "id": "e4b5", "speaker": null, "kind": "narration", "text": "到站的时候，后排靠窗的位置已经空了，只剩一点被雨打湿的痕迹。" }
+      ],
+      "quote": "有些问题没有答案，日子照样到站。"
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "story": {
+    "id": "seed-overtime",
+    "createdAt": 1797379200000,
+    "premise": "总决赛决胜局开始前，官方通知我们：队里有人收了钱，要输掉这一局。",
+    "brief": {
+      "title": "加时赛",
+      "logline": "总决赛决胜局开始前，官方通知你们：队里有人收了钱，要输掉这一局。",
+      "genre": "成长",
+      "tone": "热血、克制、兄弟情",
+      "setting": "新港市电竞馆，全国总决赛之夜",
+      "protagonist": "你，老牌战队「逆风」的队长兼场上指挥",
+      "dramaticQuestion": "收钱的人，真的是跟你打了五年的兄弟吗？",
+      "themeQuestion": "如果赢的代价是亲手送走队友，这局你还打不打？"
+    },
+    "cast": [
+      {
+        "id": "jiangye",
+        "name": "江野",
+        "role": "镜像",
+        "identity": "和你搭档五年的打野，今晚状态反常",
+        "desire": "让你按原计划打完最后一局",
+        "secret": "收下转账的人是他，钱却全打进了你母亲的住院账户",
+        "voice": "吊儿郎当，认真时一个字一个字往外蹦",
+        "silhouette": "tall",
+        "color": "#6f8f7a"
+      },
+      {
+        "id": "peirui",
+        "name": "裴锐",
+        "role": "对手",
+        "identity": "对手战队「王朝」的队长，你昔日的师兄",
+        "desire": "在决赛场上堂堂正正赢你一次",
+        "secret": "赛前举报江野的人就是他，他想让你不战而胜",
+        "voice": "慢条斯理，习惯用反问收尾",
+        "silhouette": "sharp",
+        "color": "#8a6a52"
+      },
+      {
+        "id": "qinchuan",
+        "name": "秦川",
+        "role": "引路人",
+        "identity": "「逆风」战队的教练，带你们从网吧打到决赛",
+        "desire": "让这群孩子干干净净打完这一局",
+        "secret": "三年前他替战队签过一份对赌协议，输了就得解散",
+        "voice": "嗓音沙哑，爱用游戏里的黑话",
+        "silhouette": "sturdy",
+        "color": "#9b8574"
+      }
+    ],
+    "outline": {
+      "title": "加时赛",
+      "logline": "总决赛决胜局开始前，官方通知你们：队里有人收了钱，要输掉这一局。",
+      "acts": [
+        {
+          "index": 1,
+          "title": "决胜局前",
+          "goal": "弄清谁收了那笔钱",
+          "turn": "官方发来截图：转账收件人，是江野的名字",
+          "scene": {
+            "theme": "theatre",
+            "palette": "neon",
+            "location": "studio",
+            "time": "night",
+            "props": ["desk", "chair", "window", "lamp", "phone"],
+            "mood": "tense",
+            "focus": "训练室亮着的五台屏幕"
+          }
+        },
+        {
+          "index": 2,
+          "title": "录音",
+          "goal": "找到转账记录的原件",
+          "turn": "录音里，江野确实说了「这局我会输」",
+          "scene": {
+            "theme": "theatre",
+            "palette": "cold",
+            "location": "stairwell",
+            "time": "night",
+            "props": ["phone", "lamp", "clock", "window"],
+            "mood": "eerie",
+            "focus": "消防通道里的转账记录"
+          }
+        },
+        {
+          "index": 3,
+          "title": "登台",
+          "goal": "决定这局怎么打",
+          "turn": "秦川把对赌协议拍在桌上：输了，战队明天解散",
+          "scene": {
+            "theme": "theatre",
+            "palette": "warm",
+            "location": "gate",
+            "time": "night",
+            "props": ["poster", "lamp", "clock", "phone"],
+            "mood": "hopeful",
+            "focus": "通往主舞台的选手通道"
+          }
+        }
+      ],
+      "endings": [
+        {
+          "id": "e_break",
+          "title": "退赛声明",
+          "archetype": "崩解",
+          "rule": [{ "key": "pressure", "gte": 75 }],
+          "oneLine": "你摘下耳麦，独自走出场馆，身后的大屏还在倒计时。"
+        },
+        {
+          "id": "e_confess",
+          "title": "一起上场",
+          "archetype": "坦白",
+          "rule": [
+            { "key": "trust", "gte": 65 },
+            { "key": "truth", "gte": 60 }
+          ],
+          "oneLine": "你在麦克风前说清原委，江野把转账记录投上了大屏。"
+        },
+        {
+          "id": "e_letter",
+          "title": "未交的声明",
+          "archetype": "未寄出的信",
+          "rule": [{ "key": "truth", "gte": 65 }],
+          "oneLine": "你握着完整的证据，却在提交前把它存进了草稿箱。"
+        },
+        {
+          "id": "e_ember",
+          "title": "明年再来",
+          "archetype": "余温",
+          "rule": [],
+          "oneLine": "比赛照常打完，你们输了，但五个人一起走出了场馆。"
+        }
+      ]
+    },
+    "acts": [
+      {
+        "id": "act1",
+        "index": 1,
+        "title": "决胜局前",
+        "goal": "弄清谁收了那笔钱",
+        "scene": {
+          "theme": "theatre",
+          "palette": "neon",
+          "location": "studio",
+          "time": "night",
+          "props": ["desk", "chair", "window", "lamp", "phone"],
+          "mood": "tense",
+          "focus": "训练室亮着的五台屏幕"
+        },
+        "beats": [
+          { "id": "a1b1", "speaker": null, "kind": "narration", "text": "总决赛后台，训练室的五台屏幕同时亮着。距离决胜局还有二十分钟。" },
+          { "id": "a1b2", "speaker": null, "kind": "narration", "text": "官方裁判推门进来，把一张截图放在桌上：有人收了钱，要输掉这一局。" },
+          { "id": "a1b3", "speaker": null, "kind": "inner", "text": "截图上的收款人姓名，是江野。和你搭档五年、睡过同一间网吧包间的打野。" },
+          { "id": "a1b4", "speaker": "jiangye", "kind": "dialogue", "text": "队长，别看了。给我拿瓶水，这把我知道怎么打。" },
+          { "id": "a1b5", "speaker": null, "kind": "narration", "text": "江野把耳机挂在脖子上，眼睛却一直没看屏幕。他的状态从来没有这么差过。" },
+          { "id": "a1b6", "speaker": "peirui", "kind": "dialogue", "text": "师兄，好久不见。听说你们队里出了点事？" },
+          { "id": "a1b7", "speaker": null, "kind": "narration", "text": "选手通道口，对手队长裴锐靠在墙边，笑得很有礼貌。他是你同校的师兄。" },
+          { "id": "a1b8", "speaker": "qinchuan", "kind": "dialogue", "text": "都别吵。比赛没开始，谁也别想把这群孩子带走。" }
+        ],
+        "choices": [
+          {
+            "id": "c1a",
+            "text": "把截图摔在江野面前",
+            "effects": [
+              { "key": "trust", "delta": -12 },
+              { "key": "pressure", "delta": 12 }
+            ]
+          },
+          {
+            "id": "c1b",
+            "text": "先按住大家，问清截图的来源",
+            "effects": [
+              { "key": "trust", "delta": 12 },
+              { "key": "truth", "delta": 8 }
+            ]
+          },
+          {
+            "id": "c1c",
+            "text": "把江野的手机要过来看",
+            "effects": [
+              { "key": "trust", "delta": -8 },
+              { "key": "truth", "delta": 18 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "act2",
+        "index": 2,
+        "title": "录音",
+        "goal": "找到转账记录的原件",
+        "scene": {
+          "theme": "theatre",
+          "palette": "cold",
+          "location": "stairwell",
+          "time": "night",
+          "props": ["phone", "lamp", "clock", "window"],
+          "mood": "eerie",
+          "focus": "消防通道里的转账记录"
+        },
+        "beats": [
+          { "id": "a2b1", "speaker": null, "kind": "narration", "text": "消防通道的声控灯亮了一下。比赛监督把一段录音放给你听。" },
+          { "id": "a2b2", "speaker": null, "kind": "narration", "text": "录音里有江野的声音，很轻：「放心，这局我会输。」" },
+          { "id": "a2b3", "speaker": null, "kind": "inner", "text": "你攥紧手机。五年来，他保过你无数次，这一次却连解释都没有。" },
+          { "id": "a2b4", "speaker": "peirui", "kind": "dialogue", "text": "是我举报的。与其让你输给一个内鬼，不如我亲口告诉你。" },
+          { "id": "a2b5", "speaker": "jiangye", "kind": "dialogue", "text": "钱我确实收了。可我没打算输——至少不是输给他们。" },
+          { "id": "a2b6", "speaker": null, "kind": "narration", "text": "你点开转账记录。收款账户后面还有一行备注，只有四个字：住院押金。" },
+          { "id": "a2b7", "speaker": "qinchuan", "kind": "dialogue", "text": "缴费单我看了，是从医院打出来的。这小子嘴硬，一句都没跟队里说。" },
+          { "id": "a2b8", "speaker": null, "kind": "narration", "text": "走廊尽头，裴锐收起手机。他的证据来得太快，也太整齐了。" }
+        ],
+        "choices": [
+          {
+            "id": "c2a",
+            "text": "听裴锐的，先把投诉压下去",
+            "effects": [
+              { "key": "pressure", "delta": -18 },
+              { "key": "truth", "delta": -12 }
+            ]
+          },
+          {
+            "id": "c2b",
+            "text": "把转账记录发到战队群里",
+            "effects": [
+              { "key": "pressure", "delta": 18 },
+              { "key": "truth", "delta": 12 }
+            ]
+          },
+          {
+            "id": "c2c",
+            "text": "江野，你还信不信我？",
+            "effects": [
+              { "key": "trust", "delta": 12 },
+              { "key": "truth", "delta": 12 }
+            ],
+            "requires": [{ "key": "trust", "gte": 62 }]
+          }
+        ]
+      },
+      {
+        "id": "act3",
+        "index": 3,
+        "title": "登台",
+        "goal": "决定这局怎么打",
+        "scene": {
+          "theme": "theatre",
+          "palette": "warm",
+          "location": "gate",
+          "time": "night",
+          "props": ["poster", "lamp", "clock", "phone"],
+          "mood": "hopeful",
+          "focus": "通往主舞台的选手通道"
+        },
+        "beats": [
+          { "id": "a3b1", "speaker": null, "kind": "narration", "text": "选手通道的尽头，主舞台的灯光已经亮起。观众席的声音像潮水。" },
+          { "id": "a3b2", "speaker": "qinchuan", "kind": "dialogue", "text": "三年前为了保住战队，我签过一份对赌协议。输了这一局，明天就解散。" },
+          { "id": "a3b3", "speaker": null, "kind": "narration", "text": "秦川把那份协议拍在墙上。最下面一栏，写着你们五个人的名字。" },
+          { "id": "a3b4", "speaker": "jiangye", "kind": "dialogue", "text": "队长，下一把让不让我上？你一句话，我打到最后一秒。" },
+          { "id": "a3b5", "speaker": "peirui", "kind": "dialogue", "text": "现在换人还来得及。少一个人，你们还能打得体面一点。" },
+          { "id": "a3b6", "speaker": null, "kind": "inner", "text": "如果赢了，江野要背着收钱的罪名离开；如果输了，五个人的队就到此为止。" },
+          { "id": "a3b7", "speaker": null, "kind": "narration", "text": "工作人员在门口催场。倒计时牌翻到了最后三分钟。" },
+          { "id": "a3b8", "speaker": null, "kind": "inner", "text": "五台屏幕已经在舞台上亮起。这一局怎么打，由你来定。" }
+        ],
+        "choices": [
+          {
+            "id": "c3a",
+            "text": "把首发名单改成五个人，一起上",
+            "effects": [
+              { "key": "trust", "delta": 12 },
+              { "key": "pressure", "delta": -8 }
+            ]
+          },
+          {
+            "id": "c3b",
+            "text": "换下江野，按裴锐说的打",
+            "effects": [
+              { "key": "pressure", "delta": 8 },
+              { "key": "truth", "delta": -8 }
+            ]
+          },
+          {
+            "id": "c3c",
+            "text": "当着全场，把转账记录投上大屏",
+            "effects": [
+              { "key": "truth", "delta": 18 },
+              { "key": "pressure", "delta": -18 }
+            ],
+            "requires": [{ "key": "truth", "gte": 68 }]
+          }
+        ]
+      }
+    ],
+    "fallback": true
+  },
+  "endings": [
+    {
+      "id": "e_break",
+      "title": "退赛声明",
+      "archetype": "崩解",
+      "scene": {
+        "theme": "theatre",
+        "palette": "cold",
+        "location": "gate",
+        "time": "night",
+        "props": ["poster", "lamp", "clock"],
+        "mood": "tense",
+        "focus": "熄了灯的选手通道"
+      },
+      "beats": [
+        { "id": "e1b1", "speaker": null, "kind": "narration", "text": "你摘下耳麦，放在裁判台上：这场比赛，我们不打了。" },
+        { "id": "e1b2", "speaker": null, "kind": "narration", "text": "场馆的倒计时还在跳，主舞台的大屏切成蓝底白字：弃权。" },
+        { "id": "e1b3", "speaker": "peirui", "kind": "dialogue", "text": "师兄，不战而胜这个冠军，我拿得不光彩。" },
+        { "id": "e1b4", "speaker": null, "kind": "narration", "text": "你在退赛声明上签完字，把五个人的名字整整齐齐抄了一遍。" },
+        { "id": "e1b5", "speaker": null, "kind": "narration", "text": "走出场馆时，街边的烧烤摊刚支起来。江野买了两瓶冰水，谁也没提比赛。" }
+      ],
+      "quote": "有些局不必打完，起身离桌也是一种赢。"
+    },
+    {
+      "id": "e_confess",
+      "title": "一起上场",
+      "archetype": "坦白",
+      "scene": {
+        "theme": "theatre",
+        "palette": "warm",
+        "location": "gate",
+        "time": "dawn",
+        "props": ["poster", "lamp", "clock"],
+        "mood": "hopeful",
+        "focus": "赛后亮起的大屏"
+      },
+      "beats": [
+        { "id": "e2b1", "speaker": null, "kind": "narration", "text": "你在麦克风前，把转账记录和住院押金单一起念了出来。" },
+        { "id": "e2b2", "speaker": null, "kind": "narration", "text": "场馆安静了十秒。江野站在你身边，第一次没有躲开镜头。" },
+        { "id": "e2b3", "speaker": "jiangye", "kind": "dialogue", "text": "钱是我收的，比赛我想赢。这两件事，今天都算清楚。" },
+        { "id": "e2b4", "speaker": null, "kind": "narration", "text": "裴锐摘下队徽，走过来和你们五个人挨个握手。裁判重新按下了开始键。" },
+        { "id": "e2b5", "speaker": null, "kind": "narration", "text": "加时赛打了整整四十分钟。最后一波团战，五个人没有一个先退。" }
+      ],
+      "quote": "赢不赢另说，五个人一起站上去再说。"
+    },
+    {
+      "id": "e_letter",
+      "title": "未交的声明",
+      "archetype": "未寄出的信",
+      "scene": {
+        "theme": "theatre",
+        "palette": "cold",
+        "location": "corridor",
+        "time": "night",
+        "props": ["phone", "window", "lamp"],
+        "mood": "calm",
+        "focus": "静音的手机草稿箱"
+      },
+      "beats": [
+        { "id": "e3b1", "speaker": null, "kind": "narration", "text": "你把转账记录、录音和那份对赌协议整理成一份完整的举报材料。" },
+        { "id": "e3b2", "speaker": null, "kind": "narration", "text": "只要提交上去，裴锐会被取消资格，江野也能洗清嫌疑。" },
+        { "id": "e3b3", "speaker": null, "kind": "inner", "text": "可你看见选手通道里，五个人还在等你一起进场。" },
+        { "id": "e3b4", "speaker": null, "kind": "narration", "text": "工作人员第二次催场。你把材料存进草稿箱，把手机调成了静音。" },
+        { "id": "e3b5", "speaker": null, "kind": "narration", "text": "那场比赛你们打满了全场。散场后，江野把冰水递给你，什么也没问。" }
+      ],
+      "quote": "证据停在草稿箱里，兄弟走在通道尽头。"
+    },
+    {
+      "id": "e_ember",
+      "title": "明年再来",
+      "archetype": "余温",
+      "scene": {
+        "theme": "theatre",
+        "palette": "warm",
+        "location": "corridor",
+        "time": "night",
+        "props": ["window", "lamp", "poster"],
+        "mood": "hopeful",
+        "focus": "场馆外并肩的五个人"
+      },
+      "beats": [
+        { "id": "e4b1", "speaker": null, "kind": "narration", "text": "比赛照常打完。你们差了最后一条小龙，也差了一点点运气。" },
+        { "id": "e4b2", "speaker": null, "kind": "narration", "text": "握手的时候，裴锐低声说：那笔钱，比赛结束我会替你查清楚。" },
+        { "id": "e4b3", "speaker": "qinchuan", "kind": "dialogue", "text": "账上有笔赞助到账了。明年，基地不关。" },
+        { "id": "e4b4", "speaker": null, "kind": "narration", "text": "江野把那瓶没喝完的冰水塞进你手里，笑得跟五年前一样没心没肺。" },
+        { "id": "e4b5", "speaker": null, "kind": "narration", "text": "新港的夜风吹过场馆门口。五个人并肩走在路灯下，谁也没说散。" }
+      ],
+      "quote": "输掉一局没关系，明年的加时赛还在。"
+    }
+  ]
+}

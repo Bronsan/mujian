@@ -1,0 +1,13 @@
+# 幕间 Interlude · Caddy 反向代理（自动申请并续期 Let's Encrypt 证书）
+# 用法：MUJIAN_DOMAIN=demo.example.com caddy run --config deploy/Caddyfile
+# 说明：应用监听 127.0.0.1:8787（单进程，dist + /api 同端口）；
+#       Caddy 自动带 X-Forwarded-Proto: https，应用据此下发 HSTS。
+{$MUJIAN_DOMAIN:localhost} {
+	encode zstd gzip
+
+	reverse_proxy 127.0.0.1:8787 {
+		health_uri /api/health
+		health_interval 30s
+		health_timeout 3s
+	}
+}

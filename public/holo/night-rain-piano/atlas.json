@@ -1,0 +1,410 @@
+{
+  "format": "holo-card-atlas",
+  "version": 1,
+  "image": "atlas.webp",
+  "png": "atlas.png",
+  "tile": [
+    401,
+    585
+  ],
+  "cols": 9,
+  "rows": 7,
+  "yaw_min": -18.0,
+  "yaw_max": 18.0,
+  "pitch_min": -10.5,
+  "pitch_max": 10.5,
+  "row0_pitch": 10.5,
+  "col0_yaw": -18.0,
+  "pivot": [
+    200,
+    292
+  ],
+  "card_front_rect": [
+    44,
+    56,
+    314,
+    463
+  ],
+  "webp_quality": 92,
+  "poses": [
+    {
+      "col": 0,
+      "row": 0,
+      "yaw": -18.0,
+      "pitch": 10.5
+    },
+    {
+      "col": 1,
+      "row": 0,
+      "yaw": -13.5,
+      "pitch": 10.5
+    },
+    {
+      "col": 2,
+      "row": 0,
+      "yaw": -9.0,
+      "pitch": 10.5
+    },
+    {
+      "col": 3,
+      "row": 0,
+      "yaw": -4.5,
+      "pitch": 10.5
+    },
+    {
+      "col": 4,
+      "row": 0,
+      "yaw": 0.0,
+      "pitch": 10.5
+    },
+    {
+      "col": 5,
+      "row": 0,
+      "yaw": 4.5,
+      "pitch": 10.5
+    },
+    {
+      "col": 6,
+      "row": 0,
+      "yaw": 9.0,
+      "pitch": 10.5
+    },
+    {
+      "col": 7,
+      "row": 0,
+      "yaw": 13.5,
+      "pitch": 10.5
+    },
+    {
+      "col": 8,
+      "row": 0,
+      "yaw": 18.0,
+      "pitch": 10.5
+    },
+    {
+      "col": 0,
+      "row": 1,
+      "yaw": -18.0,
+      "pitch": 7.0
+    },
+    {
+      "col": 1,
+      "row": 1,
+      "yaw": -13.5,
+      "pitch": 7.0
+    },
+    {
+      "col": 2,
+      "row": 1,
+      "yaw": -9.0,
+      "pitch": 7.0
+    },
+    {
+      "col": 3,
+      "row": 1,
+      "yaw": -4.5,
+      "pitch": 7.0
+    },
+    {
+      "col": 4,
+      "row": 1,
+      "yaw": 0.0,
+      "pitch": 7.0
+    },
+    {
+      "col": 5,
+      "row": 1,
+      "yaw": 4.5,
+      "pitch": 7.0
+    },
+    {
+      "col": 6,
+      "row": 1,
+      "yaw": 9.0,
+      "pitch": 7.0
+    },
+    {
+      "col": 7,
+      "row": 1,
+      "yaw": 13.5,
+      "pitch": 7.0
+    },
+    {
+      "col": 8,
+      "row": 1,
+      "yaw": 18.0,
+      "pitch": 7.0
+    },
+    {
+      "col": 0,
+      "row": 2,
+      "yaw": -18.0,
+      "pitch": 3.5
+    },
+    {
+      "col": 1,
+      "row": 2,
+      "yaw": -13.5,
+      "pitch": 3.5
+    },
+    {
+      "col": 2,
+      "row": 2,
+      "yaw": -9.0,
+      "pitch": 3.5
+    },
+    {
+      "col": 3,
+      "row": 2,
+      "yaw": -4.5,
+      "pitch": 3.5
+    },
+    {
+      "col": 4,
+      "row": 2,
+      "yaw": 0.0,
+      "pitch": 3.5
+    },
+    {
+      "col": 5,
+      "row": 2,
+      "yaw": 4.5,
+      "pitch": 3.5
+    },
+    {
+      "col": 6,
+      "row": 2,
+      "yaw": 9.0,
+      "pitch": 3.5
+    },
+    {
+      "col": 7,
+      "row": 2,
+      "yaw": 13.5,
+      "pitch": 3.5
+    },
+    {
+      "col": 8,
+      "row": 2,
+      "yaw": 18.0,
+      "pitch": 3.5
+    },
+    {
+      "col": 0,
+      "row": 3,
+      "yaw": -18.0,
+      "pitch": 0.0
+    },
+    {
+      "col": 1,
+      "row": 3,
+      "yaw": -13.5,
+      "pitch": 0.0
+    },
+    {
+      "col": 2,
+      "row": 3,
+      "yaw": -9.0,
+      "pitch": 0.0
+    },
+    {
+      "col": 3,
+      "row": 3,
+      "yaw": -4.5,
+      "pitch": 0.0
+    },
+    {
+      "col": 4,
+      "row": 3,
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "col": 5,
+      "row": 3,
+      "yaw": 4.5,
+      "pitch": 0.0
+    },
+    {
+      "col": 6,
+      "row": 3,
+      "yaw": 9.0,
+      "pitch": 0.0
+    },
+    {
+      "col": 7,
+      "row": 3,
+      "yaw": 13.5,
+      "pitch": 0.0
+    },
+    {
+      "col": 8,
+      "row": 3,
+      "yaw": 18.0,
+      "pitch": 0.0
+    },
+    {
+      "col": 0,
+      "row": 4,
+      "yaw": -18.0,
+      "pitch": -3.5
+    },
+    {
+      "col": 1,
+      "row": 4,
+      "yaw": -13.5,
+      "pitch": -3.5
+    },
+    {
+      "col": 2,
+      "row": 4,
+      "yaw": -9.0,
+      "pitch": -3.5
+    },
+    {
+      "col": 3,
+      "row": 4,
+      "yaw": -4.5,
+      "pitch": -3.5
+    },
+    {
+      "col": 4,
+      "row": 4,
+      "yaw": 0.0,
+      "pitch": -3.5
+    },
+    {
+      "col": 5,
+      "row": 4,
+      "yaw": 4.5,
+      "pitch": -3.5
+    },
+    {
+      "col": 6,
+      "row": 4,
+      "yaw": 9.0,
+      "pitch": -3.5
+    },
+    {
+      "col": 7,
+      "row": 4,
+      "yaw": 13.5,
+      "pitch": -3.5
+    },
+    {
+      "col": 8,
+      "row": 4,
+      "yaw": 18.0,
+      "pitch": -3.5
+    },
+    {
+      "col": 0,
+      "row": 5,
+      "yaw": -18.0,
+      "pitch": -7.0
+    },
+    {
+      "col": 1,
+      "row": 5,
+      "yaw": -13.5,
+      "pitch": -7.0
+    },
+    {
+      "col": 2,
+      "row": 5,
+      "yaw": -9.0,
+      "pitch": -7.0
+    },
+    {
+      "col": 3,
+      "row": 5,
+      "yaw": -4.5,
+      "pitch": -7.0
+    },
+    {
+      "col": 4,
+      "row": 5,
+      "yaw": 0.0,
+      "pitch": -7.0
+    },
+    {
+      "col": 5,
+      "row": 5,
+      "yaw": 4.5,
+      "pitch": -7.0
+    },
+    {
+      "col": 6,
+      "row": 5,
+      "yaw": 9.0,
+      "pitch": -7.0
+    },
+    {
+      "col": 7,
+      "row": 5,
+      "yaw": 13.5,
+      "pitch": -7.0
+    },
+    {
+      "col": 8,
+      "row": 5,
+      "yaw": 18.0,
+      "pitch": -7.0
+    },
+    {
+      "col": 0,
+      "row": 6,
+      "yaw": -18.0,
+      "pitch": -10.5
+    },
+    {
+      "col": 1,
+      "row": 6,
+      "yaw": -13.5,
+      "pitch": -10.5
+    },
+    {
+      "col": 2,
+      "row": 6,
+      "yaw": -9.0,
+      "pitch": -10.5
+    },
+    {
+      "col": 3,
+      "row": 6,
+      "yaw": -4.5,
+      "pitch": -10.5
+    },
+    {
+      "col": 4,
+      "row": 6,
+      "yaw": 0.0,
+      "pitch": -10.5
+    },
+    {
+      "col": 5,
+      "row": 6,
+      "yaw": 4.5,
+      "pitch": -10.5
+    },
+    {
+      "col": 6,
+      "row": 6,
+      "yaw": 9.0,
+      "pitch": -10.5
+    },
+    {
+      "col": 7,
+      "row": 6,
+      "yaw": 13.5,
+      "pitch": -10.5
+    },
+    {
+      "col": 8,
+      "row": 6,
+      "yaw": 18.0,
+      "pitch": -10.5
+    }
+  ],
+  "notes": "row 0 is +pitch (top edge back / bottom edge toward viewer); col 0 is -yaw. Tiles are transparent outside the card. Bilinear blend between adjacent tiles for smooth dragging."
+}

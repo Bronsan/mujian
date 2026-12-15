@@ -1,0 +1,30 @@
+/*
+ * 同源字体（OFL），子集打包在 public/fonts：
+ * - 思源宋体 Noto Serif SC：标题 / 幕名 / 海报，600（SemiBold）与 700（Bold）
+ * - 霞鹜文楷 LXGW WenKai：正文 / 台词，400（Regular）
+ * 子集 = GB2312 一级汉字（3755）+ 符号区 + ASCII + 种子剧本与界面全部用字。
+ * 许可文本随字体放在 public/fonts/OFL-*.txt。
+ */
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/noto-serif-sc-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/noto-serif-sc-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'LXGW WenKai';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/lxgw-wenkai-400.woff2') format('woff2');
+}

@@ -1,0 +1,49 @@
+:root[data-theme='theatre'] {
+  --bg: #0e0b09;
+  --bg-2: #17110d;
+  --paper: #f2e7d5;
+  --paper-2: #e6d6bf;
+  --ink: #241c15;
+  --ink-soft: #4a3c2f;
+  --muted: #9a8870;
+  --accent: #d4553f;
+  --accent-2: #c9a86a;
+  --curtain: #6d1a24;
+  --curtain-deep: #4a0f17;
+  --line: rgba(201, 168, 106, 0.28);
+  --glow: rgba(255, 214, 160, 0.18);
+  --trust: #c9a86a;
+  --pressure: #d4553f;
+  --truth: #7e9aa6;
+  --ok: #6f8f5f;
+}
+
+:root[data-theme='newspaper'] {
+  --bg: #d9cfb8;
+  --bg-2: #e9e0cc;
+  --paper: #f6efdd;
+  --paper-2: #efe4cc;
+  --ink: #171512;
+  --ink-soft: #3d372e;
+  --muted: #7c6f5b;
+  --accent: #9e3325;
+  --accent-2: #6b5a3e;
+  --curtain: #b9ab90;
+  --curtain-deep: #a2937a;
+  --line: rgba(23, 21, 18, 0.22);
+  --glow: rgba(255, 246, 220, 0.5);
+  --trust: #8a6f3f;
+  --pressure: #9e3325;
+  --truth: #4f6a74;
+  --ok: #5c6f4a;
+}
+
+/* 动效 tokens（与主题无关，见 docs/08 §7） */
+:root {
+  --ease-curtain: cubic-bezier(0.77, 0, 0.18, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 900ms;
+  --stagger: 100ms;
+}

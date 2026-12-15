@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "story": {
+    "id": "seed-desk",
+    "createdAt": 1797292800000,
+    "premise": "入职第一天，我发现工位上坐着另一个「我」。",
+    "brief": {
+      "title": "第七个工位",
+      "logline": "入职第一天，你发现 07 号工位上坐着另一个「我」，工牌和你同名。",
+      "genre": "职场",
+      "tone": "克制、荒诞、微暖",
+      "setting": "互联网公司「明湖科技」的开放工区",
+      "protagonist": "你，刚毕业的新人，工牌还没领到",
+      "dramaticQuestion": "坐在我工位上的那个人是谁？",
+      "themeQuestion": "当公司要你变成另一个自己，你还认得出自己吗？"
+    },
+    "cast": [
+      {
+        "id": "shenmo",
+        "name": "沈默",
+        "role": "镜像",
+        "identity": "坐在 07 号工位上的新人，和你同名同姓",
+        "desire": "替你上完第一周的班",
+        "secret": "他是半年前被裁掉、却从没离开过这张工位的人",
+        "voice": "和你几乎一样的声线，尾音更轻",
+        "silhouette": "tall",
+        "color": "#6f7d8c"
+      },
+      {
+        "id": "tangjie",
+        "name": "唐洁",
+        "role": "对手",
+        "identity": "部门组长，面试时把你招进来的人",
+        "desire": "让 07 号工位的产出一天都不断",
+        "secret": "那份转正表，其实是一张替身交接单",
+        "voice": "干脆利落，句尾总带着笑",
+        "silhouette": "sharp",
+        "color": "#8a6a52"
+      },
+      {
+        "id": "jiangbo",
+        "name": "姜博",
+        "role": "引路人",
+        "identity": "楼下便利店夜班店员，半年前也坐过那张工位",
+        "desire": "劝你别在这家公司签第二遍名字",
+        "secret": "他见过每一个坐在 07 号工位上的人",
+        "voice": "慢条斯理，爱用反问",
+        "silhouette": "sturdy",
+        "color": "#9b8574"
+      }
+    ],
+    "outline": {
+      "title": "第七个工位",
+      "logline": "入职第一天，你发现 07 号工位上坐着另一个「我」，工牌和你同名。",
+      "acts": [
+        {
+          "index": 1,
+          "title": "第七个工位",
+          "goal": "确认工位上坐着的人是谁",
+          "turn": "工牌上的名字和你一模一样，入职日期却是半年前",
+          "scene": {
+            "theme": "theatre",
+            "palette": "cold",
+            "location": "gate",
+            "time": "day",
+            "props": ["poster", "clock", "lamp", "phone"],
+            "mood": "eerie",
+            "focus": "刷不开的门禁闸机"
+          }
+        },
+        {
+          "index": 2,
+          "title": "周报",
+          "goal": "弄清 07 号工位的来历",
+          "turn": "唐洁让你当作没看见，周报上却署着你的名字",
+          "scene": {
+            "theme": "theatre",
+            "palette": "warm",
+            "location": "corridor",
+            "time": "day",
+            "props": ["poster", "window", "clock", "letter"],
+            "mood": "tense",
+            "focus": "07 号工位上的周报"
+          }
+        },
+        {
+          "index": 3,
+          "title": "转正表",
+          "goal": "决定签不签那份转正表",
+          "turn": "沈默说，那份转正表其实是一张替身交接单",
+          "scene": {
+            "theme": "theatre",
+            "palette": "cold",
+            "location": "stairwell",
+            "time": "night",
+            "props": ["lamp", "clock", "phone", "window"],
+            "mood": "calm",
+            "focus": "消防通道里的转正表"
+          }
+        }
+      ],
+      "endings": [
+        {
+          "id": "e_break",
+          "title": "凌晨三点",
+          "archetype": "崩解",
+          "rule": [{ "key": "pressure", "gte": 75 }],
+          "oneLine": "你在空无一人的工区待到凌晨，把工牌还给了闸机。"
+        },
+        {
+          "id": "e_confess",
+          "title": "两个名字",
+          "archetype": "坦白",
+          "rule": [
+            { "key": "trust", "gte": 65 },
+            { "key": "truth", "gte": 60 }
+          ],
+          "oneLine": "你当着全组说出真相，沈默终于摘下了你的工牌。"
+        },
+        {
+          "id": "e_letter",
+          "title": "草稿箱",
+          "archetype": "未寄出的信",
+          "rule": [{ "key": "truth", "gte": 65 }],
+          "oneLine": "你写完了所有证据，却把邮件留在了草稿箱里。"
+        },
+        {
+          "id": "e_ember",
+          "title": "照常打卡",
+          "archetype": "余温",
+          "rule": [],
+          "oneLine": "第二天你照常刷卡上班，07 号工位已经空了。"
+        }
+      ]
+    },
+    "acts": [
+      {
+        "id": "act1",
+        "index": 1,
+        "title": "第七个工位",
+        "goal": "确认工位上坐着的人是谁",
+        "scene": {
+          "theme": "theatre",
+          "palette": "cold",
+          "location": "gate",
+          "time": "day",
+          "props": ["poster", "clock", "lamp", "phone"],
+          "mood": "eerie",
+          "focus": "刷不开的门禁闸机"
+        },
+        "beats": [
+          { "id": "a1b1", "speaker": null, "kind": "narration", "text": "入职第一天，你提前半小时到了明湖科技楼下。大堂的闸机亮着绿灯，前面的同事刷一下卡就进去了。" },
+          { "id": "a1b2", "speaker": null, "kind": "narration", "text": "轮到你时，闸机却红了。屏幕上跳出一行小字：该工位已有人在职。" },
+          { "id": "a1b3", "speaker": null, "kind": "inner", "text": "你低头看手机里的入职通知：07 号工位，直属组长唐洁。没错。" },
+          { "id": "a1b4", "speaker": "tangjie", "kind": "dialogue", "text": "你是新来的吧？不好意思，系统有点延迟。先上去看看你的工位。" },
+          { "id": "a1b5", "speaker": null, "kind": "narration", "text": "唐洁按下了侧门的开关，带你进了电梯。她笑起来很客气，却没有看你的眼睛。" },
+          { "id": "a1b6", "speaker": null, "kind": "narration", "text": "七楼开放工区。靠窗的第七张桌子上亮着屏幕，有人正坐在那里敲代码。" },
+          { "id": "a1b7", "speaker": null, "kind": "inner", "text": "他的侧脸……你停住脚步。那张脸，你在镜子里见过二十二年。" },
+          { "id": "a1b8", "speaker": "shenmo", "kind": "dialogue", "text": "你来了？我等你很久了。" }
+        ],
+        "choices": [
+          {
+            "id": "c1a",
+            "text": "你到底是谁？",
+            "effects": [
+              { "key": "trust", "delta": -12 },
+              { "key": "pressure", "delta": 12 }
+            ]
+          },
+          {
+            "id": "c1b",
+            "text": "走过去，看他屏幕上写着什么",
+            "effects": [
+              { "key": "trust", "delta": 12 },
+              { "key": "truth", "delta": 8 }
+            ]
+          },
+          {
+            "id": "c1c",
+            "text": "退到走廊，拍下他的工牌",
+            "effects": [
+              { "key": "trust", "delta": -8 },
+              { "key": "truth", "delta": 18 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "act2",
+        "index": 2,
+        "title": "周报",
+        "goal": "弄清 07 号工位的来历",
+        "scene": {
+          "theme": "theatre",
+          "palette": "warm",
+          "location": "corridor",
+          "time": "day",
+          "props": ["poster", "window", "clock", "letter"],
+          "mood": "tense",
+          "focus": "07 号工位上的周报"
+        },
+        "beats": [
+          { "id": "a2b1", "speaker": null, "kind": "narration", "text": "走廊尽头的茶水间。唐洁把一份打印好的周报推到你面前，标题栏里写着你的名字。" },
+          { "id": "a2b2", "speaker": "tangjie", "kind": "dialogue", "text": "上周的进度都在这里了。你熟悉一下，明天开始，就由你来交。" },
+          { "id": "a2b3", "speaker": null, "kind": "inner", "text": "周报的署名是你，项目组的群聊里，07 号工位也已经用了你的头像。" },
+          { "id": "a2b4", "speaker": null, "kind": "narration", "text": "茶水间的玻璃上贴着一张半年前的团队合照。最后一排最右边的人被裁掉了，只剩半只袖子。" },
+          { "id": "a2b5", "speaker": "tangjie", "kind": "dialogue", "text": "别多想。有人走，有人来，工位总要有人坐。" },
+          { "id": "a2b6", "speaker": null, "kind": "narration", "text": "你回到工位旁边。沈默把自己的耳机分了一只给你，里面放着一段会议录音。" },
+          { "id": "a2b7", "speaker": "shenmo", "kind": "dialogue", "text": "去年十一月，他们说这个岗位只招一个人。" },
+          { "id": "a2b8", "speaker": null, "kind": "inner", "text": "录音的最后，你听见唐洁的声音：那就让他先顶着，等真正的新人来了再说。" }
+        ],
+        "choices": [
+          {
+            "id": "c2a",
+            "text": "点头，把周报收进包里",
+            "effects": [
+              { "key": "pressure", "delta": -18 },
+              { "key": "truth", "delta": -12 }
+            ]
+          },
+          {
+            "id": "c2b",
+            "text": "把合照从玻璃上揭下来",
+            "effects": [
+              { "key": "pressure", "delta": 18 },
+              { "key": "truth", "delta": 12 }
+            ]
+          },
+          {
+            "id": "c2c",
+            "text": "沈默，那段录音能再放一遍吗",
+            "effects": [
+              { "key": "trust", "delta": 12 },
+              { "key": "truth", "delta": 12 }
+            ],
+            "requires": [{ "key": "trust", "gte": 62 }]
+          }
+        ]
+      },
+      {
+        "id": "act3",
+        "index": 3,
+        "title": "转正表",
+        "goal": "决定签不签那份转正表",
+        "scene": {
+          "theme": "theatre",
+          "palette": "cold",
+          "location": "stairwell",
+          "time": "night",
+          "props": ["lamp", "clock", "phone", "window"],
+          "mood": "calm",
+          "focus": "消防通道里的转正表"
+        },
+        "beats": [
+          { "id": "a3b1", "speaker": null, "kind": "narration", "text": "夜里十点，消防通道的声控灯忽明忽暗。唐洁把一份转正表递到你手里。" },
+          { "id": "a3b2", "speaker": "tangjie", "kind": "dialogue", "text": "签了它，明天起你就是正式员工。" },
+          { "id": "a3b3", "speaker": null, "kind": "inner", "text": "表格的最后一栏不是签名，而是「交接人」三个字。" },
+          { "id": "a3b4", "speaker": null, "kind": "narration", "text": "沈默靠在楼梯扶手上，工牌在胸前轻轻晃。半年前，他也在同一个位置，接过同一张表。" },
+          { "id": "a3b5", "speaker": "shenmo", "kind": "dialogue", "text": "我没有走。我只是签了它，然后变成了下一个坐在工位上等新人的人。" },
+          { "id": "a3b6", "speaker": null, "kind": "narration", "text": "楼下便利店的灯还亮着。你想起夜班店员姜博说过的那句话。" },
+          { "id": "a3b7", "speaker": "jiangbo", "kind": "dialogue", "text": "这张表签的不是转正。签的是把名字，借给公司用一年。" },
+          { "id": "a3b8", "speaker": null, "kind": "narration", "text": "声控灯灭了。黑暗里，只有那支笔的笔尖还亮着一点反光。" }
+        ],
+        "choices": [
+          {
+            "id": "c3a",
+            "text": "把笔放下，先陪沈默下楼",
+            "effects": [
+              { "key": "trust", "delta": 12 },
+              { "key": "pressure", "delta": -8 }
+            ]
+          },
+          {
+            "id": "c3b",
+            "text": "签上名字，回到 07 号工位",
+            "effects": [
+              { "key": "pressure", "delta": 8 },
+              { "key": "truth", "delta": -8 }
+            ]
+          },
+          {
+            "id": "c3c",
+            "text": "把表撕成两半，打开手机录音",
+            "effects": [
+              { "key": "truth", "delta": 18 },
+              { "key": "pressure", "delta": -18 }
+            ],
+            "requires": [{ "key": "truth", "gte": 68 }]
+          }
+        ]
+      }
+    ],
+    "fallback": true
+  },
+  "endings": [
+    {
+      "id": "e_break",
+      "title": "凌晨三点",
+      "archetype": "崩解",
+      "scene": {
+        "theme": "theatre",
+        "palette": "cold",
+        "location": "gate",
+        "time": "night",
+        "props": ["lamp", "poster", "clock"],
+        "mood": "tense",
+        "focus": "熄了灯的闸机"
+      },
+      "beats": [
+        { "id": "e1b1", "speaker": null, "kind": "narration", "text": "你没有签。笔从手里滑下去，在楼梯上弹了两下。" },
+        { "id": "e1b2", "speaker": null, "kind": "narration", "text": "你在空无一人的工区坐到凌晨三点。屏幕的光照着 07 号工位，像照着别人的名字。" },
+        { "id": "e1b3", "speaker": "tangjie", "kind": "dialogue", "text": "没关系。门禁卡放在前台就行。" },
+        { "id": "e1b4", "speaker": null, "kind": "narration", "text": "你把工牌还给了闸机。它滴了一声，绿灯亮起，像是在说：一路走好。" },
+        { "id": "e1b5", "speaker": null, "kind": "narration", "text": "外面的天还没亮。你第一次觉得，不用刷卡的地方，空气是轻的。" }
+      ],
+      "quote": "凌晨三点，办公楼的灯还替你亮着。"
+    },
+    {
+      "id": "e_confess",
+      "title": "两个名字",
+      "archetype": "坦白",
+      "scene": {
+        "theme": "theatre",
+        "palette": "warm",
+        "location": "gate",
+        "time": "dawn",
+        "props": ["poster", "lamp", "clock"],
+        "mood": "hopeful",
+        "focus": "并排的两枚工牌"
+      },
+      "beats": [
+        { "id": "e2b1", "speaker": null, "kind": "narration", "text": "你把转正表举起来，对着声控灯，一字一句念出了「交接人」那一栏。" },
+        { "id": "e2b2", "speaker": null, "kind": "narration", "text": "沈默停了几秒，忽然笑了。他从领口取下工牌，放在你手里。" },
+        { "id": "e2b3", "speaker": "shenmo", "kind": "dialogue", "text": "上面写的是你的名字。现在，它终于可以只是你的了。" },
+        { "id": "e2b4", "speaker": null, "kind": "narration", "text": "第二天早上，唐洁在全组面前收回了那张表。没有人说话，但所有人都摘下了耳机。" },
+        { "id": "e2b5", "speaker": null, "kind": "narration", "text": "闸机的绿灯亮了。这一次，屏幕显示的是两个名字：沈默，和你。" }
+      ],
+      "quote": "名字是借来的，说出口，才是自己的。"
+    },
+    {
+      "id": "e_letter",
+      "title": "草稿箱",
+      "archetype": "未寄出的信",
+      "scene": {
+        "theme": "theatre",
+        "palette": "cold",
+        "location": "corridor",
+        "time": "night",
+        "props": ["window", "lamp", "phone", "letter"],
+        "mood": "calm",
+        "focus": "亮着的邮箱草稿箱"
+      },
+      "beats": [
+        { "id": "e3b1", "speaker": null, "kind": "narration", "text": "你回到出租屋，把录音和那张合照整理成了一份长长的邮件。" },
+        { "id": "e3b2", "speaker": null, "kind": "narration", "text": "收件人是全公司，抄送给了劳动监察。你一个字一个字检查了三遍。" },
+        { "id": "e3b3", "speaker": null, "kind": "inner", "text": "只要按下发送，沈默就能拿回他的名字，你也能。" },
+        { "id": "e3b4", "speaker": null, "kind": "narration", "text": "鼠标停在那里。窗外，对面写字楼的灯一盏一盏熄了。" },
+        { "id": "e3b5", "speaker": null, "kind": "narration", "text": "天快亮的时候，你把邮件保存进了草稿箱。手机响了，是唐洁发来的早会通知。" }
+      ],
+      "quote": "你替沈默写完了全部真相，只差按下去。"
+    },
+    {
+      "id": "e_ember",
+      "title": "照常打卡",
+      "archetype": "余温",
+      "scene": {
+        "theme": "theatre",
+        "palette": "warm",
+        "location": "corridor",
+        "time": "day",
+        "props": ["window", "clock", "poster"],
+        "mood": "hopeful",
+        "focus": "照常亮着的第七个工位"
+      },
+      "beats": [
+        { "id": "e4b1", "speaker": null, "kind": "narration", "text": "第二天，你照常刷卡上班。07 号工位空着，桌上放着一杯还温的美式。" },
+        { "id": "e4b2", "speaker": null, "kind": "narration", "text": "唐洁在群里发了一句：欢迎新同事。没有人提起昨天的事。" },
+        { "id": "e4b3", "speaker": "tangjie", "kind": "dialogue", "text": "周报记得今天下班前发我。" },
+        { "id": "e4b4", "speaker": null, "kind": "narration", "text": "你打开电脑，登录界面上跳出你的名字，和沈默留下的文件夹。" },
+        { "id": "e4b5", "speaker": null, "kind": "narration", "text": "窗外的阳光落在第七张桌子上，像什么都没有发生过。" }
+      ],
+      "quote": "日子照常打卡，有些名字留在原地。"
+    }
+  ]
+}

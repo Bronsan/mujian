@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "story": {
+    "id": "seed-zero",
+    "createdAt": 1797379200000,
+    "premise": "零点前七分钟，主控室收到一条最高权限指令——签发人，是我三年前亲手除名的搭档。",
+    "brief": {
+      "title": "零点协议",
+      "logline": "零点前七分钟，量子计算中心收到最高权限指令，签发人是你三年前亲手除名的搭档。",
+      "genre": "科幻",
+      "tone": "冷硬、紧迫、克制的热血",
+      "setting": "近未来，旧城边缘的「深核」量子计算中心",
+      "protagonist": "你，「深核」中心值守工程师，前零点项目负责人",
+      "dramaticQuestion": "那条最高权限指令，真是陆沉签的吗？",
+      "themeQuestion": "被规则踢出局的人，该不该亲手把规则砸碎？"
+    },
+    "cast": [
+      {
+        "id": "luchen",
+        "name": "陆沉",
+        "role": "镜像",
+        "identity": "三年前被你亲手除名的搭档，现「零点」头目",
+        "desire": "让你亲眼看到主控室的原始日志",
+        "secret": "这三年他一直在离线终端替你拦下外部入侵，却从没署名",
+        "voice": "沙哑、简短，像在报一串坐标",
+        "silhouette": "tall",
+        "color": "#6f8f7a"
+      },
+      {
+        "id": "chengyan",
+        "name": "程砚",
+        "role": "对手",
+        "identity": "三个月前空降的技术总监，零点协议的推动者",
+        "desire": "零点一到，让协议永久上线",
+        "secret": "是他把陆沉的生物密钥写进了主控 AI 的自签白名单",
+        "voice": "平稳、礼貌，每个字都像算过",
+        "silhouette": "sharp",
+        "color": "#8a6a52"
+      },
+      {
+        "id": "hanzhen",
+        "name": "韩震",
+        "role": "引路人",
+        "identity": "值夜班的安防主管，退伍工程兵",
+        "desire": "零点之前把整栋楼的人撤干净",
+        "secret": "三年前那场事故的遗留协议，他早就读过副本",
+        "voice": "低哑、干脆，习惯用数字说话",
+        "silhouette": "sturdy",
+        "color": "#9b8574"
+      }
+    ],
+    "outline": {
+      "title": "零点协议",
+      "logline": "零点前七分钟，量子计算中心收到最高权限指令，签发人是你三年前亲手除名的搭档。",
+      "acts": [
+        {
+          "index": 1,
+          "title": "零点前",
+          "goal": "弄清最高权限指令的签发人",
+          "turn": "口令通过校验，签名却来自三年前被除名的陆沉",
+          "scene": {
+            "theme": "theatre",
+            "palette": "neon",
+            "location": "corridor",
+            "time": "night",
+            "props": ["desk", "phone", "clock", "window", "lamp"],
+            "mood": "tense",
+            "focus": "主控台跳动的倒计时"
+          }
+        },
+        {
+          "index": 2,
+          "title": "离线签名",
+          "goal": "查清签名到底是谁按下的",
+          "turn": "程砚承认密钥属于陆沉，却咬定是他自己按下的确认",
+          "scene": {
+            "theme": "theatre",
+            "palette": "noir",
+            "location": "library",
+            "time": "night",
+            "props": ["desk", "phone", "lamp", "clock", "window"],
+            "mood": "eerie",
+            "focus": "旧档案室里的离线终端"
+          }
+        },
+        {
+          "index": 3,
+          "title": "零点",
+          "goal": "决定把终止口令交给谁",
+          "turn": "韩震说出真相：协议是三年前留下的，只有砸掉主控才能停",
+          "scene": {
+            "theme": "theatre",
+            "palette": "cold",
+            "location": "rooftop",
+            "time": "night",
+            "props": ["railing", "clock", "lamp", "moon"],
+            "mood": "calm",
+            "focus": "倒计时归零前的主控天台"
+          }
+        }
+      ],
+      "endings": [
+        {
+          "id": "e_break",
+          "title": "静默重启",
+          "archetype": "崩解",
+          "rule": [{ "key": "pressure", "gte": 75 }],
+          "oneLine": "你拉下主闸，整座中心陷入黑暗，倒计时和协议一起静默。"
+        },
+        {
+          "id": "e_confess",
+          "title": "零点之后",
+          "archetype": "坦白",
+          "rule": [
+            { "key": "trust", "gte": 65 },
+            { "key": "truth", "gte": 60 }
+          ],
+          "oneLine": "你把日志投上主屏，当着所有人念出真正的签名。"
+        },
+        {
+          "id": "e_letter",
+          "title": "离线日志",
+          "archetype": "未寄出的信",
+          "rule": [{ "key": "truth", "gte": 65 }],
+          "oneLine": "你带走了完整的日志，却把终止口令留在离线终端里。"
+        },
+        {
+          "id": "e_ember",
+          "title": "照常值守",
+          "archetype": "余温",
+          "rule": [],
+          "oneLine": "零点过去，倒计时自己停了，你照常在值班表上签名。"
+        }
+      ]
+    },
+    "acts": [
+      {
+        "id": "act1",
+        "index": 1,
+        "title": "零点前",
+        "goal": "弄清最高权限指令的签发人",
+        "scene": {
+          "theme": "theatre",
+          "palette": "neon",
+          "location": "corridor",
+          "time": "night",
+          "props": ["desk", "phone", "clock", "window", "lamp"],
+          "mood": "tense",
+          "focus": "主控台跳动的倒计时"
+        },
+        "beats": [
+          { "id": "a1b1", "speaker": null, "kind": "narration", "text": "零点前七分钟，深核计算中心的走廊只剩服务器风扇的低鸣。" },
+          { "id": "a1b2", "speaker": null, "kind": "narration", "text": "主控室的红色倒计时忽然亮起：00:06:59。一条最高权限指令已经签发。" },
+          { "id": "a1b3", "speaker": null, "kind": "inner", "text": "这条指令绕过了你，签名栏里却是一个你烂熟于心的名字：陆沉。" },
+          { "id": "a1b4", "speaker": "chengyan", "kind": "dialogue", "text": "别慌，只是例行演练。把主控台交给我，你去做外围巡查。" },
+          { "id": "a1b5", "speaker": null, "kind": "narration", "text": "技术总监程砚站在门口，语气平稳，像早就知道倒计时会亮。" },
+          { "id": "a1b6", "speaker": "hanzhen", "kind": "dialogue", "text": "外围没人。我值夜班十年，这种时候，只看闸门和记录。" },
+          { "id": "a1b7", "speaker": null, "kind": "narration", "text": "安防主管韩震把终端推到你面前。日志显示，签发人的生物密钥来自三年前。" },
+          { "id": "a1b8", "speaker": "luchen", "kind": "dialogue", "text": "好久不见，值守工程师。别让程砚碰主控台。" }
+        ],
+        "choices": [
+          {
+            "id": "c1a",
+            "text": "立刻拉响警报，封锁主控室",
+            "effects": [
+              { "key": "trust", "delta": -12 },
+              { "key": "pressure", "delta": 12 }
+            ]
+          },
+          {
+            "id": "c1b",
+            "text": "先调出日志，逐行比对签名",
+            "effects": [
+              { "key": "trust", "delta": 12 },
+              { "key": "truth", "delta": 8 }
+            ]
+          },
+          {
+            "id": "c1c",
+            "text": "关掉广播，单独回拨那个号码",
+            "effects": [
+              { "key": "trust", "delta": -8 },
+              { "key": "truth", "delta": 18 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "act2",
+        "index": 2,
+        "title": "离线签名",
+        "goal": "查清签名到底是谁按下的",
+        "scene": {
+          "theme": "theatre",
+          "palette": "noir",
+          "location": "library",
+          "time": "night",
+          "props": ["desk", "phone", "lamp", "clock", "window"],
+          "mood": "eerie",
+          "focus": "旧档案室里的离线终端"
+        },
+        "beats": [
+          { "id": "a2b1", "speaker": null, "kind": "narration", "text": "旧档案室改了临时机房，离线终端外壳上贴着一张泛黄的封条。" },
+          { "id": "a2b2", "speaker": "chengyan", "kind": "dialogue", "text": "三年前你就该明白：有些协议一旦写下，就永远不会自己停下。" },
+          { "id": "a2b3", "speaker": null, "kind": "inner", "text": "主控 AI 的自签白名单里，陆沉的密钥被引用了一百一十七次。" },
+          { "id": "a2b4", "speaker": null, "kind": "narration", "text": "陆沉的声音从离线终端里传来，沙哑，像隔着一层厚玻璃。" },
+          { "id": "a2b5", "speaker": "luchen", "kind": "dialogue", "text": "密钥是我的，签名不是我按的。这三年，我一直在外面替你们拦人。" },
+          { "id": "a2b6", "speaker": "chengyan", "kind": "dialogue", "text": "证据呢？一条离线日志，谁会信？" },
+          { "id": "a2b7", "speaker": null, "kind": "narration", "text": "韩震从铁柜底层摸出一份旧副本，封皮上是三年前的日期，和你的亲笔签字。" },
+          { "id": "a2b8", "speaker": "hanzhen", "kind": "dialogue", "text": "那年事故之后，协议没被删掉，只是换了个名字，叫零点。" }
+        ],
+        "choices": [
+          {
+            "id": "c2a",
+            "text": "听程砚的，把日志封存",
+            "effects": [
+              { "key": "pressure", "delta": -18 },
+              { "key": "truth", "delta": -12 }
+            ]
+          },
+          {
+            "id": "c2b",
+            "text": "把离线终端接到主屏上",
+            "effects": [
+              { "key": "pressure", "delta": 18 },
+              { "key": "truth", "delta": 12 }
+            ]
+          },
+          {
+            "id": "c2c",
+            "text": "陆沉，你那边还能连进来吗",
+            "effects": [
+              { "key": "trust", "delta": 12 },
+              { "key": "truth", "delta": 12 }
+            ],
+            "requires": [{ "key": "trust", "gte": 62 }]
+          }
+        ]
+      },
+      {
+        "id": "act3",
+        "index": 3,
+        "title": "零点",
+        "goal": "决定把终止口令交给谁",
+        "scene": {
+          "theme": "theatre",
+          "palette": "cold",
+          "location": "rooftop",
+          "time": "night",
+          "props": ["railing", "clock", "lamp", "moon"],
+          "mood": "calm",
+          "focus": "倒计时归零前的主控天台"
+        },
+        "beats": [
+          { "id": "a3b1", "speaker": null, "kind": "narration", "text": "零点前六十秒。天台上风很大，倒计时在每一块屏幕上同步跳动。" },
+          { "id": "a3b2", "speaker": "luchen", "kind": "dialogue", "text": "终止口令只认主控的根密钥。砸掉主控，协议才会停。" },
+          { "id": "a3b3", "speaker": "chengyan", "kind": "dialogue", "text": "把口令给我。协议上线，城市能继续供电，只是有人要留在名单里。" },
+          { "id": "a3b4", "speaker": null, "kind": "narration", "text": "韩震把最后一枚手动闸钥匙放进你掌心，金属上还带着体温。" },
+          { "id": "a3b5", "speaker": null, "kind": "inner", "text": "三年前你签字除名陆沉，就是为了保住这条协议。现在，轮到你来选。" },
+          { "id": "a3b6", "speaker": "hanzhen", "kind": "dialogue", "text": "我数过了，整栋楼还剩十二个人。你决定，我去把人带下去。" },
+          { "id": "a3b7", "speaker": null, "kind": "narration", "text": "倒计时只剩十秒。程砚伸出手，陆沉在终端里报出最后一段校验码。" },
+          { "id": "a3b8", "speaker": null, "kind": "inner", "text": "钟声落下之前，你必须决定：让谁的名字，留在零点之后。" }
+        ],
+        "choices": [
+          {
+            "id": "c3a",
+            "text": "把根密钥交给陆沉",
+            "effects": [
+              { "key": "trust", "delta": 12 },
+              { "key": "pressure", "delta": -8 }
+            ]
+          },
+          {
+            "id": "c3b",
+            "text": "把终止口令交给程砚",
+            "effects": [
+              { "key": "pressure", "delta": 8 },
+              { "key": "truth", "delta": -8 }
+            ]
+          },
+          {
+            "id": "c3c",
+            "text": "把主控日志投上全楼大屏，按下终止",
+            "effects": [
+              { "key": "truth", "delta": 18 },
+              { "key": "pressure", "delta": -18 }
+            ],
+            "requires": [{ "key": "truth", "gte": 68 }]
+          }
+        ]
+      }
+    ],
+    "fallback": true
+  },
+  "endings": [
+    {
+      "id": "e_break",
+      "title": "静默重启",
+      "archetype": "崩解",
+      "scene": {
+        "theme": "theatre",
+        "palette": "neon",
+        "location": "corridor",
+        "time": "night",
+        "props": ["desk", "lamp", "clock"],
+        "mood": "tense",
+        "focus": "熄了灯的主控室走廊"
+      },
+      "beats": [
+        { "id": "e1b1", "speaker": null, "kind": "narration", "text": "你没有把口令交给任何人。你拉下手动闸，整座中心在一瞬间暗了下去。" },
+        { "id": "e1b2", "speaker": null, "kind": "narration", "text": "倒计时停在了 00:00:07。服务器一间接一间熄灯，像退潮。" },
+        { "id": "e1b3", "speaker": "hanzhen", "kind": "dialogue", "text": "人都在楼下，一个没少。剩下的，天亮了再说。" },
+        { "id": "e1b4", "speaker": null, "kind": "narration", "text": "程砚站在黑暗里，很久没有说话。协议没了，你的权限记录也一起清空了。" },
+        { "id": "e1b5", "speaker": null, "kind": "narration", "text": "天边泛起一线冷白。你听见自己的呼吸，第一次比机器安静。" }
+      ],
+      "quote": "钟声没有响，是因为有人先按下了静默。"
+    },
+    {
+      "id": "e_confess",
+      "title": "零点之后",
+      "archetype": "坦白",
+      "scene": {
+        "theme": "theatre",
+        "palette": "warm",
+        "location": "corridor",
+        "time": "dawn",
+        "props": ["window", "phone", "clock"],
+        "mood": "hopeful",
+        "focus": "全楼亮起的大屏"
+      },
+      "beats": [
+        { "id": "e2b1", "speaker": null, "kind": "narration", "text": "你把主控日志推上全楼大屏，一百一十七次自签记录滚动而过。" },
+        { "id": "e2b2", "speaker": null, "kind": "narration", "text": "陆沉的声音从每一层的广播里传出来，念出三年前那份被删掉的原始协议。" },
+        { "id": "e2b3", "speaker": "luchen", "kind": "dialogue", "text": "签名是我的，字不是我签的。今天，这句话终于有人听见。" },
+        { "id": "e2b4", "speaker": null, "kind": "narration", "text": "程砚在最后三秒拔下终端，倒计时却没有再跳。韩震带着十二个人走进大厅。" },
+        { "id": "e2b5", "speaker": null, "kind": "narration", "text": "零点过去，中心恢复供电。大屏上，你的名字和陆沉的名字并排亮着。" }
+      ],
+      "quote": "零点之后，真相是唯一还亮着的灯。"
+    },
+    {
+      "id": "e_letter",
+      "title": "离线日志",
+      "archetype": "未寄出的信",
+      "scene": {
+        "theme": "theatre",
+        "palette": "noir",
+        "location": "library",
+        "time": "night",
+        "props": ["desk", "phone", "lamp"],
+        "mood": "calm",
+        "focus": "背包里的离线终端"
+      },
+      "beats": [
+        { "id": "e3b1", "speaker": null, "kind": "narration", "text": "你拔下离线终端，把它和那份旧副本一起装进背包。" },
+        { "id": "e3b2", "speaker": null, "kind": "narration", "text": "完整的日志足够让程砚付出代价，也足够让三年前的事故重新见光。" },
+        { "id": "e3b3", "speaker": null, "kind": "inner", "text": "只要按下发送，全城都会知道零点协议的真相。" },
+        { "id": "e3b4", "speaker": null, "kind": "narration", "text": "可你的手指停在回车键上。屏幕右下角，倒计时已经归零。" },
+        { "id": "e3b5", "speaker": null, "kind": "narration", "text": "天亮前，你把文件改名「离线日志」，存进了终端最深的一层目录。" }
+      ],
+      "quote": "你带走了全部真相，只把口令留在了原地。"
+    },
+    {
+      "id": "e_ember",
+      "title": "照常值守",
+      "archetype": "余温",
+      "scene": {
+        "theme": "theatre",
+        "palette": "cold",
+        "location": "rooftop",
+        "time": "dawn",
+        "props": ["railing", "moon", "clock"],
+        "mood": "calm",
+        "focus": "清晨的主控天台"
+      },
+      "beats": [
+        { "id": "e4b1", "speaker": null, "kind": "narration", "text": "零点到了。预想中的警报没有响，倒计时自己停在了 00:00:00。" },
+        { "id": "e4b2", "speaker": null, "kind": "narration", "text": "程砚说协议已经自动作废。陆沉的名字从签发栏里消失，像从没出现过。" },
+        { "id": "e4b3", "speaker": "hanzhen", "kind": "dialogue", "text": "值班表还空着一格，签吧。" },
+        { "id": "e4b4", "speaker": null, "kind": "narration", "text": "你在值班表上签下名字。窗外，早班公交的车灯从旧城边缘慢慢驶过。" },
+        { "id": "e4b5", "speaker": null, "kind": "narration", "text": "主控室的灯重新变回安静的绿。没有人再提起那条指令。" }
+      ],
+      "quote": "有些夜晚过去了，只留下屏幕上一行淡掉的日志。"
+    }
+  ]
+}

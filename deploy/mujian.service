@@ -1,0 +1,21 @@
+# 幕间 Interlude · systemd 单元（单进程，dist + /api 同端口）
+# 安装：
+#   sudo cp deploy/mujian.service /etc/systemd/system/mujian.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now mujian
+# 前提：项目在 /opt/mujian，已 pnpm install && pnpm build，.env 已配置
+[Unit]
+Description=Interlude (mujian) single-process web + API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/mujian
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/mujian/.env
+ExecStart=/usr/bin/env pnpm start
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

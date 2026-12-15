@@ -1,0 +1,11 @@
+# 幕间 Interlude · Cloudflare Tunnel（线上演示用）
+# 前置：本机执行过 `cloudflared tunnel create mujian`（凭据默认位于 ~/.cloudflared/<TUNNEL_ID>.json）
+#      并已 `cloudflared tunnel route dns mujian mujian.lokumi.cloud` 创建 CNAME。
+# 运行：cloudflared tunnel --config deploy/cloudflared.yml run
+# 对应应用：单进程 pnpm start，监听 127.0.0.1:8795（PORT=8795 HOST=127.0.0.1）。
+tunnel: 527c0a18-3709-4d0d-8cd5-f6569780a5f7
+
+ingress:
+  - hostname: mujian.lokumi.cloud
+    service: http://127.0.0.1:8795
+  - service: http_status:404

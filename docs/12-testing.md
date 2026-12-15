@@ -1,0 +1,210 @@
+# 12 · 测试与验收
+
+## 1. 测试分层
+
+| 层 | 工具 | 覆盖 |
+|---|---|---|
+| 单元 | Vitest | schema、状态、门控、结局、校验、图模拟 |
+| 集成 | Vitest + msw / 本地 mock | SSE 解析、修复重试、降级、持久化 |
+| 手工 E2E | 浏览器 | 四条路径、刷新、断网、慢网、键盘、移动端 |
+| 内容抽查 | 人工 | 10 个前提的结构与安全 |
+
+## 2. 单元测试
+
+### 2.1 Schema
+
+- [ ] 种子 JSON 通过 `Story` 校验。
+- [ ] 缺字段、超长文本、非法枚举被拒绝。
+- [ ] `speaker` 不在 cast 中被拒绝。
+- [ ] `delta = 0` 或 `>20` 被拒绝。
+- [ ] 第 1 幕出现 `requires` 被拒绝。
+- [ ] 最后一个结局 rule 非空被拒绝。
+
+### 2.2 状态
+
+- [ ] `applyEffects` 正确加减。
+- [ ] 低于 0 截断到 0，高于 100 截断到 100。
+- [ ] 多效果同时应用，顺序无关。
+
+### 2.3 门控
+
+- [ ] `trust=61` 不显示第 2 幕门控，`62` 显示。
+- [ ] `truth=67` 不显示第 3 幕门控，`68` 显示。
+- [ ] 多个 `requires` 是 AND。
+- [ ] 永远至少有一个无条件选项。
+
+### 2.4 结局
+
+- [ ] `pressure=75, trust=90, truth=90` → 崩解（优先级最高）。
+- [ ] `trust=65, truth=60, pressure<75` → 坦白。
+- [ ] `truth=65, trust<65` → 未寄出的信。
+- [ ] 全 50 → 余温（兜底）。
+- [ ] 阈值边界（>= 而非 >）。
+
+### 2.5 图模拟
+
+- [ ] 种子四条路径分别命中四个结局。
+- [ ] 27 条路径全部有结局，无死路。
+- [ ] 至少 2 个结局可达。
+- [ ] 不可达结局会在导演视图告警。
+
+## 3. 集成测试
+
+- [ ] 用录制的 LLM 响应 fixture 跑完整管线，不请求网络。
+- [ ] 坏 JSON → 修复一次 → 成功。
+- [ ] 连续两次坏 JSON → 返回 `SCHEMA_INVALID` + `fallback: true`。
+- [ ] 超时 → `LLM_TIMEOUT`。
+- [ ] SSE 半包、心跳、空 `data` 不崩溃。
+- [ ] localStorage 不可用时降级为内存保存。
+- [ ] 刷新后从 `stage` 恢复，节拍索引与状态一致。
+
+## 4. 手工 E2E 脚本
+
+### 路径 A（坦白）
+
+听完 → 周野你来说 → 陪我去心理中心；终值 74/32/88；结局「把话说出口」。
+
+### 路径 B（余温）
+
+质问 → 签字 → 明天再说；终值 38/52/30；结局「余温」。
+
+### 路径 C（崩解）
+
+质问 → 放下笔 → 明天再说；终值 38/88/54；结局「雨停之前」。
+
+### 路径 D（未寄出的信）
+
+拍照 → 放下笔 → 别停；终值 54/60/80；结局「未寄出的信」。
+
+每条路径检查：
+
+- [ ] 场景切换不闪白、不重叠。
+- [ ] 打字机可跳过，不串字。
+- [ ] 选项只结算一次。
+- [ ] HUD 数值与预期一致。
+- [ ] 门控选项在正确时机出现/隐藏。
+- [ ] 结局卡与海报内容一致。
+
+### 异常流程
+
+- [ ] 首页断网开演：30s 内进入种子。
+- [ ] 第二幕生成中断网：重试一次后切种子。
+- [ ] 刷新在幕间：重新请求当前幕，不重复扣状态。
+- [ ] 连点选择：只生效一次。
+- [ ] 浏览器后退/前进：不出现空白页。
+- [ ] 缩放 80% / 125%：版式不塌。
+
+### 键盘
+
+- [ ] 空格推进与跳过。
+- [ ] 1/2/3 选择。
+- [ ] D 开关导演，Esc 关闭。
+- [ ] Tab 焦点顺序合理，焦点环可见。
+
+## 5. 兼容矩阵
+
+| 项 | 范围 | 必测 |
+|---|---|---|
+| 浏览器 | Chrome / Edge 最新 | 是 |
+| 分辨率 | 1440×900、1920×1080 | 是 |
+| 移动 | 390×844（iPhone 14） | 是（P1） |
+| 缩放 | 100% / 125% | 是 |
+| 减少动效 | 系统开启 reduced motion | 是 |
+| 字体 | 字体加载失败时回退可读 | 是 |
+| 深色模式 | 产品自带暗色，不跟随系统 | 否 |
+
+## 6. 内容抽查
+
+用 10 个前提各生成一次（校园心理、悬疑、职场、成长、科幻、温情各至少 1 个）：
+
+- [ ] 3 个角色声音可区分。
+- [ ] 没有真实学校/机构名。
+- [ ] 没有自伤/暴力的可操作细节。
+- [ ] 心理题材不诊断、不浪漫化。
+- [ ] 结局留白，不说教。
+- [ ] 第二幕能呼应第一幕选择。
+- [ ] 门控选项语义不同，不是加强版。
+- [ ] 无 Markdown 残留、无乱码、无英文夹生。
+
+## 7. 性能
+
+- [ ] 首屏 JS < 300KB gzip。
+- [ ] 首次可玩 ≤ 20s（正常网络）。
+- [ ] 每幕 ≤ 8s，结局 ≤ 5s。
+- [ ] 场景切换 < 350ms。
+- [ ] 单场景 SVG 节点 < 300。
+- [ ] 海报导出 < 1.5s。
+- [ ] 连续玩 3 部不内存泄漏（Performance 面板堆快照对比）。
+
+## 8. 发布前清单
+
+- [x] `.env` 已配置；`.gitignore` 忽略 `.env` 与 `.env.*`（`.env.example` 例外），服务端日志不记正文与 Key。
+- [x] `pnpm build` 无错误、无未使用依赖。
+- [x] `GET /api/health` 返回 ok（本地与线上均验证）。
+- [x] 生产环境五个端点各跑一次（本地假模型 `pnpm smoke --llm`；线上 `--llm` 未跑以省额度）。
+- [x] 种子文件包含在构建产物中（`pnpm check:bundle`：五部种子标题与 id 已打包）。
+- [x] 404 / 500 页面不白屏（`tests/errors.test.tsx`、`pnpm smoke` 的 API 404 与 SPA 回退）。
+- [x] README 有启动命令、架构图、演示链接（D10：根目录 `README.md`）。
+- [ ] 备份视频与截图已上传（截图已生成到 `docs/assets/screenshots/`；D10 录屏与 U 盘 / 云盘备份待用户完成）。
+- [ ] 演示设备已充满电，通知已关闭。
+
+## 9. 演示日清单
+
+- [ ] 提前 30 分钟到场，测试网络与投影。
+- [ ] 打开演示页与备份页两个标签。
+- [ ] 预热一次生成，确认额度。
+- [ ] `?demo=1` 可随时切换。
+- [ ] 手机热点待命。
+- [ ] 计时器放在视线内（3:00）。
+- [ ] 讲稿关键词一页纸。
+
+## 10. D9 实现备注
+
+### 10.1 新增测试与脚本
+
+- `tests/e2e-d9.test.ts`（7 项，真实 HTTP/SSE + 假 OpenAI 服务，不 mock 网络层）+ `tests/helpers/e2e-harness.ts`（可配 `heartbeatMs` / `briefRaw` / 慢速分片 `slow: { chunks, chunkDelayMs }`）：
+  - **四条路径**（§4 路径 A/B/C/D）：`c1b→c2c→c3c` 坦白《把话说出口》74/32/88；`c1a→c2a→c3b` 余温 38/52/30；`c1a→c2b→c3b` 崩解《雨停之前》38/88/54；`c1c→c2b→c3a` 未寄出的信 54/60/80。每条断言 7 次上游调用顺序 `brief,cast,outline,act1,act2,act3,ending`、结局提示只含被判定骨架、`validateStory` 通过（含门控选项 c2c / c3c 经真实 store `choose` 生效）。
+  - **慢网限速**：上游每阶段 6 片 × 55ms，服务端心跳 25ms 与之交错；断言幕间草稿非空且是第二幕原文的一部分，随后正常进入第二幕、状态与路径正确、5 条 ok 轨迹。
+  - **第二幕生成中断网**：排练后把 fetch 置为拒连并 `navigator.onLine=false`，选择后 2 次尝试失败 → 按 brief.genre「校园悬疑」切到种子《最后一班校车》，从第一幕重演，状态归零、提示 `seedFallback`、上游请求停在 4 次。
+  - **幕间刷新**：真实 HTTP + 内存 localStorage 模块整体重载（`vi.resetModules()`），恢复存档后重新请求当前幕；1.8s 后进入第二幕，状态 38/62/50、路径仍为 1 条；上游序列为 `brief,cast,outline,act1,act2,act2`（旧页在途请求被中止，新页重新请求）。
+- `tests/server-tls.test.ts`（3 项）：自签证书（`tests/fixtures/tls/`）直接 HTTPS 下 `/api/health`、`/api/config` 返回 200 且带 HSTS / nosniff / Referrer-Policy；HSTS 只在 HTTPS 直连或 `X-Forwarded-Proto: https`（含逗号列表）时下发，普通 HTTP 不带；`TLS_CERT_PATH` / `TLS_KEY_PATH` / `HOST` 解析与只配其一的报错。
+- `scripts/check-bundle.mjs`（`pnpm check:bundle`）：首屏 JS gzip 合计 ≤ 300KB、导演视图 `DirectorOverlay-*.js` 为独立懒加载 chunk、五部种子标题与 id 已打包；报告 CSS 与各 chunk 体积。
+- `scripts/smoke.ts`（`pnpm smoke [baseUrl] [--llm]`）：7 项只读健康检查（health / config 不泄露 / 首页 / 静态资源 / SPA 回退 / API 404 / 五端点空体 400），`--llm` 额外按顺序调用 `brief → cast → outline → act → ending`（消耗模型额度）。
+- `package.json`：`check:bundle`、`smoke`、`verify`（`typecheck → test → build → check:bundle`）。
+
+### 10.2 清单对照
+
+- §3 集成测试：SSE 半包 / 心跳 / 空 data、localStorage 降级、坏 JSON 修复与降级、刷新恢复等在此前测试已覆盖；D9 补真实 HTTP 的幕间刷新与断网切种子。
+- §4 手工 E2E：四条路径与刷新 / 断网 / 慢网由 `tests/e2e-d9.test.ts` 自动化；浏览器彩排见 `docs/10-demo-pitch.md` §9（标准 / 慢网 / 种子 3 次 + 幕间刷新实测）。
+- §5 兼容矩阵：D8 已验证 375×812 移动端与旧报纸主题；缩放、reduced motion、键盘等沿用 D4–D7 的实现与测试。
+- §7 性能：全部有实测数据（见 `docs/10-demo-pitch.md` §9、`docs/11-roadmap.md` D9 进度行）；「连续玩 3 部不内存泄漏」未用 Performance 面板做堆快照对比，列为已知未测项。
+- §8 发布前清单：`pnpm build`、`/api/health`、生产五端点（本地假模型 `pnpm smoke --llm`）、种子已打包、API 404 / SPA 回退均已验证；线上地址 `https://mujian.lokumi.cloud` 已部署并通过 `pnpm smoke https://mujian.lokumi.cloud`（7 项只读检查，含安全响应头与 `/api/config` 不泄露；线上 `--llm` 未跑以省额度，完整链路由本地假模型覆盖）；**README 演示链接、备份视频与截图**留到 D10。
+
+## 11. D10 实现备注
+
+### 11.1 角色正 / 背面与测试
+
+- `src/render/silhouettes.ts`：5 套正面主剪影重画（头型、独立手臂 / 袖子、衣身结构；soft 袖子修正为贴合肩线）；新增 `SILHOUETTE_FACES`（正面五官单 path，5 套各不相同）、`SILHOUETTE_BACK_PATHS`（后脑短发 / 发髻 / 兜帽 + 同款衣身背面，5 套互不相同）、`SILHOUETTE_BACK_DETAILS`（发丝 / 发旋、后领、育克、背缝、后开衩、后袋、袖折、鞋底）、`SILHOUETTE_BACK_HIGHLIGHTS`（发顶 / 肩背，均闭合）；原有 `SILHOUETTE_PATHS` / `SILHOUETTE_DETAILS` / `SILHOUETTE_HIGHLIGHTS` / `PLAYER_*` / `SILHOUETTE_BOX` / `PLAYER_BOX` 导出保持不变。
+- `src/render/layers/CharacterLayer.tsx`：`actor.speaker` 为真时画正面三层 + `.scene__actor-face`（全场景恰好 1 条）；其余角色画背面三层、不画 face；actor `<g>` 输出 `data-facing="front" | "back"`。叙述 / 内心时没有说话人，3 个 actor 全部 `back`、无 face 节点（非说话人不增加节点数），主角背影不变。`src/components/ending/CastRow.tsx` 的结局卡 / 海报剪影追加正面五官 path。
+- 测试：`tests/render-layout.test.ts` 新增「D10：5 套剪影都有正面五官与背面两版，正背面轮廓互不相同」（背面 5 个互不相同、以 M 开头且长度 > 200、与正面不同；背面 details > 40；highlights 闭合；faces > 30 且 5 个互不相同；背面 details 与正面不同）。`tests/render-scene.test.tsx`：三幕对白测试断言 3 个 actor、恰 1 个 `data-facing="front"`（说话人）与 2 个 `back`、恰 1 条 `class="scene__actor-face"`、说话人正面路径 + face 出现、其余两人背面三层路径出现；叙述测试断言 3 个 `back`、无 `front`、无 face、全员背面路径出现；剪影覆盖测试改为逐套剪影作为说话人画正面（含五官）、作为配角画背面，且节点数 < 300、背面标记不包含该剪影的 face path。
+
+### 11.2 新种子与测试
+
+- `src/data/seeds/zero.json`（《零点协议》，`seed-zero`，科幻，陆沉 / 程砚 / 韩震）、`overtime.json`（《加时赛》，`seed-overtime`，成长，江野 / 裴锐 / 秦川）：每幕 8 条节拍、5 条结局节拍、四结局，共用同一数值骨架；`brief.contentNote` 均缺省（男性向剧本，无内容备注）；用字经 fontTools 核对三份 woff2 子集全覆盖（曾缺「铎」「砺」→ 定名「韩震」「裴锐」）。
+- `src/lib/seed.ts`：`SEED_IDS` 五项；`RAW_SEEDS` 增加 `seed-zero` / `seed-overtime`；`PREMISE_HINTS` 增加 `/零点|倒计时|主控室|主控|量子|离线签名|密钥|最高权限/` → `seed-zero`、`/决胜局|加时赛|战队|电竞|选手|队长|决赛/` → `seed-overtime`（顺序 bus → desk → zero → overtime，命中即返回；收尾巡检去掉「协议」「指令」「冠军」等通用词，并补通用词不误判反例）。`src/lib/params.ts` 的 `SEED_ALIASES` 增加 `zero` / `seed-zero` / `overtime` / `seed-overtime`。`scripts/check-bundle.mjs` 的 `seedMarkers` 增加两组标题与 id。
+- 测试：`tests/seed-paths.test.ts` 改为「五部内置种子（D8/D10）」——断言 `SEED_IDS` 五项与标题顺序、逐部 `validateStory` / `validateEnding` / `simulatePaths`（`unreachable = []`）与四结局可达，新增「D10 男性向新种子」断言两部标题 / genre / `contentNote` 为 `undefined` / 三位人物 / 四结局标题；`matchSeedByGenre` 增 `科幻 → seed-zero`、`成长 → seed-overtime`、`温情 → 默认`；`matchSeedByPremise` 增零点与总决赛两条。`tests/params-trace.test.ts` 增补 `zero` / `overtime` 与完整 id 解析。`tests/d8-theme-fallback.test.tsx` 设置浮层标题循环加「零点协议」「加时赛」，无 genre 匹配降级用例的 genre 由「成长」改为「温情」。
+- 五部种子均经独立校验脚本（tsx）跑过：`validateStory OK`、17 条合法路径、`simulatePaths.unreachable: []`、结局分布 3 / 4 / 3 / 7。
+
+### 11.3 浏览器验收与 D10 材料
+
+- 环境：Edge headless（`--headless=new`）+ CDP + 本地假 LLM（`startMockLlm` + `e2e-harness` 的 `stageOf` / `replyFor`，按阶段注入 1.2–2.2 s 延迟）+ 真实 Hono `createApp({ serveStatic: true })` 托管 `dist/`，服务端口 8796；临时 mock 服务与脚本验收后删除；全程 0 console error / 0 exception。
+- 验收结论：`?premise=…` 预填首页 → 点「开演」→ 排练单（读本 / 选角完成、正在分幕，3 张角色卡）；`?demo=1&seed=zero` 第一幕第 4 拍程砚（sharp）正面 + 陆沉（tall）/ 韩震（sturdy）背面、faces=1；`?demo=1&seed=overtime` 第一幕第 4 拍江野（tall）正面 + 裴锐（sharp）/ 秦川（sturdy）背面、faces=1；`?demo=1`（夜半琴声）c1b → 第二幕「周野，你来说」带 `.choice--gated` / `.choice__seal`「解锁」/ `.choice__gate-text`「因你此前的选择解锁」→ c2c → 第三幕「陪我去一趟心理中心，现在」同为解锁态 → c3c → 结局《把话说出口》（状态 74 / 32 / 88，整页高 1772px）→ 点击「保存海报」下载 `幕间-夜半琴声-把话说出口.png`（1080×1440，约 1.2 MB），提示「海报已保存」，按钮复位。
+- 截图（`docs/assets/screenshots/`）：`01-home.png`、`02-rehearsal.png`、`03-stage.png`（1600×1000）；`04-gate.png`（1600×1072，整页加高以完整展示三张选项卡与火漆印）；`05-ending.png`（1600×1772，整页）；`05-ending-poster.png`（真实导出海报 1080×1440）。文档：根目录 `README.md`、`docs/15-a4.md`（一页 A4 说明），并更新 `docs/06-scene-renderer.md` §6、`docs/13-seed-story.md` §5、`docs/14-deployment.md`、`docs/10-demo-pitch.md` §6、`docs/07-frontend-design.md`、`docs/README.md`、`docs/11-roadmap.md`。
+
+### 11.4 收尾巡检（D10 之后）
+
+- 海报日期：`PosterFrame` 对 `story.fallback` 的种子剧本取导出当天（`Date.now()`），只有模型生成的剧目用 `story.createdAt`；`tests/ending.test.tsx` 新增固定时钟用例（种子 2026.12.15 / 生成剧目 2026.12.14），并重新真实导出 `docs/assets/screenshots/05-ending-poster.png`（页脚 2026.12.15，0 console error / 0 exception）。
+- 渲染回归：`tests/render-scene.test.tsx` 新增「五部种子逐幕回归（D10）」5 项，对五部种子 × 3 幕分别渲染对白与叙述，断言 1 正 2 背 1 五官 / 3 背 0 五官、节点数 < 300（实测 170–249）与无 NaN / undefined / Infinity。
+- 种子校验：`tests/seed-paths.test.ts` 对每部种子断言恰好 17 条合法路径与四结局分布 3 / 4 / 3 / 7；前提匹配补反例（「离婚协议」「听从指令」「冠军」不再误判为科幻 / 电竞）。
+- 文档与脚本同步：`docs/02` 技术选型表与目录树按实际实现更正（无 Tailwind / Framer Motion，Vitest 3.2，Node ≥ 20）；`docs/08` 区分随包打包字体（思源宋体 600 / 700、霞鹜文楷 400）与仅作回退栈的 JetBrains Mono；`docs/13` 修正加时赛结局奖励场景（gate / gate / corridor / corridor）；`docs/03` / `docs/04` 示例 effects 改为 trust +12、truth +8；`scripts/check-bundle.mjs` 种子日志只列五部片名。
+- 收尾 `pnpm verify`：33 文件 / 381 项通过；首屏 JS gzip 127.31 kB（预算 300 kB），首屏 CSS gzip 15.37 kB，`DirectorOverlay-*.js` gzip 3.68 kB，五部种子已打包。

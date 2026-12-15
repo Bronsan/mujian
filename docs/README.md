@@ -1,0 +1,63 @@
+# 幕间 Interlude · 设计文档
+
+> 一句话，生成一出能玩的戏。
+
+本目录是「幕间」的完整设计文档，按模块拆分。目标：一个人（单人赛道）在 10 天内做出可演示、可复现、可讲清楚的 MVP。
+
+## 文档地图
+
+| 文档 | 内容 | 主要读者 |
+|---|---|---|
+| [00-overview.md](00-overview.md) | 定位、问题、方案、差异化、成功标准 | 所有人 |
+| [01-product-spec.md](01-product-spec.md) | 用户旅程、页面、功能需求、验收标准 | 产品 / 前端 |
+| [02-architecture.md](02-architecture.md) | 技术选型、目录结构、数据流、部署 | 开发 |
+| [03-data-model.md](03-data-model.md) | 全部 zod Schema、运行时状态、持久化 | 开发 |
+| [04-narrative-engine.md](04-narrative-engine.md) | 三幕结构、状态数值、门控、结局判定 | 内容 / 开发 |
+| [05-generation-prompts.md](05-generation-prompts.md) | 五阶段管线、完整 prompt、修复与降级 | 开发 |
+| [06-scene-renderer.md](06-scene-renderer.md) | 纸剧场视觉、SceneSpec → SVG、地点与道具库、角色正 / 背面两版 | 前端 |
+| [07-frontend-design.md](07-frontend-design.md) | 组件树、状态机、打字机、双视图实现 | 前端 |
+| [08-visual-system.md](08-visual-system.md) | 设计原则、主题 tokens、字体、动效、海报 | 设计 / 前端 |
+| [09-api-contract.md](09-api-contract.md) | 端点、SSE 协议、错误码、curl 示例 | 开发 |
+| [10-demo-pitch.md](10-demo-pitch.md) | 3 分钟逐秒脚本、兜底方案、评审问答 | 演示者 |
+| [11-roadmap.md](11-roadmap.md) | D1–D10 排期、每日验收、砍功能顺序 | 开发 |
+| [12-testing.md](12-testing.md) | 单元 / 集成 / 手工测试、发布清单 | 开发 |
+| [13-seed-story.md](13-seed-story.md) | 完整种子剧本《夜半琴声》与其余四部种子摘要（含 D10 男性向《零点协议》《加时赛》） | 开发 |
+| [14-deployment.md](14-deployment.md) | 单进程部署、HTTPS、健康检查与冒烟脚本 | 开发 / 运维 |
+| [15-a4.md](15-a4.md) | 一页 A4 说明（问题、方案、技术、差异化、指标） | 评审 / 提交 |
+| [16-teleprompter.md](16-teleprompter.md) | 3 分钟录屏提词卡：开录前清单、逐秒口播、数值说明、兜底与录完检查 | 演示者 |
+
+## 建议阅读顺序
+
+1. 00 → 01：明确做什么、不做什么。
+2. 02 → 03：定架构与数据结构。
+3. 04 → 05：定玩法与生成。
+4. 06 → 07 → 08：定画面与前端实现。
+5. 09 → 10 → 11 → 12：接口、演示、排期、验收。
+6. 13：D1 就能用的种子剧本。
+
+## 关键决策
+
+| # | 决策 | 理由 |
+|---|---|---|
+| D1 | 选题 10：智能游戏原型与交互式叙事工坊 | 闭环最短、视觉自带上限、赛道最空 |
+| D2 | 渐进式生成：每一幕在玩家选完后才写 | 用真实链路证明「不是预置分支」 |
+| D3 | SceneSpec + SVG 纸剧场，不调用生图 | 统一、零延迟、确定性强、不会被 API 拖垮 |
+| D4 | 双视图：舞台 + 导演 | 舞台负责好看，导演负责可信 |
+| D5 | 单仓库 + Node 代理，Key 不进前端 | 部署一个进程，演示只需一条命令 |
+| D6 | 种子剧本兜底 | 断网、超时、坏 JSON 时也能完整演完 |
+| D7 | 固定三幕、三状态、三角色 | 锁死复杂度，保证 10 天完成 |
+
+## 术语
+
+- **幕（Act）**：故事的三段结构，固定 3 幕。
+- **节拍（Beat）**：一幕里的一条叙述、对白或内心独白。
+- **状态（State）**：信任 `trust`、压力 `pressure`、真相 `truth`，范围 0–100，初始 50。
+- **门控（Gate）**：满足状态阈值才出现的选项。
+- **种子（Seed）**：预写的完整剧本，用于兜底与离线演示。
+- **排练（Rehearsal）**：生成阶段的界面隐喻。
+- **导演视图（Director）**：展示结构、状态与生成轨迹的可信层。
+
+## 状态
+
+v0.1 初稿 · 2026-12-14 · 对应 10 天冲刺。D10 更新（2026-12-15）：角色正 / 背面两版、五部种子（新增《零点协议》《加时赛》）、演示截图（`docs/assets/screenshots/`）、[15-a4.md](15-a4.md)、[16-teleprompter.md](16-teleprompter.md) 与根目录 [README.md](../README.md)。
+线上演示实例：**https://mujian.lokumi.cloud**（部署方式见 [14-deployment.md](14-deployment.md) 方式 E）。
