@@ -87,11 +87,11 @@ curl http://127.0.0.1:8787/api/health
 - 健康检查路径：`/api/health`
 - 在平台面板配置上表环境变量（`PORT` 用平台注入值）；平台边缘自带 HTTPS 并注入 `X-Forwarded-Proto`。
 
-### 方式 E：本机 + Cloudflare Tunnel（当前线上实例）
+### 方式 E：本机 + Cloudflare Tunnel（完整 Node 版）
 
-当前演示地址：**https://mujian.lokumi.cloud**（子域 `mujian`；Cloudflare 边缘终止 TLS，隧道回源本机 `127.0.0.1:8795`）。
+本机完整版地址：`http://127.0.0.1:8795`；隧道配置把 `mujian.lokumi.cloud` 回源到本机 `127.0.0.1:8795`（Cloudflare 边缘终止 TLS）。**注意**：2026-12-15 起域名 `mujian.lokumi.cloud` 的 CNAME 已改为 GitHub Pages 静态站（方式 F）；如需域名重新指向完整版，把 Cloudflare DNS 的 `mujian` CNAME 改回 `527c0a18-3709-4d0d-8cd5-f6569780a5f7.cfargotunnel.com`（Proxied）即可。
 
-- **隧道**：`mujian`（UUID `527c0a18-3709-4d0d-8cd5-f6569780a5f7`），由 `cloudflared tunnel create mujian` 创建，凭据在 `~/.cloudflared/<UUID>.json`（不入库）；`cloudflared tunnel route dns mujian mujian.lokumi.cloud` 已创建 DNS CNAME。与既有 `lkm-blg` 隧道（`blog.lokumi.cloud`）相互独立，不共用配置。
+- **隧道**：`mujian`（UUID `527c0a18-3709-4d0d-8cd5-f6569780a5f7`），由 `cloudflared tunnel create mujian` 创建，凭据在 `~/.cloudflared/<UUID>.json`（不入库）；`cloudflared tunnel route dns mujian mujian.lokumi.cloud` 创建过 DNS CNAME（现已被方式 F 的静态站 CNAME 覆盖）。与既有 `lkm-blg` 隧道（`blog.lokumi.cloud`）相互独立，不共用配置。
 - **隧道配置**：[`deploy/cloudflared.yml`](../deploy/cloudflared.yml)——`mujian.lokumi.cloud → http://127.0.0.1:8795`，其余请求 `http_status:404`；校验命令 `cloudflared --config deploy/cloudflared.yml tunnel ingress validate`。
 - **应用进程**：`PORT=8795 HOST=127.0.0.1 NODE_ENV=production pnpm start`（进程环境变量覆盖 `.env` 的 `PORT` / `HOST`，不改 `.env`；模型配置仍取自 `.env`）。
 - **一键启动 / 重启**（Windows，PowerShell）：
@@ -101,8 +101,18 @@ curl http://127.0.0.1:8787/api/health
   ```
 
   [`deploy/start-online.ps1`](../deploy/start-online.ps1) 会检查：`127.0.0.1:8795` 未监听则隐藏窗口启动应用；没有命令行含 `cloudflared.yml` 的 `cloudflared` 进程则启动隧道。`cloudflared` 不在 PATH 时回退到 `D:\project\lkm-blg\cloudflared\bin\cloudflared.exe`。日志写入 `%LOCALAPPDATA%\mujian\`：`server.log`、`tunnel.log`、`tunnel-err.log`。
-- **验证**：`pnpm smoke https://mujian.lokumi.cloud`（只读，不调模型）；隧道状态可用 `cloudflared tunnel info mujian` 查看。
+- **验证**：`pnpm smoke http://127.0.0.1:8795`（只读，不调模型）；隧道状态可用 `cloudflared tunnel info mujian` 查看。
 - **注意**：实例运行在当前这台电脑上，需保持开机联网；关机 / 重启后重新执行上面的脚本即可恢复。
+
+### 方式 F：GitHub Pages 静态演示站（当前自定义域）
+
+当前 **https://mujian.lokumi.cloud** 由 GitHub Pages 托管前端静态站（公开仓库 `Bronsan/mujian`）：
+
+- **自动部署**：`.github/workflows/deploy-pages.yml` 在 `main` 推送（或手动 `workflow_dispatch`）后执行 `pnpm install --frozen-lockfile` → `pnpm build`（`VITE_STATIC_DEMO=1`）→ 复制 `dist/index.html` 为 `404.html`、写 `.nojekyll` → 发布到 GitHub Pages。构建结果在仓库 Actions → GitHub Pages 环境可查。
+- **静态模式**：`src/lib/static-mode.ts` 读取构建期变量 `VITE_STATIC_DEMO`；开启时首页显示「静态演示版」说明，点「开演」不请求 `/api/*`，按前提关键词 `matchSeedByPremise` 直接切到最贴近的内置种子并提示（`COPY.notices.staticDemo`）。种子设置入口、导演视图、两套皮肤、结局海报全部可用。实时生成需要部署 Node 单进程服务（方式 A–E）。
+- **自定义域**：Pages 设置里 `cname = mujian.lokumi.cloud`，`public/CNAME` 随构建产物写入；Cloudflare DNS 的 `mujian` 记录为 `CNAME bronsan.github.io`，**Proxy status = DNS only**（关闭橙色云，便于 GitHub 自动签发 Let's Encrypt 证书）。首次切换后证书签发需几分钟到数十分钟，期间 HTTP 可用、HTTPS 可能连接重置。
+- **保留的 Tunnel**：`deploy/cloudflared.yml` 与本机 `127.0.0.1:8795` 进程保留，用于完整版；把 DNS 改回 Tunnel CNAME 即可切回。
+- **验证**：`curl -I https://mujian.lokumi.cloud/`；页面引用 `assets/index-*.js`（静态构建 hash）；`/?demo=1&seed=zero` 可直接开演。
 
 ## 4. 健康检查与冒烟
 
@@ -152,5 +162,5 @@ pnpm smoke                                 # 默认 http://127.0.0.1:8787
 ## 7. 验证边界
 
 - **已在仓库内验证**：单进程直接 HTTPS（自签证书，`tests/server-tls.test.ts`，含 HSTS 与安全响应头）、反代 HSTS 判断、`/api/health` 契约、静态托管 / SPA 回退 / 404、`pnpm smoke` 本地实例（不调模型）、`pnpm check:bundle` 预算。
-- **已在线上验证（2026-12-15，https://mujian.lokumi.cloud）**：`GET /api/health` 返回 `{"ok":true,"promptVersion":"2026-12-14.3"}`，响应带 `strict-transport-security: max-age=31536000`、`x-content-type-options: nosniff`、`referrer-policy: no-referrer`；`pnpm smoke https://mujian.lokumi.cloud` 7 项只读检查全部通过（`/api/config`：model=`workbuddy-ai/deepseek-v4.1-flash`、demoMode=false、hasServerKey=true，未泄露密钥 / 上游地址；首页、静态资源、SPA 回退、API 404、五端点空体 400 均符合契约）。
+- **已在 Node 线上实例验证（2026-12-15 早些时候；当时 https://mujian.lokumi.cloud 指向 Cloudflare Tunnel，随后域名 CNAME 改为 GitHub Pages 静态站，该实例仍可在 http://127.0.0.1:8795 访问）**：`GET /api/health` 返回 `{"ok":true,"promptVersion":"2026-12-14.3"}`，响应带 `strict-transport-security: max-age=31536000`、`x-content-type-options: nosniff`、`referrer-policy: no-referrer`；`pnpm smoke https://mujian.lokumi.cloud` 7 项只读检查全部通过（`/api/config`：model=`workbuddy-ai/deepseek-v4.1-flash`、demoMode=false、hasServerKey=true，未泄露密钥 / 上游地址；首页、静态资源、SPA 回退、API 404、五端点空体 400 均符合契约）。
 - **仍需在目标环境确认**：线上 `--llm` 完整五阶段（会消耗模型额度，本次未在线上执行；同一链路已在本地假模型下由 `pnpm smoke --llm` 与 `tests/e2e-d9.test.ts` 验证）；浏览器端 3 分钟演示全程与海报导出按 §5 第 5 步在线上过一遍（D10 录屏时覆盖）。

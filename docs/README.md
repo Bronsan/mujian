@@ -60,4 +60,4 @@
 ## 状态
 
 v0.1 初稿 · 2026-12-14 · 对应 10 天冲刺。D10 更新（2026-12-15）：角色正 / 背面两版、五部种子（新增《零点协议》《加时赛》）、演示截图（`docs/assets/screenshots/`）、[15-a4.md](15-a4.md)、[16-teleprompter.md](16-teleprompter.md) 与根目录 [README.md](../README.md)。
-线上演示实例：**https://mujian.lokumi.cloud**（部署方式见 [14-deployment.md](14-deployment.md) 方式 E）。
+线上演示：**https://mujian.lokumi.cloud**（GitHub Pages 静态演示站，方式 F；完整 Node 版见方式 E / 自部署；仓库 <https://github.com/Bronsan/mujian>）。

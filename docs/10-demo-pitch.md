@@ -17,7 +17,7 @@
 - [ ] 分辨率 1920×1080，缩放 100%，隐藏书签栏。
 - [ ] 录屏软件待命；提前录一版 2'50" 的完整 backup。
 - [ ] 演示稿打印一份，只写关键词，不背长句（录屏专用提词卡见 [16-teleprompter.md](16-teleprompter.md)）。
-- [ ] 线上地址：**https://mujian.lokumi.cloud**（Cloudflare Tunnel `mujian` → 本机 `127.0.0.1:8795`；启动 / 重启见 `docs/14-deployment.md` 方式 E，演示当天提前跑 `deploy/start-online.ps1`）。
+- [ ] 演示实例：**完整版（现场生成）** 用本机 <http://127.0.0.1:8795>（Cloudflare Tunnel `mujian` → 本机 `127.0.0.1:8795`，见 `docs/14-deployment.md` 方式 E，演示当天提前跑 `deploy/start-online.ps1`；也可 `pnpm dev` 用 <http://localhost:5173>）；**静态演示版** <https://mujian.lokumi.cloud> 由 GitHub Pages 托管（`VITE_STATIC_DEMO=1`，仅五部种子，无 `/api`）。
 
 ## 3. 3 分钟逐秒脚本
 
@@ -83,11 +83,11 @@
 
 ## 6. 提交材料清单
 
-- [x] 在线地址：https://mujian.lokumi.cloud（本地启动说明见 `docs/14-deployment.md`）。
-- [ ] 3 分钟演示视频（MP4，≤100MB）：1920×1080、30fps、隐藏书签栏，按 §3 逐秒脚本录约 2'50"；建议先录一版线上 Plan A（或本地 `pnpm dev` 真实生成），再录一版 `?demo=1&seed=zero` 的 Plan C 备份。
+- [x] 在线地址：https://mujian.lokumi.cloud（GitHub Pages 静态演示版，五部种子直接可玩；完整 Node 版启动说明见 `docs/14-deployment.md`）。
+- [ ] 3 分钟演示视频（MP4，≤100MB）：1920×1080、30fps、隐藏书签栏，按 §3 逐秒脚本录约 2'50"；建议先录一版 Plan A（本机完整版 `http://127.0.0.1:8795` 或 `pnpm dev` 真实生成），再录一版 `?demo=1&seed=zero` 的 Plan C 备份。
 - [x] 5 张截图：首页、排练、舞台、门控、结局海报 → `docs/assets/screenshots/`：`01-home.png`（首页）、`02-rehearsal.png`（排练单：读本 / 选角完成、正在分幕）、`03-stage.png`（舞台：`?demo=1&seed=zero` 第一幕第 4 拍，说话人正面 + 两名配角背面）、`04-gate.png`（门控：第二幕「周野，你来说」火漆印「解锁 · 因你此前的选择解锁」）、`05-ending.png`（结局页整页）与 `05-ending-poster.png`（真实点击「保存海报」导出的 1080×1440 海报）。
 - [x] 一页 A4 说明：问题、方案、技术、差异化 → `docs/15-a4.md`。
-- [ ] 代码仓库（根目录 `README.md` 已就绪：启动命令、架构图、演示链接、五部种子与截图；当前目录尚未 `git init` / 上传，由用户提交）。
+- [x] 代码仓库：https://github.com/Bronsan/mujian（公开；README、部署工作流与 GitHub Pages 静态站已就绪）。
 - [x] 种子剧本与演示前提各一份：五部种子在 `src/data/seeds/` 与 `docs/13-seed-story.md`；演示前提见 §3（`保研公示前夜，我的申请表被撕碎了，而深夜的天台传来琴声。`）与首页示例 chip。
 
 ## 7. 现场注意

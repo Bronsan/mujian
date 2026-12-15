@@ -4,7 +4,9 @@
 
 **Vibe Coding 挑战赛 · 个人赛道 · 方向 10（智能游戏原型与交互式叙事工坊）**
 
-在线试玩：**<https://mujian.lokumi.cloud>** · 断网也能演的种子模式：<https://mujian.lokumi.cloud/?demo=1>
+GitHub 仓库：**<https://github.com/Bronsan/mujian>** · 在线试玩（GitHub Pages 静态演示版）：**<https://mujian.lokumi.cloud>** · 种子直达：<https://mujian.lokumi.cloud/?demo=1>
+
+> 在线域名由 GitHub Pages 托管前端静态站（构建时注入 `VITE_STATIC_DEMO=1`）：可直接玩五部内置种子、导出海报；「一句话生成」的实时接口需要 Node 单进程服务，见 [部署](#部署) 与 [docs/14-deployment.md](docs/14-deployment.md)。
 
 输入一句前提，模型化身一个小剧组——读本、选角、分幕、写戏。你每做一个选择，下一幕按你的选择和状态**现场生成**；舞台用纸剧场风格的 SVG 实时布景，导演视图同步展示角色、状态与每一次生成的轨迹。三分钟玩完一部三幕短剧，带走一张 1080×1440 的结局海报。
 
@@ -25,6 +27,7 @@ AI 已经会写故事，但写出来的是「文章」，不是「作品」。�
 - **纸剧场渲染**：模型只输出 `SceneSpec`（地点 / 时间 / 调色板 / 道具 / 氛围），前端用分层 SVG 确定性渲染——不发一次生图请求，风格统一、零等待、刷新不跳变。5 套角色剪影各有**正面 / 背面两版**：说话人正面朝向观众（带五官与衣服正面线稿），其余角色背对观众（后脑、背缝、后领）。
 - **双视图**：舞台负责好看；导演视图（`D` 键或「导演」按钮）展示结构图、角色秘密、状态条与每次生成的耗时 / 模型 / 原始输出摘要，负责可信。
 - **永远演得完**：模型坏 JSON 自动修复一次；失败 / 超时重试后降级到内置种子剧本；断网直接进入种子演示（`?demo=1`），零网络完整演完三幕并导出海报；刷新可从 localStorage 恢复上一场。
+- **静态演示站**：GitHub Pages 构建注入 `VITE_STATIC_DEMO=1`；没有 Node 服务时点「开演」不请求模型，按前提关键词直接切到最贴近的内置种子并提示；五部种子、导演视图、两套皮肤与海报都可用。
 - **两套皮肤**：纸剧场 `theatre`（默认）与旧报纸 `newspaper`（报头外框、纸面舞台、翻页转场），以及 375px 移动端适配。
 - **结局海报**：结局由状态判定原型、模型写收束；`html-to-image` 导出 1080×1440 PNG。
 
@@ -131,8 +134,9 @@ flowchart LR
 
 ```
 mujian/
+├─ .github/workflows/       # deploy-pages.yml：构建静态站并发布到 GitHub Pages
 ├─ docs/                    # 设计文档（见下方索引）与截图 docs/assets/screenshots/
-├─ public/                  # 字体子集（OFL）、纸纹、全息结局卡图集、holo
+├─ public/                  # 字体子集（OFL）、纸纹、全息结局卡图集、holo、CNAME（自定义域）
 ├─ shared/                  # 前后端共用：schema.ts（zod）、constants.ts
 ├─ server/                  # Hono：app.ts / index.ts、routes/story.ts、llm/{client,prompts,parse,validate,repair}.ts、lib/{env,rateLimit,logger}.ts
 ├─ src/
@@ -155,9 +159,9 @@ mujian/
 ## 测试与质量
 
 - `pnpm verify` 全绿：**33 个测试文件 / 381 项测试**；`pnpm build` 产出 `dist/assets/index-*.js` 首屏 gzip **127.31 kB**（预算 300 kB），首屏 CSS gzip 15.37 kB，`DirectorOverlay-*.js` 为独立懒加载 chunk（gzip 3.68 kB），五部种子全部打包。
-- 测试覆盖：状态 / 门控 / 结局判定、`simulatePaths` 穷举（17 条路径、四结局 3 / 4 / 3 / 7）、zod 校验与修复、SSE 解析、真实 HTTP/SSE 四条路径 E2E、慢网限速、幕间断网降级、刷新恢复、导演视图、两套皮肤、375px 移动端断点渲染、五部种子校验、角色正 / 背面剪影与 `data-facing`、场景节点数 < 300、海报导出逻辑等。
+- 测试覆盖：状态 / 门控 / 结局判定、`simulatePaths` 穷举（17 条路径、四结局 3 / 4 / 3 / 7）、zod 校验与修复、SSE 解析、真实 HTTP/SSE 四条路径 E2E、慢网限速、幕间断网降级、刷新恢复、导演视图、两套皮肤、375px 移动端断点渲染、五部种子校验、角色正 / 背面剪影与 `data-facing`、场景节点数 < 300、海报导出逻辑、静态演示模式（`VITE_STATIC_DEMO=1` 直接切种子）等。
 - 浏览器验收（D10，Edge headless + 本地假 LLM + 真实 Hono 托管 `dist/`）：从首页开演一路玩到《把话说出口》结局并真实点击「保存海报」导出 1080×1440 PNG；《零点协议》《加时赛》第一幕对白逐拍校验「说话人 1 个正面 + 配角 2 个背面 + 仅 1 个五官路径」；全程控制台 0 error / 0 exception。
-- 线上冒烟：`pnpm smoke https://mujian.lokumi.cloud` 7 项只读检查通过（`/api/health`、`/api/config` 不泄露、首页、静态资源、SPA 回退、API 404、五端点空体 400）。线上 `--llm` 完整生成未执行（节省模型额度；完整链路已在本地假模型与 E2E 中验证）。
+- Node 部署冒烟：`pnpm smoke http://127.0.0.1:8795` 7 项只读检查通过（`/api/health`、`/api/config` 不泄露、首页、静态资源、SPA 回退、API 404、五端点空体 400）；GitHub Pages 静态站不提供 `/api/*`，冒烟只针对 Node 服务。线上 `--llm` 完整生成未执行（节省模型额度；完整链路已在本地假模型与 E2E 中验证）。
 
 ## 渲染：角色正面 / 背面（D10）
 
@@ -168,9 +172,10 @@ mujian/
 
 ## 部署
 
-- 线上实例：**<https://mujian.lokumi.cloud>**（Cloudflare Tunnel `mujian` → 本机 `127.0.0.1:8795` 的生产进程）。启动 / 重启：`deploy/start-online.ps1`（日志在 `%LOCALAPPDATA%\mujian\`）。
+- **在线静态演示（GitHub Pages）**：**<https://mujian.lokumi.cloud>** ← `Bronsan/mujian` 的 `main` 每次推送由 [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) 自动构建并发布（`VITE_STATIC_DEMO=1`；自定义域来自 `public/CNAME`）。仅托管前端：五部种子、导演视图、两套皮肤、海报保存可用，`/api/*` 实时生成不可用。
+- **完整版（Node 单进程 + 实时生成）**：`pnpm build && pnpm start`（默认 `http://127.0.0.1:8787`）；本机线上实例由 `deploy/start-online.ps1` 启动在 `127.0.0.1:8795`（日志 `%LOCALAPPDATA%\mujian\`），Cloudflare Tunnel 配置保留在 `deploy/cloudflared.yml`，把 `mujian.lokumi.cloud` 的 CNAME 指回 Tunnel 即可让域名恢复完整版。
 - 任意 VPS / Docker：见 [`docs/14-deployment.md`](docs/14-deployment.md)（`Dockerfile`、`deploy/Caddyfile`、`deploy/mujian.service`、HTTPS 直连与反代两种方式、健康检查与冒烟脚本）。
-- 部署后自检：`pnpm smoke https://<host>`。
+- Node 部署自检：`pnpm smoke https://<host>`。
 
 ## 文档索引
 

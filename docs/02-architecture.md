@@ -106,11 +106,13 @@ sequenceDiagram
 
 ```
 mujian/
+├─ .github/workflows/deploy-pages.yml  # main 推送构建静态站并发布 GitHub Pages（VITE_STATIC_DEMO=1）
 ├─ docs/                        # 本套文档（assets/screenshots/ 为演示截图）
 ├─ public/
 │  ├─ fonts/                    # 思源宋体 600/700、霞鹜文楷 400 子集（OFL）
 │  ├─ holo/night-rain-piano/    # 种子结局全息卡图集
 │  ├─ grain.png                 # 纸纹
+│  ├─ CNAME                     # 自定义域 mujian.lokumi.cloud（GitHub Pages）
 │  └─ favicon.svg
 ├─ shared/
 │  ├─ schema.ts                 # zod schema（前后端共用）
@@ -129,7 +131,7 @@ mujian/
 │  ├─ engine/{state,endings,validate,graph,fallback,trend}.ts
 │  ├─ net/{client,sse,pipeline}.ts
 │  ├─ hooks/{useTypewriter,usePrefersReducedMotion}.ts
-│  ├─ lib/{copy,params,storage,session,settings,hash,seed,poster,trace}.ts
+│  ├─ lib/{copy,params,storage,session,settings,hash,seed,poster,trace,static-mode}.ts
 │  ├─ render/
 │  │  ├─ Scene.tsx, scene.css, layout.ts, palette.ts, silhouettes.ts
 │  │  ├─ layers/                # Sky / Backdrop / Prop / Light / Character / FX / SceneFrame

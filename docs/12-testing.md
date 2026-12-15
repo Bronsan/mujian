@@ -208,3 +208,9 @@
 - 种子校验：`tests/seed-paths.test.ts` 对每部种子断言恰好 17 条合法路径与四结局分布 3 / 4 / 3 / 7；前提匹配补反例（「离婚协议」「听从指令」「冠军」不再误判为科幻 / 电竞）。
 - 文档与脚本同步：`docs/02` 技术选型表与目录树按实际实现更正（无 Tailwind / Framer Motion，Vitest 3.2，Node ≥ 20）；`docs/08` 区分随包打包字体（思源宋体 600 / 700、霞鹜文楷 400）与仅作回退栈的 JetBrains Mono；`docs/13` 修正加时赛结局奖励场景（gate / gate / corridor / corridor）；`docs/03` / `docs/04` 示例 effects 改为 trust +12、truth +8；`scripts/check-bundle.mjs` 种子日志只列五部片名。
 - 收尾 `pnpm verify`：33 文件 / 381 项通过；首屏 JS gzip 127.31 kB（预算 300 kB），首屏 CSS gzip 15.37 kB，`DirectorOverlay-*.js` gzip 3.68 kB，五部种子已打包。
+
+### 11.5 GitHub Pages 静态演示站（D10 之后）
+
+- 静态模式：`src/lib/static-mode.ts` 读取构建期 `VITE_STATIC_DEMO`；为 `1` 时 `start()` 不请求模型，按前提关键词 `matchSeedByPremise` 直接 `useSeed` 并提示 `COPY.notices.staticDemo`，首页显示静态演示说明；`tests/static-demo.test.ts`（3 项）覆盖 `isStaticDemo`、开演直接切种子与设置入口换种。
+- 部署：`.github/workflows/deploy-pages.yml` 在 `main` 推送后 `pnpm install --frozen-lockfile` → `VITE_STATIC_DEMO=1 pnpm build` → `index.html` 复制为 `404.html`、写 `.nojekyll` → `actions/deploy-pages@v4`；`public/CNAME` 写入自定义域 `mujian.lokumi.cloud`。仓库公开：https://github.com/Bronsan/mujian（`.env.example` 已改占位符，`.env` / `holo_work` / `holo_cards` 不入库）。
+- 验证：GitHub Actions 部署成功；静态构建 HTML 引用 `index-CgL_LtHo.js`（含「静态演示版」文案），字体与全息图集 200；DNS 切换后 `http://mujian.lokumi.cloud/` 返回 GitHub Pages 静态页。`pnpm verify` 33 文件 / 381 项通过，首屏 JS gzip 127.31 kB、首屏 CSS gzip 15.37 kB。
