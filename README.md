@@ -159,7 +159,7 @@ mujian/
 
 ## 测试与质量
 
-- `pnpm verify` 全绿：**33 个测试文件 / 383 项测试**；`pnpm build` 产出 `dist/assets/index-*.js` 首屏 gzip **136.62 kB**（预算 300 kB），首屏 CSS gzip 21.94 kB，`DirectorOverlay-*.js` 为独立懒加载 chunk（gzip 3.68 kB），五部种子全部打包。
+- `pnpm verify` 全绿：**33 个测试文件 / 383 项测试**；`pnpm build` 产出 `dist/assets/index-*.js` 首屏 gzip **136.62 kB**（预算 300 kB），首屏 CSS gzip 22.10 kB，`DirectorOverlay-*.js` 为独立懒加载 chunk（gzip 3.68 kB），五部种子全部打包。
 - 测试覆盖：状态 / 门控 / 结局判定、`simulatePaths` 穷举（17 条路径、四结局 3 / 4 / 3 / 7）、zod 校验与修复、SSE 解析、真实 HTTP/SSE 四条路径 E2E、慢网限速、幕间断网降级、刷新恢复、导演视图、两套皮肤、375px 移动端断点渲染、五部种子校验、角色正 / 背面剪影与 `data-facing`、剪影正 / 背面暗面与高光、场景节点数 < 300（实测 210–258）、海报导出逻辑、静态演示模式（`VITE_STATIC_DEMO=1` 直接切种子）等。
 - 浏览器验收（D10，Edge headless + 本地假 LLM + 真实 Hono 托管 `dist/`）：从首页开演一路玩到《把话说出口》结局并真实点击「保存海报」导出 1080×1440 PNG；《零点协议》《加时赛》第一幕对白逐拍校验「说话人 1 个正面 + 配角 2 个背面 + 仅 1 个五官路径」；全程控制台 0 error / 0 exception。
 - Node 部署冒烟：`pnpm smoke http://127.0.0.1:8795` 7 项只读检查通过（`/api/health`、`/api/config` 不泄露、首页、静态资源、SPA 回退、API 404、五端点空体 400）；GitHub Pages 静态站不提供 `/api/*`，冒烟只针对 Node 服务。线上 `--llm` 完整生成未执行（节省模型额度；完整链路已在本地假模型与 E2E 中验证）。

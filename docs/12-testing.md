@@ -228,4 +228,11 @@
 - 反馈：「游戏首页界面排版有问题，而且我让你学习的是动画和设计风格，你也没学到位」。
 - 重新研读 Winc 站点 `Base.css` / `Home.css` 与实际页面：`#f7f6f1` 暖纸 / `#1a1a18` 墨黑 / `#5f5f59` 辅助字 / `rgba(26,26,24,.14)` 细线；`--margin` + `--inset` 容器；135° 斜线 hatch 仅显示于左右页边；sticky 顶栏滚动后毛玻璃 + 1px 底线；居中 hero + 两行大字号宋体标题 + 胶囊按钮（ink / outline）；大窗口 chrome（红黄绿三点、标题栏、标签页、侧栏卡片）；`app-pop` / `row-in` / `1.06s step-end` 光标 / `reveal` 扫入等动效，缓动统一 `cubic-bezier(.33,1,.68,1)`。
 - 首页重做：`HomeView` 改为浅色编辑台落地页（顶部品牌 + 导航、居中 hero、`home__hatch`、`剧目工作台` 窗口、三特性卡、5 项数字带、五部种子列表、页脚；`ResumeBar` 改为浅色胶囊条）；新增 `HomePreview.tsx`：真实种子 `Scene` 循环三幕 + 逐字台词（首字延迟 480ms / 每字 56ms / 保持 3s）+ 1.06s 步进光标 + HUD；`global.css` 追加 D12 段（约 1,000 行：light tokens、hatch、sticky bar、hero 动效、工作台窗口、表单、卡片、数字带、种子表、页脚、reveal、≤1040/≤880/≤640 响应式、`prefers-reduced-motion` 降级）；修复旧首页 100vh 裁切与仅换色不改版的问题。
-- 验收：1440×1000 / 1366×768 / 1024×768 / 768×1024 / 390×844 均无横向溢出（`scrollWidth ≤ innerWidth`），桌面与移动端截图核对；表单输入 / 示例 chip / 基调 / 设置浮层交互正常；`pnpm verify`：33 文件 / 383 项通过；首屏 JS gzip 136.62 kB（预算 300 kB）、CSS gzip 21.94 kB、`DirectorOverlay` 3.68 kB、五部种子已打包；`docs/assets/screenshots/01-home.png` 与 `public/submission/01-home.png` 重拍为 1600×1220。
+- 验收：1440×1000 / 1366×768 / 1024×768 / 768×1024 / 390×844 均无横向溢出（`scrollWidth ≤ innerWidth`），桌面与移动端截图核对；表单输入 / 示例 chip / 基调 / 设置浮层交互正常；`pnpm verify`：33 文件 / 383 项通过；首屏 JS gzip 136.62 kB（预算 300 kB）、CSS gzip 22.10 kB、`DirectorOverlay` 3.68 kB、五部种子已打包；`docs/assets/screenshots/01-home.png` 与 `public/submission/01-home.png` 重拍为 1600×1220。
+
+### 11.8 D12 修复：旧报纸主题首页错乱（2026-12-16）
+
+- 现象：用户反馈「完全错乱了」。复现发现当本机主题设置为 `newspaper`（旧报纸）时，新首页 DOM 仍是 D12 新结构，但 D12 样式全部限定在 `:root[data-theme='theatre']`，导致旧报纸主题下回落到旧版 `.home` 的 `display: grid`（230px + 615px 两栏）与浏览器默认链接色，整页错位。
+- 修复：把 D12 首页样式从 `:root[data-theme='theatre']` 改为 `:root[data-theme]`，两套主题共用同一浅色编辑台版式；追加 `:root[data-theme='newspaper']` 的报纸配色覆盖（`#efe6d2` 纸底 / `#fbf3e0` 卡面 / `#171512` 墨色 / `#9e3325` 印泥红），并覆盖旧的 D8 报纸首页规则（更高优先级 + 更晚顺序）。
+- 验收：`newspaper` 与 `theatre` 两主题下 `.home` 均为 `display: block`、`grid: none`，1440×1000 无横向溢出、无控制台报错；`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 136.62 kB、CSS gzip 22.10 kB。
+
