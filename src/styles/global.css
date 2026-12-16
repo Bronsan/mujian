@@ -6143,3 +6143,1684 @@ body {
 :root[data-theme='theatre'] .choice--gated {
   padding-left: 52px;
 }
+
+/* ------------------------------------------------------------------ */
+/* D12：首页改版 —— Winc 式浅色编辑台（Ink & Ivory Landing）              */
+/* 参考 Winc 官网的配色、排版、窗口 chrome、reveal 与光标动效（仅设计语言） */
+/* 仅作用于 theatre 主题的首页；舞台 / 排练 / 结局保持深色剧场。            */
+/* ------------------------------------------------------------------ */
+
+:root[data-theme='theatre'] .app--home {
+  display: block;
+  padding: 0;
+  min-height: 100vh;
+  background: #f7f6f1;
+}
+
+:root[data-theme='theatre']:has(.app--home),
+:root[data-theme='theatre'] body:has(.app--home) {
+  background-color: #f7f6f1;
+  background-image: none;
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.home) {
+    scroll-behavior: smooth;
+  }
+}
+
+:root[data-theme='theatre'] .home {
+  --h-paper: #f7f6f1;
+  --h-card: #fffdf9;
+  --h-ink: #1a1a18;
+  --h-soft: #5f5f59;
+  --h-quiet: #7b796f;
+  --h-rule: rgba(26, 26, 24, 0.14);
+  --h-accent: #c86a2b;
+  --h-inset: clamp(1rem, 2.5vw, 2.25rem);
+  --h-margin: max(clamp(0.875rem, 4vw, 4.5rem), calc((100vw - 1280px) / 2));
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background: var(--h-paper);
+  background-image: none;
+  color: var(--h-ink);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.65;
+  letter-spacing: 0;
+  text-align: left;
+  align-content: normal;
+  justify-content: normal;
+  row-gap: 0;
+  column-gap: 0;
+  grid-template-columns: none;
+  grid-template-rows: none;
+}
+
+:root[data-theme='theatre'] .home a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+/* 左右页边的斜线 hatch（Winc 的标志性留白纹理） */
+:root[data-theme='theatre'] .home__hatch {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(135deg, rgba(26, 26, 24, 0.1) 0 1px, transparent 1px 7px);
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent var(--h-margin),
+      #000 var(--h-margin) calc(var(--h-margin) + var(--h-inset)),
+      transparent calc(var(--h-margin) + var(--h-inset)),
+      transparent calc(100% - var(--h-margin) - var(--h-inset)),
+      #000 calc(100% - var(--h-margin) - var(--h-inset)),
+      #000 calc(100% - var(--h-margin)),
+      transparent calc(100% - var(--h-margin))
+    ),
+    linear-gradient(to bottom, transparent, #000 10rem, #000 calc(100% - 6rem), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent var(--h-margin),
+      #000 var(--h-margin) calc(var(--h-margin) + var(--h-inset)),
+      transparent calc(var(--h-margin) + var(--h-inset)),
+      transparent calc(100% - var(--h-margin) - var(--h-inset)),
+      #000 calc(100% - var(--h-margin) - var(--h-inset)),
+      #000 calc(100% - var(--h-margin)),
+      transparent calc(100% - var(--h-margin))
+    ),
+    linear-gradient(to bottom, transparent, #000 10rem, #000 calc(100% - 6rem), transparent);
+  mask-composite: intersect;
+}
+
+:root[data-theme='theatre'] .home__wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0 auto;
+  padding-inline: calc(var(--h-margin) + var(--h-inset));
+}
+
+/* —— 顶栏 —— */
+
+:root[data-theme='theatre'] .home__topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+:root[data-theme='theatre'] .home__topbar.is-scrolled {
+  background: rgba(247, 246, 241, 0.84);
+  box-shadow: 0 1px 0 var(--h-rule);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+}
+
+:root[data-theme='theatre'] .home__topbar-in {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  height: 56px;
+}
+
+:root[data-theme='theatre'] .home__brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-top: 2px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--h-ink);
+}
+
+:root[data-theme='theatre'] .home__brand em {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--h-quiet);
+}
+
+:root[data-theme='theatre'] .home__nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+:root[data-theme='theatre'] .home__nav a {
+  white-space: nowrap;
+  padding: 5px 10px;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--h-soft);
+  border-radius: 8px;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+:root[data-theme='theatre'] .home__nav a:hover,
+:root[data-theme='theatre'] .home__nav a:focus-visible {
+  color: var(--h-ink);
+  background: rgba(26, 26, 24, 0.06);
+}
+
+/* —— 继续上一场（浅色条） —— */
+
+:root[data-theme='theatre'] .home__resume:empty {
+  display: none;
+}
+
+:root[data-theme='theatre'] .home__resume {
+  padding-top: 14px;
+}
+
+:root[data-theme='theatre'] .home .resume-bar {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 8px 14px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  color: var(--h-ink);
+  background: var(--h-card);
+  border: 1px solid var(--h-rule);
+  border-radius: 999px;
+  box-shadow: 0 14px 30px -22px rgba(30, 30, 20, 0.45);
+}
+
+:root[data-theme='theatre'] .home .resume-bar__main,
+:root[data-theme='theatre'] .home .resume-bar__btn {
+  color: var(--h-ink);
+}
+
+:root[data-theme='theatre'] .home .resume-bar__title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--h-ink);
+  letter-spacing: 0.06em;
+}
+
+:root[data-theme='theatre'] .home .resume-bar__state,
+:root[data-theme='theatre'] .home .resume-bar__text {
+  color: var(--h-soft);
+}
+
+:root[data-theme='theatre'] .home .resume-bar__btn {
+  border: 1px solid var(--h-rule);
+  border-radius: 999px;
+  background: transparent;
+  transition: border-color 0.16s ease, background-color 0.16s ease, opacity 0.16s ease;
+}
+
+:root[data-theme='theatre'] .home .resume-bar__btn:hover {
+  border-color: rgba(26, 26, 24, 0.35);
+  background: rgba(26, 26, 24, 0.05);
+}
+
+:root[data-theme='theatre'] .home .resume-bar__btn--primary {
+  color: var(--h-paper);
+  background: var(--h-ink);
+  border-color: var(--h-ink);
+}
+
+:root[data-theme='theatre'] .home .resume-bar__btn--primary:hover {
+  color: var(--h-paper);
+  background: var(--h-ink);
+  opacity: 0.86;
+}
+
+/* —— Hero 文案 —— */
+
+:root[data-theme='theatre'] .home__hero {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+}
+
+:root[data-theme='theatre'] .home__kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--h-quiet);
+}
+
+:root[data-theme='theatre'] .home__headline {
+  max-width: 14em;
+  margin: 1.25rem auto 1.4rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2.35rem, 5vw, 4.35rem);
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+  color: var(--h-ink);
+  text-wrap: balance;
+}
+
+:root[data-theme='theatre'] .home__headline-line {
+  display: block;
+}
+
+:root[data-theme='theatre'] .home__lede {
+  max-width: 43rem;
+  margin: 0 auto;
+  color: var(--h-soft);
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.4vw, 1.1875rem);
+  line-height: 1.75;
+  text-wrap: balance;
+}
+
+:root[data-theme='theatre'] .home__hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+:root[data-theme='theatre'] .home__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0.8rem 1.35rem;
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  transition: opacity 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+:root[data-theme='theatre'] .home a.home__pill--ink {
+  color: var(--h-paper);
+}
+
+:root[data-theme='theatre'] .home__pill--ink {
+  background: var(--h-ink);
+  color: var(--h-paper);
+}
+
+:root[data-theme='theatre'] .home__pill--ink:hover {
+  opacity: 0.86;
+}
+
+:root[data-theme='theatre'] .home__pill--line {
+  color: var(--h-ink);
+  box-shadow: inset 0 0 0 1px rgba(26, 26, 24, 0.28);
+}
+
+:root[data-theme='theatre'] .home__pill--line:hover {
+  background: rgba(26, 26, 24, 0.055);
+}
+
+/* —— Hero 窗口（剧目工作台） —— */
+
+:root[data-theme='theatre'] .home__showcase {
+  position: relative;
+  z-index: 1;
+  scroll-margin-top: 76px;
+}
+
+:root[data-theme='theatre'] .home__app {
+  position: relative;
+  overflow: hidden;
+  background: var(--h-card);
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--h-rule), 0 40px 90px -30px rgba(30, 30, 20, 0.38);
+  animation: home-window-in 0.9s cubic-bezier(0.33, 1, 0.68, 1) 0.22s both;
+}
+
+@keyframes home-window-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:root[data-theme='theatre'] .home__titlebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 42px;
+  padding: 0 14px;
+  background: #f3f1ea;
+  border-bottom: 1px solid var(--h-rule);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--h-quiet);
+}
+
+:root[data-theme='theatre'] .home__dots {
+  display: inline-flex;
+  gap: 7px;
+  margin-right: 4px;
+}
+
+:root[data-theme='theatre'] .home__dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #d9d5c8;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+:root[data-theme='theatre'] .home__dots i:nth-child(1) {
+  background: #ff5f57;
+}
+
+:root[data-theme='theatre'] .home__dots i:nth-child(2) {
+  background: #febc2e;
+}
+
+:root[data-theme='theatre'] .home__dots i:nth-child(3) {
+  background: #28c840;
+}
+
+:root[data-theme='theatre'] .home__titlebar-name {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--h-ink);
+}
+
+:root[data-theme='theatre'] .home__titlebar-meta {
+  margin-left: auto;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--h-quiet);
+}
+
+:root[data-theme='theatre'] .home__tabbar {
+  display: flex;
+  align-items: stretch;
+  height: 36px;
+  padding: 0 10px;
+  background: #ece9e2;
+  border-bottom: 1px solid var(--h-rule);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+:root[data-theme='theatre'] .home__apptab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  color: var(--h-quiet);
+  border-bottom: 2px solid transparent;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+:root[data-theme='theatre'] .home__apptab:hover {
+  color: var(--h-ink);
+  background: rgba(26, 26, 24, 0.04);
+}
+
+:root[data-theme='theatre'] .home__apptab--on {
+  color: var(--h-ink);
+  background: var(--h-card);
+  border-bottom-color: var(--h-accent);
+}
+
+:root[data-theme='theatre'] .home__apptab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--h-accent);
+}
+
+:root[data-theme='theatre'] .home__tabbar-meta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--h-quiet);
+}
+
+:root[data-theme='theatre'] .home__appbody {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+/* 左侧工作台栏（类 Winc 文件树） */
+:root[data-theme='theatre'] .home__side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 10px 12px;
+  background: #f3f1ea;
+  border-right: 1px solid var(--h-rule);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--h-soft);
+  min-width: 0;
+}
+
+:root[data-theme='theatre'] .home__side-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+}
+
+:root[data-theme='theatre'] .home__side-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--h-accent);
+  color: #fff8ee;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:root[data-theme='theatre'] .home__side-name {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: var(--h-ink);
+  letter-spacing: 0.04em;
+}
+
+:root[data-theme='theatre'] .home__side-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:root[data-theme='theatre'] .home__side-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 7px;
+  border-radius: 6px;
+  color: var(--h-soft);
+}
+
+:root[data-theme='theatre'] .home__side-steps li span {
+  color: var(--h-quiet);
+  font-size: 10px;
+}
+
+:root[data-theme='theatre'] .home__side-steps li.is-on {
+  background: rgba(26, 26, 24, 0.065);
+  color: var(--h-ink);
+}
+
+:root[data-theme='theatre'] .home__side-steps li.is-on span {
+  color: var(--h-accent);
+}
+
+:root[data-theme='theatre'] .home__side-label {
+  margin: 4px 0 0;
+  padding: 8px 7px 0;
+  border-top: 1px solid var(--h-rule);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: var(--h-quiet);
+}
+
+:root[data-theme='theatre'] .home__side-seeds {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:root[data-theme='theatre'] .home__side-seeds a {
+  display: grid;
+  grid-template-columns: 7px minmax(0, auto) 1fr;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  color: var(--h-soft);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+:root[data-theme='theatre'] .home__side-seeds a:hover {
+  background: rgba(26, 26, 24, 0.055);
+  color: var(--h-ink);
+}
+
+:root[data-theme='theatre'] .home__side-seeds i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b9b5a8;
+}
+
+:root[data-theme='theatre'] .home__side-seeds a[data-swatch='blue'] i {
+  background: #2f4fb8;
+}
+
+:root[data-theme='theatre'] .home__side-seeds a[data-swatch='ochre'] i {
+  background: #d9a532;
+}
+
+:root[data-theme='theatre'] .home__side-seeds a[data-swatch='green'] i {
+  background: #4c7e37;
+}
+
+:root[data-theme='theatre'] .home__side-seeds a[data-swatch='red'] i {
+  background: #cf3f2c;
+}
+
+:root[data-theme='theatre'] .home__side-seeds a[data-swatch='violet'] i {
+  background: #6b55b3;
+}
+
+:root[data-theme='theatre'] .home__side-seeds span {
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: 12px;
+}
+
+:root[data-theme='theatre'] .home__side-seeds em {
+  justify-self: end;
+  font-style: normal;
+  font-size: 9px;
+  color: var(--h-quiet);
+  white-space: nowrap;
+}
+
+:root[data-theme='theatre'] .home__side-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding: 10px 7px 0;
+  border-top: 1px solid var(--h-rule);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--h-quiet);
+}
+
+:root[data-theme='theatre'] .home__main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  min-width: 0;
+}
+
+/* 预览面板（左） */
+:root[data-theme='theatre'] .home__preview-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 12px;
+  background: #f6f4ee;
+  border-right: 1px solid var(--h-rule);
+  min-width: 0;
+}
+
+:root[data-theme='theatre'] .home__pane-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--h-rule);
+}
+
+:root[data-theme='theatre'] .home__pane-head--preview {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+:root[data-theme='theatre'] .home__pane-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--h-accent);
+}
+
+:root[data-theme='theatre'] .home__pane-title {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--h-ink);
+}
+
+:root[data-theme='theatre'] .home__preview-title {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--h-ink);
+}
+
+:root[data-theme='theatre'] .home__preview-title b {
+  margin-right: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--h-accent);
+}
+
+:root[data-theme='theatre'] .home__preview-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--h-quiet);
+  white-space: nowrap;
+}
+
+:root[data-theme='theatre'] .home__stagepane-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #0a0908;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22), 0 18px 34px -22px rgba(20, 16, 10, 0.55);
+}
+
+:root[data-theme='theatre'] .home__stagepane-frame > .scene {
+  position: absolute;
+  inset: 0;
+  animation: home-scene-in 0.75s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+@keyframes home-scene-in {
+  from {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:root[data-theme='theatre'] .home__stagepane-chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  padding: 4px 9px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #f2efe6;
+  background: rgba(16, 15, 14, 0.62);
+  border: 1px solid rgba(242, 239, 230, 0.16);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+:root[data-theme='theatre'] .home__stagepane-hud {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  display: flex;
+  gap: 5px;
+}
+
+:root[data-theme='theatre'] .home__stagepane-hud span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 7px;
+  font-family: var(--font-mono);
+  line-height: 1.15;
+  background: rgba(16, 15, 14, 0.62);
+  border: 1px solid rgba(242, 239, 230, 0.16);
+  border-radius: 6px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+:root[data-theme='theatre'] .home__stagepane-hud em {
+  font-style: normal;
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  color: rgba(242, 239, 230, 0.62);
+}
+
+:root[data-theme='theatre'] .home__stagepane-hud b {
+  font-size: 12px;
+  font-weight: 500;
+  color: #f2efe6;
+}
+
+:root[data-theme='theatre'] .home__stagepane-hud span[data-state='trust'] b {
+  color: #e2ad4f;
+}
+
+:root[data-theme='theatre'] .home__stagepane-hud span[data-state='pressure'] b {
+  color: #e0684a;
+}
+
+:root[data-theme='theatre'] .home__stagepane-hud span[data-state='truth'] b {
+  color: #7fa7b2;
+}
+
+:root[data-theme='theatre'] .home__stagepane-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 34px 16px 12px;
+  color: #f2efe6;
+  background: linear-gradient(to top, rgba(8, 8, 10, 0.95) 0%, rgba(8, 8, 10, 0.72) 56%, rgba(8, 8, 10, 0) 100%);
+  pointer-events: none;
+}
+
+:root[data-theme='theatre'] .home__stagepane-speaker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: #f0b429;
+}
+
+:root[data-theme='theatre'] .home__stagepane-line {
+  min-height: 1.55em;
+  font-family: var(--font-kai);
+  font-size: 15.5px;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: #f2efe6;
+}
+
+:root[data-theme='theatre'] .home__caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.16em;
+  background: #f0b429;
+  animation: home-blink 1.06s step-end infinite;
+}
+
+@keyframes home-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+:root[data-theme='theatre'] .home__preview-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--h-quiet);
+}
+
+:root[data-theme='theatre'] .home__preview-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 表单面板（右） */
+:root[data-theme='theatre'] .home .home__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 20px 18px;
+  background: var(--h-card);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  min-width: 0;
+}
+
+:root[data-theme='theatre'] .home .composer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+:root[data-theme='theatre'] .home .composer__label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--h-soft);
+}
+
+:root[data-theme='theatre'] .home .composer__label::before {
+  content: '01 / ';
+  color: var(--h-accent);
+}
+
+:root[data-theme='theatre'] .home .composer__input {
+  width: 100%;
+  min-height: 104px;
+  padding: 12px 14px;
+  resize: vertical;
+  font-family: var(--font-kai);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--h-ink);
+  background: #fffefb;
+  border: 1px solid var(--h-rule);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 2px rgba(26, 26, 24, 0.04);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+:root[data-theme='theatre'] .home .composer__input::placeholder {
+  color: rgba(26, 26, 24, 0.42);
+}
+
+:root[data-theme='theatre'] .home .composer__input:focus-visible {
+  outline: 2px solid var(--h-ink);
+  outline-offset: 2px;
+  border-color: transparent;
+}
+
+:root[data-theme='theatre'] .home .composer__meta {
+  display: flex;
+  justify-content: flex-end;
+}
+
+:root[data-theme='theatre'] .home .composer__counter {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--h-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme='theatre'] .home .chips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+:root[data-theme='theatre'] .home .chips__label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--h-soft);
+}
+
+:root[data-theme='theatre'] .home .chips__label::before {
+  content: '02 / ';
+  color: var(--h-accent);
+}
+
+:root[data-theme='theatre'] .home .chips__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+:root[data-theme='theatre'] .home .chip {
+  padding: 6px 10px;
+  font-family: var(--font-kai);
+  font-size: 12.5px;
+  line-height: 1.55;
+  text-align: left;
+  color: var(--h-soft);
+  background: #fffefb;
+  border: 1px solid var(--h-rule);
+  border-radius: 8px;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+:root[data-theme='theatre'] .home .chip:hover {
+  color: var(--h-ink);
+  border-color: rgba(26, 26, 24, 0.32);
+  background: #fff;
+  transform: none;
+}
+
+:root[data-theme='theatre'] .home .chip[aria-pressed='true'] {
+  color: var(--h-ink);
+  background: #fff;
+  border-color: var(--h-ink);
+  box-shadow: inset 0 0 0 1px var(--h-ink);
+}
+
+:root[data-theme='theatre'] .home .tones {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+:root[data-theme='theatre'] .home .tones__label {
+  margin-right: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--h-soft);
+}
+
+:root[data-theme='theatre'] .home .tones__label::before {
+  content: '03 / ';
+  color: var(--h-accent);
+}
+
+:root[data-theme='theatre'] .home .tone {
+  min-width: 56px;
+  min-height: 32px;
+  padding: 5px 14px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  color: var(--h-soft);
+  background: transparent;
+  border: 1px solid var(--h-rule);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+:root[data-theme='theatre'] .home .tone:hover {
+  color: var(--h-ink);
+  border-color: rgba(26, 26, 24, 0.32);
+}
+
+:root[data-theme='theatre'] .home .tone[aria-checked='true'] {
+  color: var(--h-paper);
+  background: var(--h-ink);
+  border-color: var(--h-ink);
+}
+
+:root[data-theme='theatre'] .home__panel-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+:root[data-theme='theatre'] .home__panel-actions .home__start {
+  align-self: auto;
+  min-width: 132px;
+  padding: 12px 34px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  color: var(--h-paper);
+  background: var(--h-ink);
+  border: 1px solid var(--h-ink);
+  border-radius: 999px;
+  box-shadow: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.16s ease, background-color 0.2s ease;
+}
+
+:root[data-theme='theatre'] .home__panel-actions .home__start::after {
+  content: none;
+  display: none;
+}
+
+:root[data-theme='theatre'] .home__panel-actions .home__start:hover:not(:disabled) {
+  opacity: 0.86;
+  background: var(--h-ink);
+  box-shadow: none;
+  transform: none;
+}
+
+:root[data-theme='theatre'] .home__panel-actions .home__start:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+:root[data-theme='theatre'] .home__panel-actions .home__start:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+:root[data-theme='theatre'] .home .home__hint,
+:root[data-theme='theatre'] .home .home__static-note {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--h-quiet);
+}
+
+/* —— 下方信息区（Winc 式 section head / cards / numbers / seeds） —— */
+
+:root[data-theme='theatre'] .home__features {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(4rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
+  scroll-margin-top: 56px;
+}
+
+:root[data-theme='theatre'] .home__seedsec {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(4rem, 7vw, 5.5rem);
+  scroll-margin-top: 56px;
+}
+
+:root[data-theme='theatre'] .home__sec-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  align-items: end;
+  gap: 0.9rem 3rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--h-rule);
+}
+
+:root[data-theme='theatre'] .home__sec-head .home__kicker {
+  grid-column: 1 / -1;
+}
+
+:root[data-theme='theatre'] .home__h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 2.9vw, 2.5rem);
+  line-height: 1.22;
+  letter-spacing: 0.01em;
+  color: var(--h-ink);
+  text-wrap: balance;
+}
+
+:root[data-theme='theatre'] .home__aside {
+  justify-self: end;
+  width: min(25rem, 100%);
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--h-soft);
+}
+
+:root[data-theme='theatre'] .home__feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+:root[data-theme='theatre'] .home__feature {
+  padding: 20px 22px 22px;
+  background: var(--h-card);
+  border: 1px solid var(--h-rule);
+  border-radius: 14px;
+  transition: transform 0.25s cubic-bezier(0.33, 1, 0.68, 1), box-shadow 0.25s cubic-bezier(0.33, 1, 0.68, 1), border-color 0.25s ease;
+}
+
+:root[data-theme='theatre'] .home__feature:hover {
+  transform: translateY(-3px);
+  border-color: rgba(26, 26, 24, 0.24);
+  box-shadow: 0 20px 40px -28px rgba(30, 30, 20, 0.35);
+}
+
+:root[data-theme='theatre'] .home__feature-no {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--h-accent);
+}
+
+:root[data-theme='theatre'] .home__feature h3 {
+  margin: 8px 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  color: var(--h-ink);
+}
+
+:root[data-theme='theatre'] .home__feature p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--h-soft);
+}
+
+:root[data-theme='theatre'] .home__numbers {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--h-rule);
+  border-bottom: 1px solid var(--h-rule);
+}
+
+:root[data-theme='theatre'] .home__stat {
+  padding: 18px 18px 16px;
+  border-left: 1px solid var(--h-rule);
+}
+
+:root[data-theme='theatre'] .home__stat:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+:root[data-theme='theatre'] .home__stat dd {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  line-height: 1.1;
+  color: var(--h-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme='theatre'] .home__stat dt {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: 0.875rem;
+  color: var(--h-soft);
+}
+
+:root[data-theme='theatre'] .home__seedlist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--h-rule);
+}
+
+:root[data-theme='theatre'] .home__seedrow {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(7.5rem, 0.8fr) 5rem minmax(0, 2fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 0.4rem;
+  border-top: 1px solid var(--h-rule);
+  transition: background-color 0.18s ease, padding-left 0.18s ease;
+}
+
+:root[data-theme='theatre'] .home__seedrow:hover {
+  background: rgba(26, 26, 24, 0.04);
+  padding-left: 0.8rem;
+}
+
+:root[data-theme='theatre'] .home__seedno {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--h-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme='theatre'] .home__seedtitle {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--h-ink);
+  white-space: nowrap;
+}
+
+:root[data-theme='theatre'] .home__seedgenre {
+  justify-self: start;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--h-soft);
+  border: 1px solid var(--h-rule);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+:root[data-theme='theatre'] .home__seedpremise {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--h-soft);
+}
+
+:root[data-theme='theatre'] .home__seedgo {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--h-quiet);
+  white-space: nowrap;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+:root[data-theme='theatre'] .home__seedrow:hover .home__seedgo {
+  color: var(--h-ink);
+}
+
+/* —— 页脚 —— */
+
+:root[data-theme='theatre'] .home .home__footer {
+  position: relative;
+  z-index: 1;
+  display: block;
+  grid-column: auto;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--h-rule);
+  background: transparent;
+}
+
+:root[data-theme='theatre'] .home__footer-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2.5rem;
+  flex-wrap: wrap;
+  padding-block: 1.75rem 2.25rem;
+}
+
+:root[data-theme='theatre'] .home .home__footer-brand {
+  min-width: 0;
+}
+
+:root[data-theme='theatre'] .home .home__subtitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: var(--h-ink);
+}
+
+:root[data-theme='theatre'] .home .home__note {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  color: var(--h-quiet);
+}
+
+:root[data-theme='theatre'] .home .home__note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(26, 26, 24, 0.3);
+}
+
+:root[data-theme='theatre'] .home .home__note a:hover {
+  color: var(--h-ink);
+  text-decoration-color: var(--h-ink);
+}
+
+:root[data-theme='theatre'] .home__footer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:root[data-theme='theatre'] .home .home__director,
+:root[data-theme='theatre'] .home .home__settings {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 6px 14px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+  color: var(--h-soft);
+  background: transparent;
+  border: 1px solid var(--h-rule);
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+:root[data-theme='theatre'] .home .home__director:hover,
+:root[data-theme='theatre'] .home .home__settings:hover {
+  color: var(--h-ink);
+  border-color: rgba(26, 26, 24, 0.35);
+  background: rgba(26, 26, 24, 0.05);
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-theme='theatre'] .home .director-toggle__kbd {
+  background: rgba(26, 26, 24, 0.06);
+  border-color: var(--h-rule);
+  color: var(--h-quiet);
+}
+
+/* —— 入场与滚动显现动效 —— */
+
+:root[data-theme='theatre'] .home__hero .home__kicker {
+  animation: home-rise 0.7s cubic-bezier(0.33, 1, 0.68, 1) 0.04s both;
+}
+
+:root[data-theme='theatre'] .home__headline-line:nth-child(1) {
+  animation: home-rise 0.75s cubic-bezier(0.33, 1, 0.68, 1) 0.1s both;
+}
+
+:root[data-theme='theatre'] .home__headline-line:nth-child(2) {
+  animation: home-rise 0.75s cubic-bezier(0.33, 1, 0.68, 1) 0.18s both;
+}
+
+:root[data-theme='theatre'] .home__lede {
+  animation: home-rise 0.75s cubic-bezier(0.33, 1, 0.68, 1) 0.24s both;
+}
+
+:root[data-theme='theatre'] .home__hero-actions {
+  animation: home-rise 0.75s cubic-bezier(0.33, 1, 0.68, 1) 0.31s both;
+}
+
+@keyframes home-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:root[data-theme='theatre'] .home--js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+:root[data-theme='theatre'] .home--js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.65s cubic-bezier(0.33, 1, 0.68, 1), transform 0.65s cubic-bezier(0.33, 1, 0.68, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+:root[data-theme='theatre'] .home--js .home__feature[data-reveal].is-in:hover {
+  transform: translateY(-3px);
+}
+
+/* —— 响应式 —— */
+
+@media (max-width: 1040px) {
+  :root[data-theme='theatre'] .home__appbody {
+    grid-template-columns: 1fr;
+  }
+
+  :root[data-theme='theatre'] .home__side {
+    display: none;
+  }
+}
+
+@media (max-width: 880px) {
+  :root[data-theme='theatre'] .home__main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  :root[data-theme='theatre'] .home__preview-pane {
+    border-right: 0;
+    border-bottom: 1px solid var(--h-rule);
+  }
+
+  :root[data-theme='theatre'] .home__sec-head {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  :root[data-theme='theatre'] .home__aside {
+    justify-self: start;
+    width: 100%;
+  }
+
+  :root[data-theme='theatre'] .home__feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  :root[data-theme='theatre'] .home__numbers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :root[data-theme='theatre'] .home__stat:nth-child(4) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  :root[data-theme='theatre'] .home__stat:nth-child(n + 4) {
+    border-top: 1px solid var(--h-rule);
+  }
+
+  :root[data-theme='theatre'] .home__seedrow {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    gap: 0.35rem 0.8rem;
+  }
+
+  :root[data-theme='theatre'] .home__seedgenre {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  :root[data-theme='theatre'] .home__seedpremise {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    -webkit-line-clamp: 2;
+  }
+
+  :root[data-theme='theatre'] .home__seedgo {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  :root[data-theme='theatre'] .home__topbar-in {
+    height: 50px;
+  }
+
+  :root[data-theme='theatre'] .home__brand {
+    font-size: 19px;
+  }
+
+  :root[data-theme='theatre'] .home__nav a:nth-child(2),
+  :root[data-theme='theatre'] .home__nav a:nth-child(3) {
+    display: none;
+  }
+
+  :root[data-theme='theatre'] .home__nav a {
+    padding: 4px 7px;
+    font-size: 13px;
+  }
+
+  :root[data-theme='theatre'] .home__hero {
+    padding-block: 2.75rem 2rem;
+  }
+
+  :root[data-theme='theatre'] .home__headline {
+    font-size: clamp(1.9rem, 8.3vw, 2.4rem);
+    margin: 1rem auto 1.1rem;
+  }
+
+  :root[data-theme='theatre'] .home__lede {
+    font-size: 0.97rem;
+    line-height: 1.7;
+  }
+
+  :root[data-theme='theatre'] .home__pill {
+    padding: 0.72rem 1.1rem;
+    font-size: 0.875rem;
+  }
+
+  :root[data-theme='theatre'] .home__app {
+    border-radius: 12px;
+  }
+
+  :root[data-theme='theatre'] .home__titlebar {
+    height: 38px;
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  :root[data-theme='theatre'] .home__dots i {
+    width: 9px;
+    height: 9px;
+  }
+
+  :root[data-theme='theatre'] .home__titlebar-meta,
+  :root[data-theme='theatre'] .home__tabbar-meta {
+    display: none;
+  }
+
+  :root[data-theme='theatre'] .home__tabbar {
+    padding: 0 4px;
+  }
+
+  :root[data-theme='theatre'] .home__apptab {
+    padding: 0 10px;
+    font-size: 10.5px;
+  }
+
+  :root[data-theme='theatre'] .home__preview-pane {
+    padding: 10px 10px 8px;
+    gap: 8px;
+  }
+
+  :root[data-theme='theatre'] .home__stagepane-chip {
+    display: none;
+  }
+
+  :root[data-theme='theatre'] .home__stagepane-hud {
+    top: 6px;
+    right: 6px;
+    gap: 3px;
+  }
+
+  :root[data-theme='theatre'] .home__stagepane-hud span {
+    padding: 3px 5px;
+  }
+
+  :root[data-theme='theatre'] .home__stagepane-hud em {
+    font-size: 7.5px;
+  }
+
+  :root[data-theme='theatre'] .home__stagepane-hud b {
+    font-size: 10.5px;
+  }
+
+  :root[data-theme='theatre'] .home__stagepane-caption {
+    padding: 24px 10px 8px;
+  }
+
+  :root[data-theme='theatre'] .home__stagepane-line {
+    font-size: 13.5px;
+  }
+
+  :root[data-theme='theatre'] .home .home__panel {
+    padding: 14px 14px 16px;
+    gap: 12px;
+  }
+
+  :root[data-theme='theatre'] .home .composer__input {
+    min-height: 92px;
+    font-size: 16px;
+  }
+
+  :root[data-theme='theatre'] .home__panel-actions {
+    gap: 8px;
+  }
+
+  :root[data-theme='theatre'] .home__panel-actions .home__start {
+    width: 100%;
+    min-width: 0;
+  }
+
+  :root[data-theme='theatre'] .home__features {
+    padding-block: 3rem 2rem;
+  }
+
+  :root[data-theme='theatre'] .home__seedsec {
+    padding-block: 1.75rem 3rem;
+  }
+
+  :root[data-theme='theatre'] .home__numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root[data-theme='theatre'] .home__stat {
+    padding: 14px 12px 12px;
+  }
+
+  :root[data-theme='theatre'] .home__stat:nth-child(n) {
+    border-left: 1px solid var(--h-rule);
+    border-top: 1px solid var(--h-rule);
+    padding-left: 12px;
+  }
+
+  :root[data-theme='theatre'] .home__stat:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  :root[data-theme='theatre'] .home__stat:nth-child(-n + 2) {
+    border-top: 0;
+  }
+
+  :root[data-theme='theatre'] .home__seedrow {
+    padding: 0.8rem 0.15rem;
+  }
+
+  :root[data-theme='theatre'] .home__seedtitle {
+    font-size: 1.05rem;
+  }
+
+  :root[data-theme='theatre'] .home__footer-in {
+    padding-block: 1.4rem 1.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme='theatre'] .home *,
+  :root[data-theme='theatre'] .home *::before,
+  :root[data-theme='theatre'] .home *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  :root[data-theme='theatre'] .home--js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  :root[data-theme='theatre'] .home .home__stagepane-frame .scene * {
+    animation: none !important;
+  }
+}
