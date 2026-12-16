@@ -71,6 +71,12 @@ describe('server routes: health / config', () => {
     expect(await health.json()).toEqual({ ok: true, promptVersion: PROMPT_VERSION })
     expect(health.headers.get('x-content-type-options')).toBe('nosniff')
     expect(health.headers.get('referrer-policy')).toBe('no-referrer')
+    expect(health.headers.get('x-frame-options')).toBe('DENY')
+    expect(health.headers.get('permissions-policy')).toContain('camera=()')
+    const csp = health.headers.get('content-security-policy') ?? ''
+    expect(csp).toContain("default-src 'self'")
+    expect(csp).toContain("frame-ancestors 'none'")
+    expect(csp).toContain("script-src 'self'")
 
     const configRes = await app.request('/api/config')
     const configText = await configRes.text()

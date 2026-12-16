@@ -230,7 +230,7 @@ export const PathEntry = z.object({
   actIndex: z.number().int().min(1).max(3),
   choiceId: z.string(),
   text: z.string(),
-  effects: z.record(StateKey, z.number()),
+  effects: z.partialRecord(StateKey, z.number()),
   stateAfter: StateMap,
 })
 export type PathEntry = z.infer<typeof PathEntry>

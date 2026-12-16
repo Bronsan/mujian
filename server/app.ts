@@ -12,6 +12,21 @@ import { RateLimiter } from './lib/rateLimit'
 import { Semaphore } from './lib/semaphore'
 import { registerStoryRoutes } from './routes/story'
 
+/** 生产与测试共用的 CSP：只允许同源资源；样式允许 React 内联 style，图片允许 html-to-image 的 data/blob URL。 */
+export const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "media-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ')
+
 export interface AppDeps {
   env?: ServerEnv
   createBackend?: (apiKey: string) => LlmBackend
@@ -51,6 +66,9 @@ export function createApp(deps: AppDeps = {}): Hono {
     await next()
     c.header('X-Content-Type-Options', 'nosniff')
     c.header('Referrer-Policy', 'no-referrer')
+    c.header('X-Frame-Options', 'DENY')
+    c.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+    c.header('Content-Security-Policy', CONTENT_SECURITY_POLICY)
     // 直接 HTTPS（URL 协议为 https:）或反向代理转发（X-Forwarded-Proto: https）时下发 HSTS
     const forwardedProto = c.req.header('x-forwarded-proto')?.split(',')[0]?.trim().toLowerCase()
     if (forwardedProto === 'https' || new URL(c.req.url).protocol === 'https:') {
