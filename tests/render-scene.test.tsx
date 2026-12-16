@@ -7,7 +7,7 @@ import { SEED_IDS, loadSeed } from '@/lib/seed'
 import { Scene } from '@/render/Scene'
 import { PRESET_LOCATIONS } from '@/render/presets'
 import { SYMBOL_PROPS, symbolFor } from '@/render/props/symbols'
-import { SILHOUETTE_PATHS, SILHOUETTE_BACK_PATHS, SILHOUETTE_BACK_DETAILS, SILHOUETTE_BACK_HIGHLIGHTS, SILHOUETTE_FACES, SILHOUETTE_BOX, SILHOUETTE_DETAILS, SILHOUETTE_HIGHLIGHTS, PLAYER_DETAILS, PLAYER_HIGHLIGHT } from '@/render/silhouettes'
+import { SILHOUETTE_PATHS, SILHOUETTE_BACK_PATHS, SILHOUETTE_BACK_DETAILS, SILHOUETTE_BACK_HIGHLIGHTS, SILHOUETTE_BACK_SHADOWS, SILHOUETTE_FACES, SILHOUETTE_BOX, SILHOUETTE_DETAILS, SILHOUETTE_HIGHLIGHTS, SILHOUETTE_SHADOWS, PLAYER_DETAILS, PLAYER_HIGHLIGHT, PLAYER_SHADOW } from '@/render/silhouettes'
 import { seed } from './helpers/server-fixtures'
 
 const cast = seed.story.cast as Cast
@@ -359,5 +359,33 @@ describe('Scene 渲染：地点、调色板与角色覆盖', () => {
         expect(nodeCount(markup)).toBeLessThan(300)
       }
     }
+  })
+})
+
+describe('D11 舞台美术升级', () => {
+  it('5 套剪影都有正面 / 背面暗面，且 5 套各不相同；主角背影带独立暗面', () => {
+    for (const silhouette of SILHOUETTES) {
+      expect(SILHOUETTE_SHADOWS[silhouette].length).toBeGreaterThan(20)
+      expect(SILHOUETTE_BACK_SHADOWS[silhouette].length).toBeGreaterThan(20)
+      expect(SILHOUETTE_HIGHLIGHTS[silhouette]).not.toBe(SILHOUETTE_BACK_HIGHLIGHTS[silhouette])
+      expect(SILHOUETTE_SHADOWS[silhouette]).not.toBe(SILHOUETTE_PATHS[silhouette])
+    }
+    expect(new Set(SILHOUETTES.map((key) => SILHOUETTE_SHADOWS[key])).size).toBe(SILHOUETTES.length)
+    expect(new Set(SILHOUETTES.map((key) => SILHOUETTE_BACK_SHADOWS[key])).size).toBe(SILHOUETTES.length)
+    expect(PLAYER_SHADOW.endsWith('Z')).toBe(true)
+  })
+
+  it('场景包含天空光晕、大气雾、环境光与说话人暗面层，节点数仍 < 300', () => {
+    const spec = seed.story.acts[1].scene
+    const speaker = dialogueSpeaker(1)
+    const markup = renderScene(spec, { speakerId: speaker, variantSeed: 7 })
+    expect(markup).toContain('skyglow-')
+    expect(markup).toContain('haze-')
+    expect(markup).toContain('scene__ambient')
+    expect(markup).toContain('scene__haze')
+    const silhouette = (cast as Cast).find((member) => member.id === speaker)?.silhouette
+    expect(silhouette).toBeDefined()
+    if (silhouette) expect(markup).toContain(SILHOUETTE_SHADOWS[silhouette])
+    expect(nodeCount(markup)).toBeLessThan(300)
   })
 })
