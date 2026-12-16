@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幕间 Interlude · 作品介绍 · 传智杯 AI 创新应用挑战赛</title>
+<meta name="description" content="幕间 Interlude：一句话，生成一出能玩的戏。2026 第九届传智杯 AI 创新应用挑战赛（Vibe Coding）个人作品介绍。">
+<style>
+  :root {
+    --bg: #f7f6f1; --paper: #fffdf8; --ink: #161614; --ink-soft: #4a4840; --muted: #7d7b70;
+    --line: rgba(22, 22, 20, 0.14); --accent: #c86a2b; --accent-soft: rgba(200, 106, 43, 0.1);
+    --amber: #b9851e; --code-bg: #171614; --code-fg: #ece8db;
+    --serif: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+    --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.78; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(200,106,43,.35); }
+  a:hover { border-bottom-color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+  .topbar { position: sticky; top: 0; z-index: 10; background: rgba(247,246,241,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .topbar__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
+  .brand { font-family: var(--serif); font-weight: 700; letter-spacing: .16em; font-size: 16px; }
+  .brand em { font-family: var(--mono); font-style: normal; font-weight: 400; font-size: 10.5px; letter-spacing: .22em; color: var(--muted); margin-left: 10px; }
+  .nav { display: flex; gap: 18px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+  .nav a { color: var(--muted); border: 0; }
+  .nav a:hover { color: var(--ink); }
+  header.hero { padding: 76px 0 54px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 380px at 82% -10%, rgba(200,106,43,.09), transparent 62%); }
+  .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
+  h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(44px, 7vw, 86px); line-height: 1.08; letter-spacing: .04em; margin: 0; }
+  h1 span { font-family: var(--mono); font-weight: 400; font-size: clamp(15px, 2.2vw, 24px); letter-spacing: .26em; color: var(--muted); margin-left: 14px; vertical-align: middle; }
+  .lead { max-width: 640px; margin: 22px 0 0; font-size: 19px; line-height: 1.85; color: var(--ink-soft); }
+  .hero__meta { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 30px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .hero__meta b { color: var(--ink); font-weight: 500; font-size: 15px; margin-right: 4px; }
+  .hero__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 6px; border: 1px solid var(--line); color: var(--ink); font-size: 14px; letter-spacing: .04em; background: var(--paper); }
+  .btn:hover { border-color: var(--ink); }
+  .btn--primary { background: var(--accent); border-color: var(--accent); color: #fff8ee; }
+  .btn--primary:hover { background: #b75c21; border-color: #b75c21; }
+  section { padding: 54px 0; border-bottom: 1px solid var(--line); }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; }
+  .sec-no { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--accent); }
+  h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.4vw, 36px); letter-spacing: .05em; margin: 0; line-height: 1.25; }
+  h3 { font-family: var(--serif); font-weight: 700; font-size: 18px; letter-spacing: .04em; margin: 28px 0 10px; }
+  p { margin: 0 0 14px; }
+  .cols { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: start; }
+  .muted { color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+  .steps li { counter-increment: s; position: relative; padding: 12px 0 12px 44px; border-bottom: 1px dashed var(--line); }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 35px; transform: translateY(-50%); font-family: var(--mono); font-size: 11px; color: var(--accent); }
+  .steps b { font-weight: 600; }
+  pre { margin: 14px 0; padding: 16px 18px; background: var(--code-bg); color: var(--code-fg); border-radius: 10px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.8; }
+  code { font-family: var(--mono); font-size: .9em; background: rgba(22,22,20,.06); padding: 1px 5px; border-radius: 4px; }
+  pre code { background: transparent; padding: 0; }
+  .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
+  .card__no { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; color: var(--accent); }
+  .card h3 { margin: 6px 0 8px; font-size: 17px; }
+  .card p { margin: 0; font-size: 14.5px; line-height: 1.75; color: var(--ink-soft); }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 20px 0 26px; }
+  .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .stat b { display: block; font-family: var(--mono); font-weight: 500; font-size: 24px; line-height: 1.2; color: var(--ink); }
+  .stat span { font-size: 12px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0 6px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  ul.clean { padding-left: 1.2em; margin: 0 0 14px; }
+  ul.clean li { margin: 6px 0; }
+  .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  figure { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+  figcaption { padding: 10px 12px; font-size: 12px; color: var(--muted); font-family: var(--mono); letter-spacing: .02em; }
+  figcaption b { display: block; font-family: var(--sans); font-size: 13px; color: var(--ink); font-weight: 600; margin-bottom: 2px; letter-spacing: 0; }
+  .note { background: var(--accent-soft); border: 1px solid rgba(200,106,43,.25); border-radius: 10px; padding: 18px 20px; }
+  .note p:last-child { margin-bottom: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  footer { padding: 34px 0 50px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 780px) {
+    .cols, .two { grid-template-columns: 1fr; gap: 22px; }
+    .card-grid, .gallery { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nav { display: none; }
+    header.hero { padding: 48px 0 36px; }
+    section { padding: 38px 0; }
+  }
+  @media print {
+    .topbar, .hero__links { display: none; }
+    body { background: #fff; }
+    section { break-inside: avoid; }
+    figure, .card, .note { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap topbar__in">
+  <span class="brand">幕间 <em>INTERLUDE</em></span>
+  <nav class="nav" aria-label="页内导航">
+    <a href="#s1">01 项目</a><a href="#s2">02 亮点</a><a href="#s3">03 测试</a><a href="#s4">04 技术</a><a href="#s5">05 图片</a><a href="#s6">06 发表</a><a href="#s7">07 原创</a>
+  </nav>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <p class="kicker">2026 第九届传智杯 · AI 创新应用挑战赛（Vibe Coding）· 个人 · 方向 10</p>
+  <h1>幕间<span>INTERLUDE</span></h1>
+  <p class="lead">一句话，生成一出能玩的戏。把模型变成一个小剧组——读本、选角、分幕、写戏；你每做一个选择，下一幕就按此前的选择与状态现场生成。舞台用分层 SVG 纸剧场实时布景，落幕带走一张 1080×1440 的结局海报。</p>
+  <div class="hero__meta">
+    <span><b>05</b> 部内置种子</span><span><b>33</b> 个测试文件 / <b>383</b> 项测试</span><span><b>10</b> 个地点预设</span><span><b>0</b> 张 AI 生成图（全 SVG）</span>
+  </div>
+  <div class="hero__links">
+    <a class="btn btn--primary" href="https://mujian.lokumi.cloud" target="_blank" rel="noopener">在线试玩 →</a>
+    <a class="btn" href="https://github.com/Bronsan/mujian" target="_blank" rel="noopener">GitHub 源码</a>
+    <a class="btn" href="https://mujian.lokumi.cloud/?demo=1&amp;seed=zero" target="_blank" rel="noopener">《零点协议》种子直达</a>
+  </div>
+</div></header>
+
+<main>
+<section id="s1"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">01</span><h2>项目详情及使用方式</h2></div>
+  <div class="cols">
+    <div>
+      <p>输入一句设定（≤120 字），模型经五个结构化阶段写出「读本 / 选角 / 分幕 / 三幕剧本 / 结局」：第一幕开演前只写读本、选角、分幕与第一幕；之后每一幕都在玩家选完之后才请求生成，请求携带此前全部选择与「信任 / 压力 / 真相」状态。结局由状态规则判定原型，模型只写收束。</p>
+      <p>五部内置种子（《夜半琴声》《最后一班校车》《第七个工位》《零点协议》《加时赛》）构成完整离线兜底：断网、模型坏 JSON、超时或静态托管时，都能零网络演完三幕并导出海报。</p>
+      <h3>使用方式</h3>
+      <ol class="steps">
+        <li><b>在线试玩</b>：<a href="https://mujian.lokumi.cloud" target="_blank" rel="noopener">mujian.lokumi.cloud</a>（GitHub Pages 静态演示；点「开演」直接按前提关键词切到最贴近的内置种子）。</li>
+        <li><b>本地完整版</b>：克隆仓库 → <code>pnpm install --frozen-lockfile</code> → <code>cp .env.example .env</code> 填入自己的模型网关 → <code>pnpm dev</code> → 打开 <code>http://localhost:5173</code>。</li>
+        <li><b>离线演示</b>：<code>http://localhost:5173/?demo=1</code>，或 <code>?demo=1&amp;seed=zero</code> 直达指定种子。</li>
+        <li><b>生产构建</b>：<code>pnpm build &amp;&amp; pnpm start</code>（默认 8787，同源托管 <code>dist/</code> 与 <code>/api</code>）；<code>pnpm smoke &lt;baseUrl&gt;</code> 做 7 项只读健康检查。</li>
+      </ol>
+    </div>
+    <div>
+<pre><code>git clone https://github.com/Bronsan/mujian.git
+cd mujian
+pnpm install --frozen-lockfile
+cp .env.example .env   # 填 LLM_BASE_URL / LLM_API_KEY / LLM_MODEL
+pnpm dev               # 完整版：http://localhost:5173
+pnpm verify            # typecheck → test → build → check:bundle</code></pre>
+      <div class="note">
+        <p><b>游玩</b>：点击画面或按空格推进对白；按数字键 <code>1–3</code> 选择回应；按 <code>D</code> 或点「导演」打开导演视图；结局页点「保存海报」导出 1080×1440 PNG。</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="s2"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">02</span><h2>项目亮点</h2></div>
+  <div class="card-grid">
+    <div class="card"><div class="card__no">01 / GENERATION</div><h3>渐进式生成，不是预置分支</h3><p>三幕固定；第二、三幕与结局都在玩家选完后才请求生成，每次都带着此前的选择与状态。导演视图里能看到每一次生成的阶段、耗时、模型与原始输出摘要。</p></div>
+    <div class="card"><div class="card__no">02 / STATE</div><h3>状态驱动门控与结局</h3><p>信任 / 压力 / 真相（0–100，初始 50）决定门控选项与结局：第二幕信任 ≥ 62、第三幕真相 ≥ 68 解锁带火漆印的门控项；结局按「崩解 → 坦白 → 未寄出的信 → 余温」顺序判定。</p></div>
+    <div class="card"><div class="card__no">03 / RENDERING</div><h3>纸剧场确定性渲染</h3><p>模型只输出 SceneSpec，前端用七层 SVG 实时布景：10 个地点预设、13 个道具符号、5 套调色 × 5 个时间 × 5 种氛围。不发一次生图请求，风格统一、零等待、不跳变。</p></div>
+    <div class="card"><div class="card__no">04 / CHARACTERS</div><h3>5 套角色剪影 · 正 / 背面两版</h3><p>说话人正面朝向观众（五官 + 服装正面线稿），其余角色背对观众（后脑 / 后领 / 背缝 / 开衩）；修长比例、分层发束、暗面 + 高光 + 地面柔焦投影。</p></div>
+    <div class="card"><div class="card__no">05 / VISUAL</div><h3>Ink &amp; Ivory 编辑台视觉</h3><p>参考 Winc 官网的暖纸 / 墨黑 / 克制橙配色、等宽小标签与编辑器窗口 chrome，首页报头、编号步骤、统计条与舞台等宽 HUD 统一成套；另有旧报纸皮肤与 375px 移动端适配。</p></div>
+    <div class="card"><div class="card__no">06 / RESILIENCE</div><h3>永远演得完 + 可分享海报</h3><p>坏 JSON 自动修复一次；失败 / 超时重试后降级种子；断网进入种子演示；刷新从 localStorage 恢复上一场；结局页导出 1080×1440 PNG 海报。</p></div>
+  </div>
+</div></section>
+
+<section id="s3"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">03</span><h2>AI 测试技术落地使用情况概述</h2></div>
+  <div class="stats">
+    <div class="stat"><b>33</b><span>测试文件</span></div>
+    <div class="stat"><b>383</b><span>项测试全绿（pnpm verify）</span></div>
+    <div class="stat"><b>133.21 kB</b><span>首屏 JS gzip（预算 300 kB）</span></div>
+    <div class="stat"><b>210–258</b><span>场景 SVG 节点数（预算 &lt; 300）</span></div>
+  </div>
+  <ul class="clean">
+    <li><b>本地假 LLM + 真实 HTTP/SSE E2E</b>：假 OpenAI 服务 + 真实 Hono 应用，不 mock 网络层；四条典型路径（坦白 / 余温 / 崩解 / 未寄出的信）各自验证 7 次上游调用、终值与 <code>validateStory</code> 通过。</li>
+    <li><b>异常链路</b>：坏 JSON 修复一次、持续 500 降级种子、慢网分片心跳、幕间断网、刷新恢复、请求中断、限流 429、端点空体 400。</li>
+    <li><b>渲染回归</b>：五部种子逐幕渲染（对白 1 正 2 背 1 五官 / 叙述 3 背 0 五官）、10 个地点 × 3 道具、5 × 5 极端调色、剪影暗面与高光、节点数 &lt; 300、无 NaN / undefined / Infinity。</li>
+    <li><b>体积与健康门禁</b>：<code>pnpm check:bundle</code> 校验首屏 JS 预算、导演视图独立懒加载（3.68 kB gzip）与五部种子打包；<code>pnpm smoke</code> 7 项只读健康检查。</li>
+    <li><b>AI 辅助流程</b>：测试用例与夹具由 AI 在明确验收标准下生成，作者以 <code>pnpm verify</code> 与浏览器走查复核；发现的问题（如降级提示缺失、海报日期、门控印章遮字）反向补成修复与断言。Prompt 快照见仓库 <code>docs/18-ai-collaboration.md</code>。</li>
+  </ul>
+</div></section>
+
+<section id="s4"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">04</span><h2>项目中涉及的关键技术</h2></div>
+  <table>
+    <thead><tr><th>层次</th><th>技术选型</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>前端</td><td>React 18 · TypeScript strict · Zustand · Vite 6</td><td>手写 CSS tokens；导演视图 <code>React.lazy</code> 独立分包；<code>html-to-image</code> 导出海报；localStorage 会话恢复</td></tr>
+      <tr><td>服务端</td><td>Node ≥ 20 · Hono 4 单进程</td><td>OpenAI 兼容协议 + SSE 五阶段流式端点；zod 校验 + 一次修复；限流与并发信号量；安全响应头</td></tr>
+      <tr><td>生成管线</td><td>brief → cast → outline → act → ending</td><td>状态外置在 <code>src/engine/</code>；结局先判定原型、模型只写收束；坏 JSON / 超时 / 断网多级降级</td></tr>
+      <tr><td>舞台渲染</td><td>SceneSpec → 分层 SVG（1600×900）</td><td>天空 / 地点 / 道具 / 灯光 / 角色 / 特效 / 外框七层；确定性布局与碰撞回退；10 地点预设、13 道具符号、5 套剪影正 / 背面</td></tr>
+      <tr><td>部署</td><td>GitHub Pages + Node 单进程</td><td>Pages 自动部署（<code>VITE_STATIC_DEMO=1</code> + 自定义域）；Dockerfile / Caddyfile / systemd / Cloudflare Tunnel 配置；<code>pnpm smoke</code></td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="s5"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">05</span><h2>项目相关的图片 / 照片</h2></div>
+  <div class="gallery">
+    <figure><img src="submission/01-home.png" alt="首页：幕间 Interlude，一句话前提输入与开演" loading="lazy"><figcaption><b>01 首页</b>Ink &amp; Ivory 视觉：报头、面板窗口头、编号步骤</figcaption></figure>
+    <figure><img src="submission/02-rehearsal.png" alt="排练单：读本、选角、分幕" loading="lazy"><figcaption><b>02 排练单</b>读本 / 选角 / 分幕 / 第一幕，角色秘密只在导演视图可见</figcaption></figure>
+    <figure><img src="submission/03-stage.png" alt="舞台：零点协议纸剧场场景" loading="lazy"><figcaption><b>03 舞台</b>《零点协议》纸剧场：说话人正面 + 配角背面，等宽 HUD</figcaption></figure>
+    <figure><img src="submission/04-gate.png" alt="第二幕门控选项：解锁" loading="lazy"><figcaption><b>04 门控选项</b>第二幕火漆印「解锁 · 因你此前的选择解锁」</figcaption></figure>
+    <figure><img src="submission/05-ending.png" alt="结局页：把话说出口" loading="lazy"><figcaption><b>05 结局页</b>《把话说出口》结局卡、全息奖励卡、状态轨迹</figcaption></figure>
+    <figure><img src="submission/05-ending-poster.png" alt="导出的结局海报 1080×1440" loading="lazy"><figcaption><b>06 结局海报</b>真实导出的 1080×1440 PNG（2026.12.16）</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="s6"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">06</span><h2>之前是否发表过或获奖</h2></div>
+  <div class="note"><p>未曾在其他公开平台发表，也未获得任何奖项。本次为首次公开参赛提交。</p></div>
+</div></section>
+
+<section id="s7"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">07</span><h2>是否基于其他项目优化</h2></div>
+  <div class="two">
+    <div class="note">
+      <p><b>原创声明</b></p>
+      <p>本项目为从 0 到 1 原创开发，不是基于其他项目优化。五部种子剧本、SVG 场景 / 剪影 / 道具、前后端代码与全部文档均在本项目内创作。</p>
+    </div>
+    <div class="note">
+      <p><b>参考与第三方</b></p>
+      <p>视觉排版语言参考 Winc 官网（<a href="https://winc.si" target="_blank" rel="noopener">winc.si</a> / <a href="https://github.com/DEEIX-AI/Winc" target="_blank" rel="noopener">DEEIX-AI/Winc</a>）的配色与排版思路，未使用其 GPL 代码或资源。开源依赖与 OFL 字体（Noto Serif SC、LXGW WenKai、JetBrains Mono）许可文本随仓库保留。</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>幕间 Interlude · 一句话，生成一出能玩的戏 · 2026</span>
+  <span><a href="https://github.com/Bronsan/mujian" target="_blank" rel="noopener">github.com/Bronsan/mujian</a></span>
+</div></footer>
+</body>
+</html>
