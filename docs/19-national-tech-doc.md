@@ -50,7 +50,7 @@
 **部署形态**
 
 - **GitHub Pages 静态演示**：`.github/workflows/deploy-pages.yml` 在 `main` 推送时以 `VITE_STATIC_DEMO=1` 构建，发布到 Pages 与自定义域 `mujian.lokumi.cloud`（`public/CNAME`）；静态模式不请求 `/api/*`，直接按前提关键词切到最贴近的内置种子。
-- **完整版 Node 单进程**：`pnpm build && pnpm start`，同源托管静态资源、`/api/story/*`、SPA 回退与安全响应头（`nosniff` / `no-referrer` / HSTS）；提供 `Dockerfile`、`deploy/Caddyfile`、`deploy/mujian.service`、`deploy/cloudflared.yml` 与 `pnpm smoke` 健康检查。
+- **完整版 Node 单进程**：`pnpm build && pnpm start`，同源托管静态资源、`/api/story/*`、SPA 回退与安全响应头（`nosniff` / `no-referrer` / `X-Frame-Options: DENY` / `Permissions-Policy` / 同源 `Content-Security-Policy` / HSTS）；`zod 4.6.7`、`@hono/node-server 2.1.13`，`pnpm audit --prod` 0 漏洞；提供 `Dockerfile`、`deploy/Caddyfile`、`deploy/mujian.service`、`deploy/cloudflared.yml` 与 `pnpm smoke` 健康检查。
 
 ## 5. 可复现性论证（10 分钟极速复现）
 
@@ -71,14 +71,15 @@
 - **异常路径测试**：坏 JSON 修复一次、持续 500 降级种子、慢网分片心跳、幕间断网、刷新恢复、请求中断、限流 429、端点空体 400 等。
 - **渲染回归**：五部种子逐幕渲染（对白 1 正面 2 背面 1 五官 / 叙述 3 背面 0 五官）、10 个地点预设与 10 个地点 × 3 道具、5 套 palette × 5 个 time 极端组合、SVG 节点数 < 300（实测 210–258）、无 `NaN|undefined|Infinity`。
 - **视觉回归截图**：`docs/assets/screenshots/` 六张截图由本地假 LLM + 真实 Hono 产物经 `html-to-image` 捕获（见 README）。
-- **冒烟与体积门禁**：`pnpm smoke` 7 项只读健康检查；`pnpm check:bundle` 校验首屏 JS gzip ≤ 300 kB（实测 136.62 kB）、首屏 CSS gzip 22.10 kB、导演视图独立懒加载（3.68 kB）、五部种子已打包。
+- **冒烟与体积门禁**：`pnpm smoke` 7 项只读健康检查；`pnpm check:bundle` 校验首屏 JS gzip ≤ 300 kB（实测 150.92 kB）、首屏 CSS gzip 23.61 kB、导演视图独立懒加载（3.68 kB）、五部种子已打包。
 - **AI 辅助测试**：测试用例、夹具与假服务由 AI 在明确验收标准下生成，作者用 `pnpm verify` 与人工浏览器走查复核；发现的问题（如 `useSeedFallback` 缺提示、海报日期、门控印章遮字）均反向补成修复与断言。
 
 ## 7. 用户体验与产品精细度
 
 - **Ink & Ivory 编辑台视觉**：参考 Winc 的暖纸 `#f7f6f1` / 墨黑 `#1a1a18` / 克制橙配色、页边斜线 hatch、居中大字号宋体标题与胶囊按钮；首页是浅色编辑台落地页——「剧目工作台」窗口内左侧工作台栏、中间真实种子舞台循环三幕并逐字打字（1.06s 步进光标）、右侧浅色表单；入场分层上浮、滚动 reveal、卡片 hover 轻抬；舞台统一等宽 HUD、圆角画框与纸张质感选项；只借鉴设计语言，不使用其 GPL 代码或资源。
 - **纸剧场美术升级**：5 套角色剪影改写为修长比例与时装插画式造型（正 / 背面、分层发束、服装结构、暗面与高光、地面柔焦投影）；场景渲染加入天空光晕、三层云、地平线大气雾、地面光池、双主光锥、暗角与环境光；10 个地点预设补充墙裙、透视砖缝、灯晕、玻璃反光与窗光光束；13 个道具符号线条减细并投影。
-- **交互细节**：打字机与跳过、键盘 1–3 选择、空格 / 回车推进、门控选项火漆印、HUD 数字滚动、导演视图 `D` 快捷键、移动端 375px 适配、两套主题（纸剧场 / 旧报纸）。
+- **交互细节**：打字机与跳过、键盘 1–3 选择（选项带数字角标 + `aria-keyshortcuts` + 按键提示）、空格 / 回车推进、节拍进度条、门控选项火漆印盖章回弹、HUD 数字滚动 + `+N/-N` 浮字方向反馈、导演视图 `D` 快捷键、移动端 375px 适配、两套主题（纸剧场 / 旧报纸）。
+- **动效编排**：反馈分层 100–150ms / 100–300ms / 500–800ms，统一 `cubic-bezier(0.33,1,0.68,1)`；首页标题遮罩上推、工作台窗口上浮与滚动 reveal；结局页奖励卡 / 结局卡 / 正文 / 页脚错峰入场、状态折线描线生长 + 数据点逐颗弹出、原型印章弹入；排练卡与幕间轨迹错峰；`prefers-reduced-motion` 全部降级为等价静态状态。
 - **无障碍与韧性**：语义化标签、`aria-live` 字幕、减少动效偏好、错误边界与错误单、断网 / 降级提示、海报导出失败可重试。
 
 ## 8. 创新性与差异化

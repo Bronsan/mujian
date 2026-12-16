@@ -23,6 +23,7 @@
 - **纸剧场确定性渲染**：模型只输出 `SceneSpec`（地点 / 时间 / 调色板 / 道具 / 氛围），前端用七层 SVG 确定性渲染——不发一次生图请求，风格统一、零等待、不跳变。10 个地点预设、5 套调色 × 5 个时间 × 5 种氛围；5 套角色剪影各有正面 / 背面两版（说话人正面带五官，其余角色背对观众）。
 - **美术升级**：5 套剪影重绘为修长比例、分层发束、服装结构与暗面 / 高光的纸雕造型；场景加入天空光晕、三层云、大气雾、地面光池、双主光锥、暗角与环境光；10 个地点预设重绘墙裙、透视砖缝、灯晕、玻璃反光；道具符号线条减细并投影。
 - **Ink & Ivory 编辑台视觉**：参考 Winc 官网的暖纸 / 墨黑 / 克制橙配色、页边斜线 hatch、居中大字号宋体标题、胶囊按钮与编辑器窗口 chrome；首页是浅色编辑台落地页，「剧目工作台」窗口里真实种子舞台循环三幕、台词逐字打出（1.06s 步进光标），下方三张特性卡、数字带与五部种子列表，入场分层上浮 + 滚动 reveal + 卡片 hover 轻抬（仅借鉴设计语言，未使用其代码或资源）。
+- **动效与可玩性**：反馈分层（即时 100–150ms / 中型 100–300ms / 场景 500–800ms）；选项数字热键角标与按键提示、HUD `+N / -N` 浮字方向反馈、火漆印盖章回弹、节拍进度条、结局编舞与状态折线描线生长、排练 / 幕间 / 首页遮罩标题入场；全部在 `prefers-reduced-motion` 下降级。
 - **导演视图**：`D` 键打开，展示三幕结构图、门控阈值、角色秘密、状态条与每次生成轨迹（阶段、耗时、模型、原始输出摘要），让「AI 是怎么写出来的」可见。
 - **永远演得完**：坏 JSON 自动修复一次；失败 / 超时重试后降级到内置种子；断网直接进入种子演示；刷新可从 localStorage 恢复上一场。
 - **完整闭环**：一句话 → 排练 → 三幕互动 → 结局卡 / 全息奖励卡 → 1080×1440 海报；五部内置种子（《夜半琴声》《最后一班校车》《第七个工位》《零点协议》《加时赛》）。
@@ -32,13 +33,13 @@
 - **自动化测试**：Vitest 共 33 个测试文件 / 383 项，覆盖状态与门控、结局判定、`simulatePaths` 穷举（每部种子 17 条合法路径、四结局 3 / 4 / 3 / 7）、zod 校验与修复、SSE 解析、真实 HTTP/SSE E2E、慢网心跳、幕间断网降级、刷新恢复、导演视图、两套皮肤、375px 渲染、五部种子校验、角色正 / 背面与 `data-facing`、10 个地点预设、5 × 5 极端调色组合、剪影暗面、海报导出、静态演示模式等。
 - **本地假 LLM + 真实 Hono E2E**：`tests/helpers/e2e-harness.ts` 启动假 OpenAI 服务与真实 Hono 应用（不 mock 网络层），四条典型路径（坦白 / 余温 / 崩解 / 未寄出的信）各自验证 7 次上游调用、终值、`validateStory` 通过。
 - **渲染回归**：五部种子逐幕渲染（对白 1 正 2 背 1 五官 / 叙述 3 背 0 五官）、SVG 节点数 < 300（实测 210–258）、无 `NaN|undefined|Infinity`。
-- **体积与健康门禁**：`pnpm verify` = typecheck → test → build → check:bundle；首屏 JS gzip 136.62 kB（预算 300 kB）、首屏 CSS gzip 22.10 kB、导演视图独立懒加载 3.68 kB；`pnpm smoke` 7 项只读健康检查（`/api/health`、`/api/config` 不泄露、首页、静态资源、SPA 回退、API 404、五端空体 400）。
+- **体积与健康门禁**：`pnpm verify` = typecheck → test → build → check:bundle；首屏 JS gzip 150.92 kB（预算 300 kB）、首屏 CSS gzip 23.61 kB、导演视图独立懒加载 3.68 kB；`pnpm smoke` 7 项只读健康检查（`/api/health`、`/api/config` 不泄露、首页、静态资源、SPA 回退、API 404、五端空体 400）。
 - **AI 辅助流程**：测试与夹具由 AI 在明确验收标准下生成，作者用 `pnpm verify` 与浏览器走查复核；发现的问题反向补成修复与断言（如 `useSeedFallback` 提示缺失、海报日期、门控印章遮字等）；完整的 AI 协同 Prompt 快照见 `docs/18-ai-collaboration.md`。
 
 ## （4）项目中涉及的关键技术
 
 - **前端**：React 18 + TypeScript（strict）+ Zustand + Vite 6；手写 CSS tokens；导演视图 `React.lazy` 独立分包；`html-to-image` 导出 1080×1440 海报；打字机、HUD 数字滚动、localStorage 会话恢复与防抖写盘。
-- **服务端**：Node ≥ 20 + Hono 4 单进程无状态；OpenAI 兼容协议 + SSE 流式五阶段端点；zod 校验 + 一次修复 + 限流 + 并发信号量；`nosniff` / `no-referrer` / HSTS 安全响应头。
+- **服务端**：Node ≥ 20 + Hono 4 单进程无状态；OpenAI 兼容协议 + SSE 流式五阶段端点；zod 4 校验 + 一次修复 + 限流 + 并发信号量；`nosniff` / `no-referrer` / `X-Frame-Options: DENY` / `Permissions-Policy` / 同源 `Content-Security-Policy` / HSTS 安全响应头；`pnpm audit --prod` 0 漏洞。
 - **生成管线**：`brief`（读本）→ `cast`（选角）→ `outline`（分幕）→ `act`（第 1–3 幕）→ `ending`（服务端先判定原型，模型只写收束）；状态外置在 `src/engine/`。
 - **舞台渲染**：`SceneSpec → 分层 SVG`（天空 / 地点 / 道具 / 灯光 / 角色 / 特效 / 外框七层），确定性布局（槽位洗牌 + 碰撞回退），10 个地点预设、13 个道具符号、5 套角色剪影正 / 背面两版（含暗面 / 高光 / 线稿 / 五官）。
 - **部署**：GitHub Pages 静态站（`VITE_STATIC_DEMO=1`，自动部署工作流 + 自定义域 `mujian.lokumi.cloud`）；Node 单进程 + Dockerfile / Caddyfile / systemd / Cloudflare Tunnel 配置；`pnpm smoke` 健康检查。

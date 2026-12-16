@@ -154,7 +154,7 @@ pnpm verify            # typecheck → test → build → check:bundle</code></p
     <div class="card"><div class="card__no">03 / RENDERING</div><h3>纸剧场确定性渲染</h3><p>模型只输出 SceneSpec，前端用七层 SVG 实时布景：10 个地点预设、13 个道具符号、5 套调色 × 5 个时间 × 5 种氛围。不发一次生图请求，风格统一、零等待、不跳变。</p></div>
     <div class="card"><div class="card__no">04 / CHARACTERS</div><h3>5 套角色剪影 · 正 / 背面两版</h3><p>说话人正面朝向观众（五官 + 服装正面线稿），其余角色背对观众（后脑 / 后领 / 背缝 / 开衩）；修长比例、分层发束、暗面 + 高光 + 地面柔焦投影。</p></div>
     <div class="card"><div class="card__no">05 / VISUAL</div><h3>Winc 式浅色编辑台首页</h3><p>参考 Winc 官网的暖纸 / 墨黑 / 克制橙配色、页边斜线 hatch、居中大字号宋体标题、胶囊按钮与编辑器窗口 chrome：剧目工作台窗口内真实舞台循环三幕、台词逐字打出；入场分层上浮 + 滚动 reveal + 卡片 hover 轻抬。另有旧报纸皮肤与 375px 移动端适配。</p></div>
-    <div class="card"><div class="card__no">06 / RESILIENCE</div><h3>永远演得完 + 可分享海报</h3><p>坏 JSON 自动修复一次；失败 / 超时重试后降级种子；断网进入种子演示；刷新从 localStorage 恢复上一场；结局页导出 1080×1440 PNG 海报。</p></div>
+    <div class="card"><div class="card__no">06 / MOTION &amp; RESILIENCE</div><h3>动效编排 + 永远演得完</h3><p>反馈分层（即时 100–150ms / 中型 100–300ms / 场景 500–800ms）：选项数字角标、HUD +N/-N 浮字、火漆印盖章、节拍进度条、结局编舞与折线描线生长、排练 / 幕间错峰入场；坏 JSON 自动修复一次，断网 / 超时降级种子，导出 1080×1440 海报。</p></div>
   </div>
 </div></section>
 
@@ -163,7 +163,7 @@ pnpm verify            # typecheck → test → build → check:bundle</code></p
   <div class="stats">
     <div class="stat"><b>33</b><span>测试文件</span></div>
     <div class="stat"><b>383</b><span>项测试全绿（pnpm verify）</span></div>
-    <div class="stat"><b>136.62 kB</b><span>首屏 JS gzip（预算 300 kB）</span></div>
+    <div class="stat"><b>150.92 kB</b><span>首屏 JS gzip（预算 300 kB）</span></div>
     <div class="stat"><b>210–258</b><span>场景 SVG 节点数（预算 &lt; 300）</span></div>
   </div>
   <ul class="clean">
@@ -171,6 +171,7 @@ pnpm verify            # typecheck → test → build → check:bundle</code></p
     <li><b>异常链路</b>：坏 JSON 修复一次、持续 500 降级种子、慢网分片心跳、幕间断网、刷新恢复、请求中断、限流 429、端点空体 400。</li>
     <li><b>渲染回归</b>：五部种子逐幕渲染（对白 1 正 2 背 1 五官 / 叙述 3 背 0 五官）、10 个地点 × 3 道具、5 × 5 极端调色、剪影暗面与高光、节点数 &lt; 300、无 NaN / undefined / Infinity。</li>
     <li><b>体积与健康门禁</b>：<code>pnpm check:bundle</code> 校验首屏 JS 预算、导演视图独立懒加载（3.68 kB gzip）与五部种子打包；<code>pnpm smoke</code> 7 项只读健康检查。</li>
+    <li><b>安全与质量</b>：<code>pnpm audit --prod</code> 0 漏洞（zod 4.6.7 / @hono/node-server 2.1.13）；同源 CSP、X-Frame-Options、Permissions-Policy、nosniff、no-referrer、HSTS（HTTPS）齐全；生产构建实测首页 / 种子流程 / 海报导出控制台 0 error。</li>
     <li><b>AI 辅助流程</b>：测试用例与夹具由 AI 在明确验收标准下生成，作者以 <code>pnpm verify</code> 与浏览器走查复核；发现的问题（如降级提示缺失、海报日期、门控印章遮字）反向补成修复与断言。Prompt 快照见仓库 <code>docs/18-ai-collaboration.md</code>。</li>
   </ul>
 </div></section>
@@ -181,7 +182,7 @@ pnpm verify            # typecheck → test → build → check:bundle</code></p
     <thead><tr><th>层次</th><th>技术选型</th><th>说明</th></tr></thead>
     <tbody>
       <tr><td>前端</td><td>React 18 · TypeScript strict · Zustand · Vite 6</td><td>手写 CSS tokens；导演视图 <code>React.lazy</code> 独立分包；<code>html-to-image</code> 导出海报；localStorage 会话恢复</td></tr>
-      <tr><td>服务端</td><td>Node ≥ 20 · Hono 4 单进程</td><td>OpenAI 兼容协议 + SSE 五阶段流式端点；zod 校验 + 一次修复；限流与并发信号量；安全响应头</td></tr>
+      <tr><td>服务端</td><td>Node ≥ 20 · Hono 4 单进程</td><td>OpenAI 兼容协议 + SSE 五阶段流式端点；zod 4 校验 + 一次修复；限流与并发信号量；CSP / X-Frame-Options / Permissions-Policy 等安全响应头；依赖 0 已知漏洞</td></tr>
       <tr><td>生成管线</td><td>brief → cast → outline → act → ending</td><td>状态外置在 <code>src/engine/</code>；结局先判定原型、模型只写收束；坏 JSON / 超时 / 断网多级降级</td></tr>
       <tr><td>舞台渲染</td><td>SceneSpec → 分层 SVG（1600×900）</td><td>天空 / 地点 / 道具 / 灯光 / 角色 / 特效 / 外框七层；确定性布局与碰撞回退；10 地点预设、13 道具符号、5 套剪影正 / 背面</td></tr>
       <tr><td>部署</td><td>GitHub Pages + Node 单进程</td><td>Pages 自动部署（<code>VITE_STATIC_DEMO=1</code> + 自定义域）；Dockerfile / Caddyfile / systemd / Cloudflare Tunnel 配置；<code>pnpm smoke</code></td></tr>

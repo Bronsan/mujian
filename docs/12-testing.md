@@ -236,3 +236,10 @@
 - 修复：把 D12 首页样式从 `:root[data-theme='theatre']` 改为 `:root[data-theme]`，两套主题共用同一浅色编辑台版式；追加 `:root[data-theme='newspaper']` 的报纸配色覆盖（`#efe6d2` 纸底 / `#fbf3e0` 卡面 / `#171512` 墨色 / `#9e3325` 印泥红），并覆盖旧的 D8 报纸首页规则（更高优先级 + 更晚顺序）。
 - 验收：`newspaper` 与 `theatre` 两主题下 `.home` 均为 `display: block`、`grid: none`，1440×1000 无横向溢出、无控制台报错；`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 136.62 kB、CSS gzip 22.10 kB。
 
+### 11.9 D14 全量巡检、安全修复与动效升级（2026-12-16）
+
+- 跑测：`pnpm verify` 33 文件 / 383 项全部通过；本地 8795 实例 `pnpm smoke` 7 项通过；`pnpm audit --prod` 发现 2 个生产依赖通告（zod < 4.6.6 高、@hono/node-server < 2.1.3 中）→ 升级 `zod 4.6.7` / `@hono/node-server 2.1.13`，`shared/schema.ts` 的 `PathEntry.effects` 改用 `z.partialRecord(StateKey, z.number())`，383 项测试保持通过，`pnpm audit --prod` 0 漏洞。
+- 安全头：`server/app.ts` 新增 `Content-Security-Policy`（同源脚本 / 连接；`style-src 'self' 'unsafe-inline'`、`img-src 'self' data: blob:`、`font-src 'self' data:`、`base-uri 'self'`、`object-src 'none'`、`frame-ancestors 'none'`）、`X-Frame-Options: DENY`、`Permissions-Policy: camera=(), microphone=(), geolocation=()`；`tests/server-routes.test.ts` 增补断言；重启本机 8795 实例后 `pnpm smoke` 通过，生产构建下首页、种子流程、点击「保存海报」导出 `幕间-零点协议-照常值守.png`（data URL 1.47 MB）均成功，控制台 0 error。
+- 动画 / 可玩性（D14）：`ChoicePanel` 加数字角标、`aria-keyshortcuts` 与「按数字键 1 – 3」提示；`StateHUD` 在数值变化时浮出 `+N/-N`（1.3s，方向色）；`StageView` 加 64px 节拍进度条（`scaleX` 480ms）；`HomeView` 标题改两行遮罩上推（`cubic-bezier(.16,1,.3,1)`），「开始写一句前提 / 开始创作」平滑滚到工作台并聚焦输入框；`StateChart` 屏幕版折线描线（`stroke-dashoffset` 620→0）+ 数据点逐颗弹出；结局页奖励卡 / 结局卡 / 正文 / 页脚错峰入场、印章弹入；排练单 / 选角卡 / 纲要 / 剧组手记 / 幕间轨迹错峰；舞台按压反馈与 `.scene__actor-face` 淡入；全部在 `prefers-reduced-motion` 下降级。
+- 构建：首屏 JS gzip 150.92 kB（预算 300 kB；zod 4 体积增加）、首屏 CSS gzip 23.61 kB、`DirectorOverlay` 3.68 kB；`docs/08` 增「D14 动效规范与可玩性反馈」。
+

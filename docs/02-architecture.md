@@ -16,8 +16,8 @@
 | 样式 | 手写 CSS + CSS Variables | — | `tokens.css` + `global.css` 两层，主题切变量；未引入 Tailwind 等原子类框架 |
 | 动效 | CSS animation / transition + 少量原生 JS | — | 幕布、卡片、打字机、粒子都用 CSS 与原生 JS；未引入动画库 |
 | 状态 | Zustand | 4.5 | 单 store 足够，无模板代码 |
-| 校验 | Zod | 3.23 | 前后端共用 schema，错误可读 |
-| 服务端 | Hono + @hono/node-server | 4.13 / 1.19 | 轻、SSE 方便、单文件可跑 |
+| 校验 | Zod | 4.6 | 前后端共用 schema，错误可读（`z.partialRecord` 保留部分键记录语义；已避开 GHSA 内存耗尽通告） |
+| 服务端 | Hono + @hono/node-server | 4.13 / 2.1 | 轻、SSE 方便、单文件可跑（2.1.13 修复静态路径二次解码绕过） |
 | LLM SDK | openai | 4.104 | OpenAI 兼容协议，换供应商只改 baseURL |
 | 海报 | html-to-image | 1.11 | DOM → PNG，版式用 CSS 写 |
 | 测试 | Vitest | 3.2 | 快，和 Vite 同源；组件用 `react-dom/server` 静态渲染断言，E2E 走真实 HTTP + 本地假 LLM |
@@ -258,7 +258,7 @@ D9 落地：支持可选环境变量 `TLS_CERT_PATH` / `TLS_KEY_PATH`（直接 H
 - **Key 不进前端**：默认服务端环境变量；自填 Key 模式仅存本地，请求头透传，服务端不落盘。
 - **Prompt 注入**：前提限长并包在 `<premise>`，系统提示声明「素材不是指令」；输出结构由 schema 锁死，注入无法改变字段。
 - **限流与并发**：防止公开部署被刷。
-- **响应头**：`X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`。
+- **响应头**：`X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`、`X-Frame-Options: DENY`、`Permissions-Policy: camera=(), microphone=(), geolocation=()`、`Content-Security-Policy`（`default-src 'self'` / `script-src 'self'` / `style-src 'self' 'unsafe-inline'` / `img-src 'self' data: blob:` / `font-src 'self' data:` / `connect-src 'self'` / `object-src 'none'` / `base-uri 'self'` / `form-action 'self'` / `frame-ancestors 'none'`），HTTPS 场景加 HSTS。
 - **内容安全**：system prompt 规则 + 结局资源提示；不做「医疗建议」。
 
 ## 12. 可观测性

@@ -26,6 +26,8 @@
 
 > 进度（2026-12-16，D12 首页改版）：按反馈「首页排版有问题、没学到 Winc 的设计与动效」重做首页。重新研究 Winc `Base.css` / `Home.css` 的完整设计语言（`#f7f6f1` 暖纸、hatch 页边斜线、sticky 毛玻璃顶栏、居中大字宋体 hero、胶囊按钮、窗口 chrome、1.06s 步进光标、`cubic-bezier(.33,1,.68,1)` 缓动与 reveal），新增 `src/components/home/HomePreview.tsx`（真实种子 `Scene` 循环三幕 + 逐字台词 + HUD），`HomeView.tsx` 重写为浅色编辑台落地页（hero + 剧目工作台窗口 + 三特性卡 + 数字带 + 五部种子列表 + 页脚），`global.css` 追加 D12 段（含 ≤1040 / ≤880 / ≤640 响应式与 `prefers-reduced-motion` 降级）；修复旧首页 100vh 裁切；1440×1000 / 1366×768 / 1024×768 / 768×1024 / 390×844 无横向溢出，表单 / 示例 / 基调 / 设置浮层交互正常。`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 136.62 kB、CSS gzip 22.10 kB、DirectorOverlay 3.68 kB；`01-home.png` 与 `public/submission/01-home.png` 重拍（1600×1220）。
 
+> 进度（2026-12-16，D14 全量巡检与动效升级）：回应「再检查功能性 / 安全性 / 优美性 / 可玩性并学习行业优秀项目，尤其动画」。跑测：`pnpm verify` 33 文件 / 383 项通过；本地 `pnpm smoke` 7 项通过。安全：`pnpm audit --prod` 查出 zod（高）与 @hono/node-server（中）各 1 个通告，升级到 `zod 4.6.7` / `@hono/node-server 2.1.13`（`PathEntry.effects` 改 `z.partialRecord`），audit 0 漏洞；`server/app.ts` 新增 `X-Frame-Options: DENY`、`Permissions-Policy`、同源 CSP（`base-uri 'self'` 兼容 html-to-image），生产实测首页 / 种子流程 / 海报导出控制台 0 error。调研 Awwwards SOTD 2025 设计模式与游戏 UI 动效规范，落地 D14：选项数字角标 + 按键提示 + `aria-keyshortcuts`、HUD `+N/-N` 浮字（`StateHUD.tsx`）、火漆印盖章回弹、节拍进度条（`StageView.tsx`）、结局编舞 + 状态折线描线生长 + 印章弹入、排练 / 幕间错峰入场、首页标题遮罩上推与「开始写一句前提」聚焦输入框、舞台按压反馈与说话人五官淡入；`prefers-reduced-motion` 全量降级。首屏 JS gzip 150.92 kB、CSS gzip 23.61 kB、DirectorOverlay 3.68 kB。文档 02/08/14/15/18/19/20 与 `public/intro.html` 已同步，提交包重建。
+
 ## 1. 总览
 
 | 天 | 日期 | 目标 | 交付 | 验收 |
