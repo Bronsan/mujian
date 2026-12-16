@@ -419,3 +419,23 @@
     animation: none;
   }
 }
+
+/* D15：切换说话人时，正面角色的轮廓光轻亮一下（手电交接感） */
+.scene__actor[data-speaker='true'] .scene__actor-body {
+  animation: scene-speaker-focus 0.65s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+@keyframes scene-speaker-focus {
+  0% {
+    filter: brightness(1.35) drop-shadow(0 0 0 rgba(255, 222, 178, 0));
+  }
+  100% {
+    filter: drop-shadow(0 0 10px rgba(255, 222, 178, 0.16)) drop-shadow(0 7px 9px rgba(0, 0, 0, 0.46));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene__actor[data-speaker='true'] .scene__actor-body {
+    animation: none;
+  }
+}

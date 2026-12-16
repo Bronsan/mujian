@@ -8423,3 +8423,274 @@ body {
     transform: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* D15：动画细化 —— 顶栏隐性、窗口指针视差、舞台 / 导演 / 弹层微动效       */
+/* ------------------------------------------------------------------ */
+
+/* —— 首页顶栏：滚动后毛玻璃，下滑隐藏 / 上滑回来（Winc sticky bar） —— */
+
+:root[data-theme] .home__topbar {
+  will-change: transform;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root[data-theme] .home__topbar.is-hidden {
+  transform: translateY(-100%);
+  box-shadow: none;
+}
+
+/* —— 首页工作台窗口：指针微视差（±0.8° / ±0.55°，松手回正） —— */
+
+:root[data-theme] .home__tilt {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transform: perspective(1500px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x));
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.33, 1, 0.68, 1);
+  will-change: transform;
+}
+
+:root[data-theme] .home__seedrow:hover .home__seedgo {
+  transform: translateX(4px);
+}
+
+/* —— 舞台：顶栏入场、下方提示区淡入 —— */
+
+:root[data-theme] .stage__bar {
+  animation: stage-bar-in 0.5s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+@keyframes stage-bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root[data-theme] .stage__below {
+  animation: stage-below-in 0.5s ease 0.1s both;
+}
+
+@keyframes stage-below-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* —— 设置浮层：弹性上浮 + 轻缩放 —— */
+
+.sheet {
+  animation: sheet-in-v2 0.34s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+@keyframes sheet-in-v2 {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* —— 导演视图：区块错峰入场、轨迹条错峰、状态条填充生长 —— */
+
+:root[data-theme] .director__body .director-section {
+  animation: director-section-in 0.45s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+:root[data-theme] .director__body .director-section:nth-child(1) {
+  animation-delay: 0.08s;
+}
+
+:root[data-theme] .director__body .director-section:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+:root[data-theme] .director__body .director-section:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+:root[data-theme] .director__body .director-section:nth-child(n + 4) {
+  animation-delay: 0.26s;
+}
+
+@keyframes director-section-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root[data-theme] .director-state__fill {
+  transform-origin: 0 50%;
+  animation: state-fill-in 0.7s cubic-bezier(0.33, 1, 0.68, 1) 0.18s both;
+}
+
+@keyframes state-fill-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+:root[data-theme] .trace-item {
+  animation: trace-item-in 0.38s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+:root[data-theme] .trace-item:nth-child(1) {
+  animation-delay: 0.06s;
+}
+
+:root[data-theme] .trace-item:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+:root[data-theme] .trace-item:nth-child(3) {
+  animation-delay: 0.14s;
+}
+
+:root[data-theme] .trace-item:nth-child(4) {
+  animation-delay: 0.18s;
+}
+
+:root[data-theme] .trace-item:nth-child(5) {
+  animation-delay: 0.22s;
+}
+
+:root[data-theme] .trace-item:nth-child(n + 6) {
+  animation-delay: 0.26s;
+}
+
+@keyframes trace-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* —— 排练：当前阶段呼吸光环 —— */
+
+:root[data-theme] .rehearsal-stage--active .rehearsal-stage__mark {
+  border-radius: 50%;
+  animation: stage-ring 1.9s ease-out infinite;
+}
+
+@keyframes stage-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(201, 168, 106, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(201, 168, 106, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(201, 168, 106, 0);
+  }
+}
+
+/* —— 减少动效：新动效全部降级 —— */
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme] .home__topbar {
+    transition: none;
+  }
+
+  :root[data-theme] .home__topbar.is-hidden,
+  :root[data-theme] .home__tilt {
+    transform: none;
+    transition: none;
+  }
+
+  :root[data-theme] .stage__bar,
+  :root[data-theme] .stage__below,
+  .sheet,
+  :root[data-theme] .director__body .director-section,
+  :root[data-theme] .director-state__fill,
+  :root[data-theme] .trace-item,
+  :root[data-theme] .rehearsal-stage--active .rehearsal-stage__mark {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* D15 补充：每幕开场幕布拉开（与排练 / 幕间的幕布闭合同一母题；旧报纸主题隐藏） */
+.stage__curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 52%;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0 36px,
+      rgba(0, 0, 0, 0.22) 36px 44px,
+      rgba(255, 255, 255, 0.045) 44px 52px,
+      rgba(0, 0, 0, 0) 52px 88px
+    ),
+    linear-gradient(180deg, var(--curtain) 0%, var(--curtain-deep) 100%);
+  box-shadow: 0 0 48px rgba(0, 0, 0, 0.5);
+  will-change: transform;
+}
+
+.stage__curtain--left {
+  left: 0;
+  animation: stage-curtain-left 1.05s cubic-bezier(0.77, 0, 0.18, 1) 0.12s both;
+}
+
+.stage__curtain--right {
+  right: 0;
+  animation: stage-curtain-right 1.05s cubic-bezier(0.77, 0, 0.18, 1) 0.12s both;
+}
+
+@keyframes stage-curtain-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-101%);
+  }
+}
+
+@keyframes stage-curtain-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(101%);
+  }
+}
+
+:root[data-theme='newspaper'] .stage__curtain {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage__curtain {
+    display: none;
+  }
+}

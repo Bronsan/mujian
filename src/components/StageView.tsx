@@ -151,6 +151,8 @@ export function StageView() {
           variantSeed={variantSeed}
           skin={skin}
         />
+        <div className="stage__curtain stage__curtain--left" aria-hidden="true" />
+        <div className="stage__curtain stage__curtain--right" aria-hidden="true" />
         {titleVisible && <ActTitle act={act} />}
         <div className="stage__caption" aria-live="polite" aria-atomic="true">
           <div className="stage__beat-zone" key={beat.id}>

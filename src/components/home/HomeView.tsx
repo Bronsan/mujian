@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { CSSProperties, MouseEvent as ReactMouseEvent } from 'react'
+import type { CSSProperties, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react'
 import { PREMISE_MAX } from '@shared/constants'
 import { useStoryStore } from '@/store/useStoryStore'
 import { COPY } from '@/lib/copy'
@@ -58,7 +58,11 @@ export function HomeView() {
   const start = useStoryStore((s) => s.start)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [navHidden, setNavHidden] = useState(false)
   const rootRef = useRef<HTMLElement>(null)
+  const tiltRef = useRef<HTMLDivElement>(null)
+  const tiltFrameRef = useRef<number | null>(null)
+  const lastScrollRef = useRef(0)
   const reduced = usePrefersReducedMotion()
 
   const trimmedLength = premise.trim().length
@@ -82,13 +86,63 @@ export function HomeView() {
     [reduced],
   )
 
-  // 顶栏滚动时变为半透明毛玻璃 + 细线（参考 Winc 的 sticky bar）
+  // 顶栏滚动时变为半透明毛玻璃 + 细线；向下滚动隐藏、向上滚动回来（Winc 的 sticky bar）
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 8)
+      if (reduced) {
+        setNavHidden(false)
+        lastScrollRef.current = y
+        return
+      }
+      const last = lastScrollRef.current
+      if (y > last + 4 && y > 180) setNavHidden(true)
+      else if (y < last - 4 || y < 120) setNavHidden(false)
+      lastScrollRef.current = y
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [reduced])
+
+  // 工作台窗口的指针微视差：极小的 3D 倾斜（±0.8°），松手 / 移出回正，减少动效时禁用
+  const handleTiltMove = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (reduced || event.pointerType === 'touch') return
+      if (tiltFrameRef.current !== null) return
+      const rect = event.currentTarget.getBoundingClientRect()
+      if (rect.width === 0 || rect.height === 0) return
+      const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1))
+      const ny = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1))
+      tiltFrameRef.current = window.requestAnimationFrame(() => {
+        tiltFrameRef.current = null
+        const target = tiltRef.current
+        if (!target) return
+        target.style.setProperty('--tilt-x', `${(nx * 0.8).toFixed(2)}deg`)
+        target.style.setProperty('--tilt-y', `${(-ny * 0.55).toFixed(2)}deg`)
+      })
+    },
+    [reduced],
+  )
+
+  const handleTiltLeave = useCallback(() => {
+    if (tiltFrameRef.current !== null) {
+      window.cancelAnimationFrame(tiltFrameRef.current)
+      tiltFrameRef.current = null
+    }
+    const target = tiltRef.current
+    if (!target) return
+    target.style.setProperty('--tilt-x', '0deg')
+    target.style.setProperty('--tilt-y', '0deg')
   }, [])
+
+  useEffect(
+    () => () => {
+      if (tiltFrameRef.current !== null) window.cancelAnimationFrame(tiltFrameRef.current)
+    },
+    [],
+  )
 
   // 滚动进入视口时逐块显现（prefers-reduced-motion 时直接显示）
   useEffect(() => {
@@ -123,7 +177,9 @@ export function HomeView() {
     <section className="home" aria-label="首页" ref={rootRef}>
       <div className="home__hatch" aria-hidden="true" />
 
-      <header className={scrolled ? 'home__topbar is-scrolled' : 'home__topbar'}>
+      <header
+        className={`home__topbar${scrolled ? ' is-scrolled' : ''}${navHidden ? ' is-hidden' : ''}`}
+      >
         <div className="home__wrap home__topbar-in">
           <a
             className="home__brand"
@@ -179,8 +235,9 @@ export function HomeView() {
       </section>
 
       <section className="home__showcase" id="write">
-        <div className="home__wrap">
-          <div className="home__app">
+        <div className="home__wrap" onPointerMove={handleTiltMove} onPointerLeave={handleTiltLeave}>
+          <div className="home__tilt" ref={tiltRef}>
+            <div className="home__app">
             <div className="home__titlebar">
               <span className="home__dots" aria-hidden="true">
                 <i />
@@ -261,6 +318,7 @@ export function HomeView() {
                 </div>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </section>
