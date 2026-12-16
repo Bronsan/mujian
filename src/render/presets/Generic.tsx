@@ -1,26 +1,18 @@
+import { shade } from '../palette'
 import type { PresetProps } from './types'
 
-/**
- * 通用兜底背景：三连拱券纸片。
- * 10 个地点都已有专门预设（D8 起）；它仍作为未知 / 未来地点的兜底，
- * 保证任何合法 SceneSpec 都有完整、不空的画面。
- */
+/** 兜底场景：远处的拱券与台阶，保持与专门预设相同的层次与光线语言。 */
 export function GenericPreset({ theme }: PresetProps) {
+  const wallDark = shade(theme.far, -0.08)
   return (
     <g data-preset="generic">
-      <rect x="104" y="64" width="1392" height="600" fill={theme.near} />
-      <rect x="104" y="64" width="1392" height="120" fill={theme.far} opacity=".3" />
-      <path
-        d="M186 664V330Q186 236 336 236Q486 236 486 330V664ZM620 664V300Q620 180 800 180Q980 180 980 300V664ZM1114 664V330Q1114 236 1264 236Q1414 236 1414 330V664Z"
-        fill={theme.mid}
-      />
-      <path
-        d="M232 664V344Q232 284 336 284Q440 284 440 344V664ZM668 664V312Q668 228 800 228Q932 228 932 312V664ZM1160 664V344Q1160 284 1264 284Q1368 284 1368 344V664Z"
-        fill={theme.far}
-        opacity=".55"
-      />
-      <path d="M104 560H186M486 560H620M980 560H1114M1414 560H1496" stroke={theme.rim} strokeWidth="4" opacity=".25" fill="none" />
-      <rect x="104" y="656" width="1392" height="8" fill={theme.rim} opacity=".2" />
+      <rect x="104" y="64" width="1392" height="600" fill={theme.far} opacity=".6" />
+      <path d="M420 664V300Q420 180 570 180Q720 180 720 300V664ZM880 664V300Q880 180 1030 180Q1180 180 1180 300V664Z" fill={theme.mid} opacity=".7" />
+      <path d="M452 664V310Q452 212 570 212Q688 212 688 310V664ZM912 664V310Q912 212 1030 212Q1148 212 1148 310V664Z" fill={wallDark} opacity=".8" />
+      <path d="M800 180Q800 96 800 96M420 420H720M880 420H1180" stroke={theme.rim} strokeWidth="2" opacity=".18" fill="none" />
+      <path d="M560 664V320Q560 250 620 250Q680 250 680 320V664Z" fill={theme.glass} opacity=".22" />
+      <path d="M104 664H1496" stroke={theme.rim} strokeWidth="2" opacity=".2" fill="none" />
+      <ellipse className="scene__floor-glow" cx="800" cy="700" rx="380" ry="44" fill={theme.glow} opacity=".12" />
     </g>
   )
 }

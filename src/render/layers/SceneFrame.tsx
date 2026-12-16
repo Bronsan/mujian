@@ -24,28 +24,28 @@ const TheatreFrame = memo(function TheatreFrame() {
       {/* 左右幕布 */}
       <g>
         <path d={CURTAIN_PATH} fill="var(--curtain)" />
-        <path d={CURTAIN_FOLDS} fill="none" stroke="var(--curtain-deep)" strokeWidth="8" opacity=".8" />
-        <path d={CURTAIN_TRIM} fill="none" stroke="var(--accent-2)" strokeWidth="5" opacity=".8" />
-        <path d="M0 502Q44 508 80 520Q46 534 0 540Z" fill="var(--accent-2)" opacity=".85" />
-        <path d="M76 524V580" stroke="var(--accent-2)" strokeWidth="4" fill="none" opacity=".85" />
-        <circle cx="76" cy="588" r="7" fill="var(--accent-2)" opacity=".9" />
+        <path d={CURTAIN_FOLDS} fill="none" stroke="var(--curtain-deep)" strokeWidth="10" opacity=".72" />
+        <path d={CURTAIN_TRIM} fill="none" stroke="var(--accent-2)" strokeWidth="3.2" opacity=".62" />
+        <path d="M0 502Q44 508 80 520Q46 534 0 540Z" fill="var(--accent-2)" opacity=".7" />
+        <path d="M76 524V580" stroke="var(--accent-2)" strokeWidth="3" fill="none" opacity=".7" />
+        <circle cx="76" cy="588" r="5.5" fill="var(--accent-2)" opacity=".8" />
       </g>
       <g transform="translate(1600 0) scale(-1 1)">
         <path d={CURTAIN_PATH} fill="var(--curtain)" />
-        <path d={CURTAIN_FOLDS} fill="none" stroke="var(--curtain-deep)" strokeWidth="8" opacity=".8" />
-        <path d={CURTAIN_TRIM} fill="none" stroke="var(--accent-2)" strokeWidth="5" opacity=".8" />
-        <path d="M0 502Q44 508 80 520Q46 534 0 540Z" fill="var(--accent-2)" opacity=".85" />
-        <path d="M76 524V580" stroke="var(--accent-2)" strokeWidth="4" fill="none" opacity=".85" />
-        <circle cx="76" cy="588" r="7" fill="var(--accent-2)" opacity=".9" />
+        <path d={CURTAIN_FOLDS} fill="none" stroke="var(--curtain-deep)" strokeWidth="10" opacity=".72" />
+        <path d={CURTAIN_TRIM} fill="none" stroke="var(--accent-2)" strokeWidth="3.2" opacity=".62" />
+        <path d="M0 502Q44 508 80 520Q46 534 0 540Z" fill="var(--accent-2)" opacity=".7" />
+        <path d="M76 524V580" stroke="var(--accent-2)" strokeWidth="3" fill="none" opacity=".7" />
+        <circle cx="76" cy="588" r="5.5" fill="var(--accent-2)" opacity=".8" />
       </g>
 
       {/* 顶部幕檐 */}
       <path d={VALANCE} fill="var(--curtain)" />
-      <path d={VALANCE_FOLDS} fill="none" stroke="var(--curtain-deep)" strokeWidth="5" opacity=".65" />
-      <path d={VALANCE_FRINGE} fill="none" stroke="var(--accent-2)" strokeWidth="4" opacity=".85" />
+      <path d={VALANCE_FOLDS} fill="none" stroke="var(--curtain-deep)" strokeWidth="6" opacity=".6" />
+      <path d={VALANCE_FRINGE} fill="none" stroke="var(--accent-2)" strokeWidth="2.6" opacity=".68" />
 
       {/* 台口与底部压条 */}
-      <path d="M0 866H1600" stroke="var(--accent-2)" strokeWidth="2" opacity=".45" fill="none" />
+      <path d="M0 866H1600" stroke="var(--accent-2)" strokeWidth="1.6" opacity=".34" fill="none" />
       <rect x="0" y="868" width="1600" height="32" fill="var(--bg)" />
     </g>
   )

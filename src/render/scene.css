@@ -294,3 +294,104 @@
 .scene[data-skin='newspaper'] .scene__nameplate {
   font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', Georgia, serif;
 }
+
+/* ------------------------------------------------------------------ */
+/* D11：舞台美术升级（套色版画质感）                                      */
+/* ------------------------------------------------------------------ */
+
+/* 镜头光晕：顶部暖光漫射 + 底部暗角压边，不加 DOM 节点 */
+.scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 46% at 50% 0%, rgba(255, 226, 186, 0.16), transparent 68%),
+    radial-gradient(ellipse 80% 60% at 50% 108%, rgba(4, 6, 10, 0.5), transparent 62%);
+  mix-blend-mode: screen;
+  opacity: 0.9;
+}
+
+.scene[data-skin='newspaper']::before {
+  /* 旧报纸皮肤沿用 D8 的网点 + 折痕 + 泛黄叠层 */
+  mix-blend-mode: multiply;
+  opacity: 0.4;
+}
+
+/* 三层云：高空薄云移动更慢 */
+.scene__cloud--c {
+  animation-duration: 54s;
+  animation-direction: alternate;
+}
+
+.scene__stars {
+  animation: scene-stars-twinkle 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes scene-stars-twinkle {
+  from {
+    opacity: 0.34;
+  }
+  to {
+    opacity: 0.72;
+  }
+}
+
+/* 大气雾与光池 */
+.scene__haze {
+  mix-blend-mode: soft-light;
+  opacity: 0.85;
+}
+
+.scene__floor-glow {
+  filter: blur(22px);
+  mix-blend-mode: screen;
+}
+
+/* 角色：纸雕投影 + 说话人轮廓光；脚下投影带柔焦 */
+.scene__actor-body {
+  filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.42));
+}
+
+.scene__actor[data-facing='front'] .scene__actor-body {
+  filter: drop-shadow(0 0 10px rgba(255, 222, 178, 0.16)) drop-shadow(0 7px 9px rgba(0, 0, 0, 0.46));
+}
+
+.scene__actor-cast {
+  filter: blur(3px);
+}
+
+.scene__player-body {
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+}
+
+.scene__nameplate > rect {
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.32));
+}
+
+/* 灯光层：screen 混合，让光锥像真的打在现场 */
+.scene__ambient,
+.scene__keylight,
+.scene__keylight-soft,
+.scene__spot {
+  mix-blend-mode: screen;
+}
+
+.scene__keylight-soft {
+  animation: scene-keylight-soft 9s ease-in-out infinite alternate;
+}
+
+@keyframes scene-keylight-soft {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+/* 道具纸片：柔焦投影，像真的立在布景里 */
+.scene__prop {
+  filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.38));
+}
