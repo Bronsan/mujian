@@ -244,3 +244,12 @@
 - **结局收藏（留存）**：`src/lib/collection.ts` 在抵达结局时把 `剧目·结局` 写入 `localStorage`（去重、上限 80 条、无痕 / 配额不足静默）；首页种子区显示「结局收藏 N 条 · 已解锁 M 部剧目」，未收藏时提示开演第一场戏。
 - **微动效**：芯片批次切换淡入、收藏胶囊、品牌 hover 强调色变化。
 
+### D16 修复补记（2026-12-16）：彻底防选中 + 缩放 / 矮视口选项全显
+
+- **防选中要连 Ctrl/⌘+A 与拖选一起拦**：仅 `user-select: none` 在 Chromium 里仍可能被 Ctrl+A 全选并出现整页蓝色选区（含 SVG `<text>`）。新增 [App.tsx](../src/App.tsx) 全局守卫（捕获阶段）：
+  - `selectstart`：目标不在 `input / textarea / select / [contenteditable="true"] / .selectable` 内时 `preventDefault()`；
+  - `keydown`：Ctrl/⌘+A 且目标不在可编辑区时 `preventDefault()`（输入框内仍可全选）；
+  - `copy`：选区锚点不在可编辑区时阻止复制非编辑文本（含 SVG 文本）。
+  - CSS 再补 `#root svg text { user-select: none }`、`#root ::selection { background: transparent; color: inherit }`，输入框 / 文本域 ::selection 使用系统高亮色。
+- **浏览器缩放 / 矮视口（如 125%–150% 缩放、960×727 小窗）**：基础策略 `max-width: min(1120px, max(300px, (100dvh - 316px) * 16 / 9))`；`@media (max-height: 660px)` 再切紧凑模式：`(100dvh - 276px) * 16 / 9`、隐藏「本幕终」、HUD / 顶栏 / 选项最小高度压到 34px、选项间距 4px、字号 14.5px。实测 `newspaper` 主题 960×727（lastBottom 720 ≤ 727）与 768×582（三选项 lastBottom 565 ≤ 582，scrollH 582）均无需下拉。
+

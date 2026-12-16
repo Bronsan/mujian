@@ -257,3 +257,10 @@
 - 留存：`src/lib/collection.ts`（localStorage 去重、上限 80、静默失败），`EndingView` 的 `useEffect` 在抵达结局时写入；`HomeView` 读取并展示「结局收藏 N 条 · 已解锁 M 部剧目」（实测写入 3 条 / 2 部后显示「结局收藏 3 条 · 已解锁 2 部剧目」）。
 - 构建与截图：`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 152.20 kB、CSS gzip 24.76 kB、DirectorOverlay 3.68 kB；重拍 01-home（1600×1220，含换一批灵感与六幕预览）、03-stage（1600×1000）、04-gate（1600×1000，choicesBottom 946）。
 
+### 11.12 D16 修复：防选中彻底生效 + 缩放 / 矮视口选项全显（2026-12-16）
+
+- 用户截图反馈：旧报纸主题（newspaper）在缩放 / 小窗视口下整页文字被蓝色全选、第三个选项仍被截断。
+- 防选中：`App.tsx` 全局捕获阶段守卫 `selectstart`（非可编辑区 preventDefault）、`keydown` Ctrl/⌘+A（输入框内放行）、`copy`（非编辑区阻止）；`global.css` 补 `#root svg text { user-select:none }`、`#root ::selection { background:transparent; color:inherit }`、输入框 / 文本域 `::selection` 恢复系统高亮。浏览器验证：`.app` userSelect `none`；舞台字幕 `selectstart` 与 Ctrl+A 均 `defaultPrevented=true`；前提输入框 Ctrl+A `defaultPrevented=false`、userSelect `text`。
+- 选项全显：基础宽度公式 reserve 304→316（`max(300px, ...)`）；新增 `@media (max-height: 660px)` 紧凑模式（reserve 276、隐藏「本幕终」、HUD / 顶栏 / 选项收紧，选项最小高度 34px、间距 4px、字号 14.5px）。浏览器（newspaper 主题）实测：960×727 lastBottom 720 ≤ 727；768×582 三选项 lastBottom 565 ≤ 582、scrollH 582；纸剧场主题 1366×768 / 1280×720 / 1024×768 / 1600×1000 / 390×844 保持通过。
+- 回归：`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 152.46 kB、CSS gzip 24.97 kB、DirectorOverlay 3.68 kB。
+
