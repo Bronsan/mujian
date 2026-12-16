@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
+import type { CSSProperties, MouseEvent as ReactMouseEvent } from 'react'
 import { PREMISE_MAX } from '@shared/constants'
 import { useStoryStore } from '@/store/useStoryStore'
 import { COPY } from '@/lib/copy'
@@ -71,6 +71,17 @@ export function HomeView() {
 
   const closeSettings = useCallback(() => setSettingsOpen(false), [])
 
+  // 「开始写一句前提」：平滑滚到工作台并把焦点交给输入框（减少一步点击）
+  const focusComposer = useCallback(
+    (event: ReactMouseEvent<HTMLAnchorElement>) => {
+      event.preventDefault()
+      const input = document.getElementById('premise-input')
+      if (input instanceof HTMLElement) input.focus({ preventScroll: true })
+      document.getElementById('write')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+    },
+    [reduced],
+  )
+
   // 顶栏滚动时变为半透明毛玻璃 + 细线（参考 Winc 的 sticky bar）
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -125,7 +136,9 @@ export function HomeView() {
             幕间 <em>Interlude</em>
           </a>
           <nav className="home__nav" aria-label="首页导航">
-            <a href="#write">开始创作</a>
+            <a href="#write" onClick={focusComposer}>
+              开始创作
+            </a>
             <a href="#features">为什么是幕间</a>
             <a href="#seeds">五部剧目</a>
             <a href="https://github.com/Bronsan/mujian" target="_blank" rel="noopener noreferrer">
@@ -143,15 +156,19 @@ export function HomeView() {
         <div className="home__wrap">
           <p className="home__kicker">AI 互动叙事剧场 · VIBE CODING · 2026</p>
           <h1 className="home__headline">
-            <span className="home__headline-line">一句话，</span>
-            <span className="home__headline-line">生成一出能玩的戏。</span>
+            <span className="home__headline-mask">
+              <span className="home__headline-line">一句话，</span>
+            </span>
+            <span className="home__headline-mask">
+              <span className="home__headline-line">生成一出能玩的戏。</span>
+            </span>
           </h1>
           <p className="home__lede">
             把模型变成一个小剧组：读本、选角、分幕、写戏。你每做一个选择，下一幕就按此前的选择与状态现场生成；舞台用分层 SVG
             纸剧场实时布景，落幕带走一张 1080×1440 的结局海报。
           </p>
           <div className="home__hero-actions">
-            <a className="home__pill home__pill--ink" href="#write">
+            <a className="home__pill home__pill--ink" href="#write" onClick={focusComposer}>
               开始写一句前提
             </a>
             <a className="home__pill home__pill--line" href="?demo=1&seed=zero">

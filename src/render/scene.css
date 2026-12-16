@@ -395,3 +395,27 @@
 .scene__prop {
   filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.38));
 }
+
+/* D14：说话人切换时五官淡入；舞台画面轻按反馈（尊重减少动效） */
+.scene__actor-face {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: scene-face-in 0.42s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+@keyframes scene-face-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 0.84;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene__actor-face {
+    animation: none;
+  }
+}

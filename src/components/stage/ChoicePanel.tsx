@@ -17,7 +17,12 @@ export function ChoicePanel({ choices, locked, lockedId, onChoose }: ChoicePanel
   return (
     <div className="choices" role="group" aria-label={COPY.stage.choicesLabel}>
       <p className="choices__end">{COPY.stage.actEnd}</p>
-      <p className="choices__hint">{COPY.stage.choicesLabel}</p>
+      <p className="choices__hint">
+        <span>{COPY.stage.choicesLabel}</span>
+        <span className="choices__keys" aria-hidden="true">
+          按数字键 1 – {choices.length}
+        </span>
+      </p>
       {choices.map((choice, index) => {
         const gated = isGatedChoice(choice)
         const pressed = lockedId === choice.id
@@ -27,6 +32,7 @@ export function ChoicePanel({ choices, locked, lockedId, onChoose }: ChoicePanel
             type="button"
             className={`choice${gated ? ' choice--gated' : ''}${pressed ? ' choice--pressed' : ''}`}
             style={{ '--i': index } as CSSProperties}
+            aria-keyshortcuts={String(index + 1)}
             disabled={locked}
             onClick={(event) => {
               event.stopPropagation()
@@ -35,6 +41,9 @@ export function ChoicePanel({ choices, locked, lockedId, onChoose }: ChoicePanel
           >
             <span className="choice__text">{choice.text}</span>
             <span className="choice__meta">
+              <span className="choice__key" aria-hidden="true">
+                {index + 1}
+              </span>
               <span className="choice__cues" aria-hidden="true">
                 {choice.effects.map((effect, effectIndex) => (
                   <span

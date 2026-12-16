@@ -7879,3 +7879,547 @@ body {
   border-color: var(--h-ink);
   color: #fbf3e0;
 }
+
+/* ------------------------------------------------------------------ */
+/* D14：动效与可玩性打磨（游戏 UI 反馈 / 结局编舞 / 排练入场 / 首页遮罩）   */
+/* 参考游戏 UI 动效规范：即时反馈 100–150ms、中型反馈 100–300ms、           */
+/* 场景级过渡 500–800ms；缓动统一 cubic-bezier(.33,1,.68,1)。              */
+/* ------------------------------------------------------------------ */
+
+/* —— 首页标题：遮罩逐行上推（kinetic typography） —— */
+
+:root[data-theme] .home__headline-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+:root[data-theme] .home__headline-mask:nth-child(1) .home__headline-line {
+  animation: home-line-up 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+:root[data-theme] .home__headline-mask:nth-child(2) .home__headline-line {
+  animation: home-line-up 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+@keyframes home-line-up {
+  from {
+    transform: translateY(112%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* —— 选项：热键角标、按键提示、选中 / 落选反馈、火漆印盖章 —— */
+
+:root[data-theme] .choices__hint {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+:root[data-theme] .choices__keys {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+  white-space: nowrap;
+}
+
+:root[data-theme] .choice {
+  transition:
+    transform 160ms cubic-bezier(0.33, 1, 0.68, 1),
+    box-shadow 180ms cubic-bezier(0.33, 1, 0.68, 1),
+    opacity 200ms ease,
+    border-color 160ms ease;
+}
+
+:root[data-theme] .choice__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-bottom: 1px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  color: rgba(22, 22, 20, 0.58);
+  border: 1px solid rgba(22, 22, 20, 0.24);
+  border-radius: 5px;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+:root[data-theme] .choice:hover:not(:disabled) .choice__key {
+  color: var(--paper, #f2efe6);
+  background: var(--ink, #161614);
+  border-color: var(--ink, #161614);
+}
+
+:root[data-theme] .choice[aria-keyshortcuts='1']:hover:not(:disabled) {
+  transform: translateY(-2px) translateX(-1px);
+}
+
+:root[data-theme] .choice:disabled:not(.choice--pressed) {
+  opacity: 0.32;
+  transform: translateY(-4px) scale(0.985);
+  box-shadow: none;
+}
+
+:root[data-theme] .choice--pressed,
+:root[data-theme] .choice--pressed:hover,
+:root[data-theme] .choice--pressed:disabled:hover {
+  transform: translateY(1px) scale(0.992);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-theme] .choice:hover .choice__cue {
+  animation: cue-bob 0.9s cubic-bezier(0.33, 1, 0.68, 1) infinite alternate;
+}
+
+:root[data-theme] .choice:hover .choice__cue:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+@keyframes cue-bob {
+  from {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+  to {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+}
+
+:root[data-theme] .choice--gated .choice__seal {
+  animation: seal-stamp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(260ms + var(--i, 0) * var(--stagger, 100ms));
+}
+
+@keyframes seal-stamp {
+  from {
+    opacity: 0;
+    scale: 1.55;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* —— 状态 HUD：变化浮字（+N / -N） —— */
+
+:root[data-theme] .hud__item {
+  position: relative;
+}
+
+:root[data-theme] .hud__delta {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  animation: hud-delta-float 1.25s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+:root[data-theme] .hud__delta--up {
+  color: var(--trust);
+}
+
+:root[data-theme] .hud__delta--down {
+  color: var(--pressure);
+}
+
+@keyframes hud-delta-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.85);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(-50%, -18px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -30px) scale(0.95);
+  }
+}
+
+/* 旧报纸 / 浅底页面：浮字加浅色描边，避免落到纸面上看不清 */
+:root[data-theme='newspaper'] .hud__delta {
+  text-shadow: 0 0 3px var(--paper), 0 0 6px var(--paper);
+}
+
+/* —— 舞台：节拍进度条 + 节拍入场 —— */
+
+:root[data-theme] .stage__progress {
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin-top: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(242, 239, 230, 0.2);
+}
+
+:root[data-theme='newspaper'] .stage__progress {
+  background: rgba(23, 21, 18, 0.18);
+}
+
+:root[data-theme] .stage__progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent-2);
+  transform-origin: 0 50%;
+  transition: transform 480ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+:root[data-theme='newspaper'] .stage__progress i {
+  background: var(--accent);
+}
+
+:root[data-theme] .stage__beat-zone {
+  animation: beat-in-v2 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes beat-in-v2 {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* —— 结局页：入场编舞 + 折线绘制 + 印章盖下 —— */
+
+:root[data-theme] .ending > .ending__reward {
+  animation: ending-slide-left 0.75s cubic-bezier(0.33, 1, 0.68, 1) 0.08s both;
+}
+
+:root[data-theme] .ending__reward--scene {
+  animation: ending-rise 0.7s cubic-bezier(0.33, 1, 0.68, 1) 0.08s both;
+}
+
+:root[data-theme] .ending__hero {
+  animation: ending-rise 0.75s cubic-bezier(0.33, 1, 0.68, 1) 0.18s both;
+}
+
+:root[data-theme] .ending__beats .beat {
+  animation: ending-rise 0.6s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+:root[data-theme] .ending__beats .beat:nth-child(1) {
+  animation-delay: 0.34s;
+}
+
+:root[data-theme] .ending__beats .beat:nth-child(2) {
+  animation-delay: 0.41s;
+}
+
+:root[data-theme] .ending__beats .beat:nth-child(3) {
+  animation-delay: 0.48s;
+}
+
+:root[data-theme] .ending__beats .beat:nth-child(4) {
+  animation-delay: 0.55s;
+}
+
+:root[data-theme] .ending__beats .beat:nth-child(n + 5) {
+  animation-delay: 0.62s;
+}
+
+:root[data-theme] .ending__resource {
+  animation: ending-fade 0.6s ease 0.55s both;
+}
+
+:root[data-theme] .ending__footer {
+  animation: ending-rise 0.6s cubic-bezier(0.33, 1, 0.68, 1) 0.6s both;
+}
+
+:root[data-theme] .ending__stamp {
+  animation: ending-stamp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.62s both;
+}
+
+@keyframes ending-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ending-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ending-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ending-stamp {
+  from {
+    opacity: 0;
+    scale: 1.55;
+  }
+  to {
+    opacity: 0.9;
+    scale: 1;
+  }
+}
+
+/* 屏幕版状态折线：描线生长 + 数据点逐颗弹出（仅 screen，海报 paper 版不受影响） */
+:root[data-theme] .trend--screen polyline {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: trend-draw 1.15s cubic-bezier(0.33, 1, 0.68, 1) 0.42s forwards;
+}
+
+@keyframes trend-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+:root[data-theme] .trend--screen g[data-state] circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: trend-dot 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+:root[data-theme] .trend--screen g[data-state] circle:nth-child(1) {
+  animation-delay: 0.42s;
+}
+
+:root[data-theme] .trend--screen g[data-state] circle:nth-child(2) {
+  animation-delay: 0.68s;
+}
+
+:root[data-theme] .trend--screen g[data-state] circle:nth-child(3) {
+  animation-delay: 0.94s;
+}
+
+:root[data-theme] .trend--screen g[data-state] circle:nth-child(n + 4) {
+  animation-delay: 1.2s;
+}
+
+@keyframes trend-dot {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+:root[data-theme] .trend--screen .trend-legend__value {
+  animation: ending-fade 0.5s ease 0.75s both;
+}
+
+/* —— 排练单 / 幕间：卡片错峰入场、完成打勾弹入、手记轮换 —— */
+
+:root[data-theme] .rehearsal-sheet {
+  animation: sheet-rise 0.6s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+@keyframes sheet-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+:root[data-theme] .cast-cards .cast-card {
+  animation: card-in 0.5s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+:root[data-theme] .cast-cards .cast-card:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+:root[data-theme] .cast-cards .cast-card:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+:root[data-theme] .cast-cards .cast-card:nth-child(3) {
+  animation-delay: 0.19s;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root[data-theme] .outline-list .outline-item {
+  animation: card-in 0.45s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+:root[data-theme] .outline-list .outline-item:nth-child(1) {
+  animation-delay: 0.04s;
+}
+
+:root[data-theme] .outline-list .outline-item:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+:root[data-theme] .outline-list .outline-item:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+:root[data-theme] .rehearsal-stage--done .rehearsal-stage__mark {
+  animation: stage-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes stage-pop {
+  from {
+    scale: 0.4;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+:root[data-theme] .crew-notes__text {
+  animation: note-in 0.4s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root[data-theme] .interlude__title {
+  animation: ending-rise 0.6s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+:root[data-theme] .interlude__trace-line {
+  animation: note-in 0.35s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+:root[data-theme] .interlude__trace-line:nth-child(1) {
+  animation-delay: 0.12s;
+}
+
+:root[data-theme] .interlude__trace-line:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+:root[data-theme] .interlude__trace-line:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+:root[data-theme] .interlude__trace-line:nth-child(n + 4) {
+  animation-delay: 0.36s;
+}
+
+/* —— 减少动效：全部降级为即时状态，不隐藏信息 —— */
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme] .home__headline-mask .home__headline-line,
+  :root[data-theme] .choice,
+  :root[data-theme] .choice__seal,
+  :root[data-theme] .choice__cue,
+  :root[data-theme] .hud__delta,
+  :root[data-theme] .stage__beat-zone,
+  :root[data-theme] .ending > .ending__reward,
+  :root[data-theme] .ending__reward--scene,
+  :root[data-theme] .ending__hero,
+  :root[data-theme] .ending__beats .beat,
+  :root[data-theme] .ending__resource,
+  :root[data-theme] .ending__footer,
+  :root[data-theme] .ending__stamp,
+  :root[data-theme] .trend--screen polyline,
+  :root[data-theme] .trend--screen g[data-state] circle,
+  :root[data-theme] .trend--screen .trend-legend__value,
+  :root[data-theme] .rehearsal-sheet,
+  :root[data-theme] .cast-cards .cast-card,
+  :root[data-theme] .outline-list .outline-item,
+  :root[data-theme] .rehearsal-stage--done .rehearsal-stage__mark,
+  :root[data-theme] .crew-notes__text,
+  :root[data-theme] .interlude__title,
+  :root[data-theme] .interlude__trace-line {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1;
+    transform: none;
+    filter: none;
+    stroke-dashoffset: 0;
+  }
+
+  :root[data-theme] .ending__stamp {
+    opacity: 0.9;
+  }
+}
+
+/* D14 补充：舞台画面可按压反馈 */
+.stage__frame {
+  transition: transform 0.18s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.stage__frame--advance:active {
+  transform: scale(0.996);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage__frame {
+    transition: none;
+  }
+
+  .stage__frame--advance:active {
+    transform: none;
+  }
+}

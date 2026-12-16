@@ -77,10 +77,31 @@ function useRollingNumber(target: number, animate: boolean): { display: number; 
 function HudItem({ stateKey, value }: { stateKey: StateKey; value: number }) {
   const reducedMotion = usePrefersReducedMotion()
   const { display, direction } = useRollingNumber(value, !reducedMotion)
+  const previousRef = useRef(value)
+  const [delta, setDelta] = useState<number | null>(null)
+
+  // 状态变化时在数字上方浮出一枚 +N / -N，给玩家明确的正负反馈（约 1.3s 后自动消失）
+  useEffect(() => {
+    const previous = previousRef.current
+    if (previous === value) return
+    previousRef.current = value
+    setDelta(value - previous)
+    const timer = window.setTimeout(() => setDelta(null), 1300)
+    return () => window.clearTimeout(timer)
+  }, [value])
+
   return (
     <div className="hud__item" data-state={stateKey} data-direction={direction ?? undefined}>
       <dt>{STATE_LABELS[stateKey]}</dt>
       <dd className={direction ? `hud__num hud__num--${direction}` : 'hud__num'}>{display}</dd>
+      {delta !== null && delta !== 0 && (
+        <span
+          className={`hud__delta${delta > 0 ? ' hud__delta--up' : ' hud__delta--down'}`}
+          aria-hidden="true"
+        >
+          {delta > 0 ? `+${delta}` : delta}
+        </span>
+      )}
     </div>
   )
 }

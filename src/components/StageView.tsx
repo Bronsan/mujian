@@ -161,6 +161,9 @@ export function StageView() {
             <span className="stage__counter">
               {beatIndex + 1} / {act.beats.length}
             </span>
+            <span className="stage__progress" aria-hidden="true">
+              <i style={{ transform: `scaleX(${(beatIndex + 1) / act.beats.length})` }} />
+            </span>
           </div>
         </div>
       </div>
