@@ -28,6 +28,8 @@
 
 > 进度（2026-12-16，D14 全量巡检与动效升级）：回应「再检查功能性 / 安全性 / 优美性 / 可玩性并学习行业优秀项目，尤其动画」。跑测：`pnpm verify` 33 文件 / 383 项通过；本地 `pnpm smoke` 7 项通过。安全：`pnpm audit --prod` 查出 zod（高）与 @hono/node-server（中）各 1 个通告，升级到 `zod 4.6.7` / `@hono/node-server 2.1.13`（`PathEntry.effects` 改 `z.partialRecord`），audit 0 漏洞；`server/app.ts` 新增 `X-Frame-Options: DENY`、`Permissions-Policy`、同源 CSP（`base-uri 'self'` 兼容 html-to-image），生产实测首页 / 种子流程 / 海报导出控制台 0 error。调研 Awwwards SOTD 2025 设计模式与游戏 UI 动效规范，落地 D14：选项数字角标 + 按键提示 + `aria-keyshortcuts`、HUD `+N/-N` 浮字（`StateHUD.tsx`）、火漆印盖章回弹、节拍进度条（`StageView.tsx`）、结局编舞 + 状态折线描线生长 + 印章弹入、排练 / 幕间错峰入场、首页标题遮罩上推与「开始写一句前提」聚焦输入框、舞台按压反馈与说话人五官淡入；`prefers-reduced-motion` 全量降级。首屏 JS gzip 150.92 kB、CSS gzip 23.61 kB、DirectorOverlay 3.68 kB。文档 02/08/14/15/18/19/20 与 `public/intro.html` 已同步，提交包重建。
 
+> 进度（2026-12-16，D15 动画细化）：继续优化动画——每幕开场新增 `.stage__curtain` 红丝绒幕布拉开（1.05s `cubic-bezier(.77,0,.18,1)`，与幕布合拢同母题，旧报纸 / 减少动效隐藏）；首页顶栏下滑收起 / 上滑回来（0.28s），工作台窗口 `.home__tilt` 指针微视差（±0.8° / ±0.55°，rAF，触屏与减少动效禁用），种子行箭头 hover 右移；舞台顶栏 / 提示区入场、设置浮层 `sheet-in-v2`、导演视图区块与轨迹错峰 + 状态条 `scaleX` 生长、排练当前阶段呼吸光环、切换说话人轮廓光轻亮 + 五官淡入。`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 151.23 kB、CSS gzip 24.30 kB、DirectorOverlay 3.68 kB；docs/08 增 D15 动效说明，提交包重建。
+
 ## 1. 总览
 
 | 天 | 日期 | 目标 | 交付 | 验收 |

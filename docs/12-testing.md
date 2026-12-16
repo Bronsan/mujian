@@ -243,3 +243,9 @@
 - 动画 / 可玩性（D14）：`ChoicePanel` 加数字角标、`aria-keyshortcuts` 与「按数字键 1 – 3」提示；`StateHUD` 在数值变化时浮出 `+N/-N`（1.3s，方向色）；`StageView` 加 64px 节拍进度条（`scaleX` 480ms）；`HomeView` 标题改两行遮罩上推（`cubic-bezier(.16,1,.3,1)`），「开始写一句前提 / 开始创作」平滑滚到工作台并聚焦输入框；`StateChart` 屏幕版折线描线（`stroke-dashoffset` 620→0）+ 数据点逐颗弹出；结局页奖励卡 / 结局卡 / 正文 / 页脚错峰入场、印章弹入；排练单 / 选角卡 / 纲要 / 剧组手记 / 幕间轨迹错峰；舞台按压反馈与 `.scene__actor-face` 淡入；全部在 `prefers-reduced-motion` 下降级。
 - 构建：首屏 JS gzip 150.92 kB（预算 300 kB；zod 4 体积增加）、首屏 CSS gzip 23.61 kB、`DirectorOverlay` 3.68 kB；`docs/08` 增「D14 动效规范与可玩性反馈」。
 
+### 11.10 D15 动画细化（2026-12-16）
+
+- 舞台：`StageView.tsx` 在 `.stage__frame` 内加两片 `.stage__curtain` 幕布（`aria-hidden`），每幕挂载时从左 / 右滑出（1.05s `cubic-bezier(.77,0,.18,1)` 延迟 0.12s），旧报纸主题与 `prefers-reduced-motion` 下隐藏；`scene.css` 加 `.scene__actor[data-speaker='true'] .scene__actor-body` 轮廓光轻亮（0.65s）。
+- 首页：`HomeView.tsx` 顶栏滚动方向监听（下滑隐藏 / 上滑回来，减少动效禁用），工作台窗口外层 `.home__tilt` 指针微视差（rAF + 0.55s 回正）；全局样式追加 D15 段：舞台顶栏 / 提示区入场、`sheet-in-v2`、导演视图 `.director-section` / `.trace-item` 错峰、`.director-state__fill` 生长、排练 `.rehearsal-stage--active .rehearsal-stage__mark` 光环、种子行 hover 箭头位移。
+- 验证：`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 151.23 kB（预算 300 kB）、首屏 CSS gzip 24.30 kB、`DirectorOverlay` 3.68 kB；旧报纸与纸剧场主题兼容，`prefers-reduced-motion` 下新动效全部关闭。
+
