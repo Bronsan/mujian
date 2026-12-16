@@ -15,6 +15,7 @@ export const COPY = {
     titleLabel: '一句话前提',
     placeholder: '例：保研公示前夜，我的申请表被撕碎了，而深夜的天台传来琴声。',
     examplesLabel: '或者，从这里挑一句',
+    moreExamplesLabel: '换一批灵感',
     toneLabel: '基调',
     start: '开演',
     settings: '设置',
@@ -32,6 +33,12 @@ export const COPY = {
     '末班校车在雨里抛锚，车上多了一个不该出现的人。',
     '入职第一天，我发现工位上坐着另一个「我」。',
   ],
+  // 首页「换一批灵感」轮换用；与 examples 分开，首屏仍默认展示前三句
+  examplePool: [
+    '零点前七分钟，主控室收到一条最高权限指令——签发人是我三年前亲手除名的搭档。',
+    '总决赛决胜局开始前，官方通知我们：队里有人收了钱，要输掉这一局。',
+    '毕业典礼前一晚，我在礼堂后台捡到一封没寄出的信。',
+  ],
   rehearsal: {
     kicker: '幕间 · 后台',
     sheetTitle: '排练单',
@@ -42,7 +49,13 @@ export const COPY = {
       { key: 'act1', label: '第一幕' },
     ],
     crewNotesLabel: '剧组手记',
-    crewNotes: ['灯光师在调一盏台灯', '道具组找到一把旧吉他', '编剧在撕第三稿'],
+    crewNotes: [
+      '灯光师在调一盏台灯',
+      '道具组找到一把旧吉他',
+      '编剧在撕第三稿',
+      '音效师往雨声里添了一点远处的车铃',
+      '服装组在给围巾找一枚旧别针',
+    ],
     cancel: '取消',
     stuck: '卡住了',
     retry: '重试',

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { COPY } from '@/lib/copy'
 
 interface ExampleChipsProps {
@@ -5,13 +6,27 @@ interface ExampleChipsProps {
   selected: string
 }
 
-/** 三个示例前提，点击填入输入框。 */
+const BATCHES: readonly (readonly string[])[] = [COPY.examples, COPY.examplePool]
+
+/** 示例前提：默认展示三句；「换一批灵感」在两组示例间轮换（更多题材可测）。 */
 export function ExampleChips({ onPick, selected }: ExampleChipsProps) {
+  const [batch, setBatch] = useState(0)
+  const list = BATCHES[batch % BATCHES.length]
+
   return (
     <div className="chips" role="group" aria-label={COPY.home.examplesLabel}>
-      <p className="chips__label">{COPY.home.examplesLabel}</p>
-      <div className="chips__list">
-        {COPY.examples.map((example) => (
+      <div className="chips__head">
+        <p className="chips__label">{COPY.home.examplesLabel}</p>
+        <button
+          type="button"
+          className="chips__shuffle"
+          onClick={() => setBatch((current) => (current + 1) % BATCHES.length)}
+        >
+          {COPY.home.moreExamplesLabel} <span aria-hidden="true">↻</span>
+        </button>
+      </div>
+      <div className="chips__list" key={batch}>
+        {list.map((example) => (
           <button
             key={example}
             type="button"

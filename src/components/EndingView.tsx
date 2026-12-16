@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useStoryStore } from '@/store/useStoryStore'
 import { BeatView } from '@/components/BeatView'
 import { StateHUD } from '@/components/StateHUD'
@@ -11,6 +11,7 @@ import { StateChart } from '@/components/ending/StateChart'
 import { COPY } from '@/lib/copy'
 import { downloadDataUrl, nextPaint, posterFileName, renderPosterPng } from '@/lib/poster'
 import { hashString } from '@/lib/hash'
+import { addToCollection } from '@/lib/collection'
 
 /**
  * 预置剧目《夜半琴声》的专属全息结局卡。
@@ -34,6 +35,12 @@ export function EndingView() {
   const hostRef = useRef<HTMLDivElement>(null)
   const [exporting, setExporting] = useState(false)
   const [posterMounted, setPosterMounted] = useState(false)
+
+  // 抵达结局即记入结局收藏（按「剧目·结局」去重），仅本机 localStorage，失败静默
+  useEffect(() => {
+    if (endingPending || !ending) return
+    addToCollection({ story: story.brief.title, ending: ending.title, archetype: ending.archetype })
+  }, [endingPending, ending, story.brief.title])
 
   if (endingPending) {
     return (

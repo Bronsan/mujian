@@ -5,6 +5,7 @@ import { useStoryStore } from '@/store/useStoryStore'
 import { COPY } from '@/lib/copy'
 import { isStaticDemo } from '@/lib/static-mode'
 import { SEED_LIBRARY } from '@/lib/seed'
+import { readCollection, summarizeCollection } from '@/lib/collection'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 import { SettingsSheet } from '@/components/SettingsSheet'
 import { DirectorToggle } from '@/components/director/DirectorToggle'
@@ -59,6 +60,7 @@ export function HomeView() {
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [navHidden, setNavHidden] = useState(false)
+  const [collection, setCollection] = useState({ total: 0, stories: 0 })
   const rootRef = useRef<HTMLElement>(null)
   const tiltRef = useRef<HTMLDivElement>(null)
   const tiltFrameRef = useRef<number | null>(null)
@@ -74,6 +76,11 @@ export function HomeView() {
   }
 
   const closeSettings = useCallback(() => setSettingsOpen(false), [])
+
+  // 本机结局收藏：回到首页时展示收藏进度，给玩家一个「再演一部」的理由
+  useEffect(() => {
+    setCollection(summarizeCollection(readCollection()))
+  }, [])
 
   // 「开始写一句前提」：平滑滚到工作台并把焦点交给输入框（减少一步点击）
   const focusComposer = useCallback(
@@ -364,6 +371,15 @@ export function HomeView() {
             <h2 className="home__h2">五部预置剧目，零网络直接开演</h2>
             <p className="home__aside">
               共用同一套数值骨架：每部 17 条合法路径、四结局可达 3 / 4 / 3 / 7。点任意一部，直接进入它的第一幕。
+              <span className="home__collection">
+                {collection.total > 0 ? (
+                  <>
+                    结局收藏 <b>{collection.total}</b> 条 · 已解锁 <b>{collection.stories}</b> 部剧目
+                  </>
+                ) : (
+                  '结局收藏：开演第一场戏，解锁你的第一个结局。'
+                )}
+              </span>
             </p>
           </div>
           <ul className="home__seedlist">

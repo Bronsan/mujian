@@ -8694,3 +8694,188 @@ body {
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* D16：界面防误选、选项全显布局、灵感轮换 / 收藏留存与微动效              */
+/* ------------------------------------------------------------------ */
+
+/* —— 页面文字不可选中（输入框 / 文本域保持可编辑与可选中） —— */
+
+#root,
+.app {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#root input,
+#root textarea,
+#root [contenteditable='true'],
+#root .selectable {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/* —— 舞台：按视口高度约束 16:9 画幅，保证三个选项无需下拉即可完整显示 —— */
+
+.app--stage {
+  padding-top: clamp(10px, 2vh, 24px);
+  padding-bottom: clamp(10px, 2vh, 24px);
+}
+
+:root[data-theme] .app--stage .stage {
+  gap: 10px;
+  max-width: min(1120px, max(600px, calc((100vh - 304px) * 16 / 9)));
+}
+
+@supports (height: 100dvh) {
+  :root[data-theme] .app--stage .stage {
+    max-width: min(1120px, max(600px, calc((100dvh - 304px) * 16 / 9)));
+  }
+}
+
+:root[data-theme] .stage__below {
+  min-height: 0;
+}
+
+:root[data-theme] .choices {
+  gap: 8px;
+}
+
+:root[data-theme] .choices__end {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+:root[data-theme] .choices__hint {
+  line-height: 1.35;
+}
+
+:root[data-theme] .choice {
+  min-height: 44px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* —— 首页：换一批灵感、结局收藏、小动效 —— */
+
+:root[data-theme] .home .chips__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+:root[data-theme] .home .chips__shuffle {
+  flex-shrink: 0;
+  padding: 2px 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  color: var(--h-quiet);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+:root[data-theme] .home .chips__shuffle:hover {
+  color: var(--h-ink);
+  background: rgba(26, 26, 24, 0.06);
+}
+
+:root[data-theme] .home .chips__shuffle:focus-visible {
+  outline: 2px solid var(--h-ink);
+  outline-offset: 2px;
+}
+
+:root[data-theme] .home .chips__list {
+  animation: chips-swap 0.38s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+@keyframes chips-swap {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root[data-theme] .home .home__collection {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  padding: 5px 11px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  color: var(--h-soft);
+  background: rgba(255, 253, 249, 0.62);
+  border: 1px solid var(--h-rule);
+  border-radius: 999px;
+}
+
+:root[data-theme] .home .home__collection b {
+  font-weight: 500;
+  color: var(--h-ink);
+}
+
+:root[data-theme] .home__brand em {
+  transition: color 0.2s ease;
+}
+
+:root[data-theme] .home__brand:hover em {
+  color: var(--h-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme] .home .chips__list {
+    animation: none;
+  }
+}
+
+/* D16 补充：短视口下进一步压缩舞台周边留白（选项卡片仍保持 ≥40px 可点高度） */
+.app--stage {
+  padding-top: clamp(8px, 1.5vh, 18px);
+  padding-bottom: clamp(8px, 1.5vh, 18px);
+}
+
+:root[data-theme] .app--stage .stage {
+  gap: 8px;
+}
+
+:root[data-theme] .stage__bar {
+  padding-bottom: 8px;
+}
+
+:root[data-theme] .stage__bar .hud__item {
+  padding: 4px 9px 5px;
+}
+
+:root[data-theme] .stage__bar .hud__item dt {
+  font-size: 9.5px;
+  line-height: 1.3;
+}
+
+:root[data-theme] .stage__bar .hud__item dd {
+  font-size: 18px;
+  line-height: 1.15;
+}
+
+:root[data-theme] .choices {
+  gap: 6px;
+}
+
+:root[data-theme] .choice {
+  min-height: 40px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
