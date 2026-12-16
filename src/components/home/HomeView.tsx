@@ -35,14 +35,37 @@ export function HomeView() {
       <div className="home__dust" aria-hidden="true" />
       <ResumeBar />
 
+      <header className="home__masthead" aria-hidden="true">
+        <span className="home__masthead-name">
+          幕间 <em>Interlude</em>
+        </span>
+        <span className="home__masthead-meta">
+          <span className="home__live-dot" />
+          AI 互动叙事剧场 · V1.0
+        </span>
+      </header>
+
       <header className="home__title-block">
+        <p className="home__eyebrow" aria-hidden="true">
+          AI PLAYWRIGHT / 三幕短剧
+        </p>
         <h1 className="home__title">{COPY.brand.name}</h1>
         <p className="home__latin" aria-hidden="true">
           {COPY.brand.latin}
         </p>
+        <div className="home__stats" aria-hidden="true">
+          <span><b>05</b> 内置剧目</span>
+          <span><b>03</b> 幕</span>
+          <span><b>04</b> 结局</span>
+        </div>
       </header>
 
       <div className="home__panel">
+        <div className="home__panel-head" aria-hidden="true">
+          <span className="home__panel-dots"><i /><i /><i /></span>
+          <span className="home__panel-title">NEW PLAY · 新剧目</span>
+          <span className="home__panel-code">NO. 01</span>
+        </div>
         <PremiseComposer value={premise} onChange={setPremise} onSubmit={handleStart} canSubmit={canStart} />
         <ExampleChips onPick={setPremise} selected={premise} />
         <TonePicker value={tone} onChange={setTone} />

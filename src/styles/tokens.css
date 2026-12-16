@@ -1,21 +1,22 @@
 :root[data-theme='theatre'] {
-  --bg: #0e0b09;
-  --bg-2: #17110d;
-  --paper: #f2e7d5;
-  --paper-2: #e6d6bf;
-  --ink: #241c15;
-  --ink-soft: #4a3c2f;
-  --muted: #9a8870;
-  --accent: #d4553f;
-  --accent-2: #c9a86a;
-  --curtain: #6d1a24;
-  --curtain-deep: #4a0f17;
-  --line: rgba(201, 168, 106, 0.28);
-  --glow: rgba(255, 214, 160, 0.18);
-  --trust: #c9a86a;
-  --pressure: #d4553f;
-  --truth: #7e9aa6;
-  --ok: #6f8f5f;
+  /* Ink & Ivory：参考 Winc 的暖纸 / 墨黑 / 克制的橙与琥珀（仅配色与排版语言，未使用其代码或资源） */
+  --bg: #111110;
+  --bg-2: #1c1a17;
+  --paper: #f2efe6;
+  --paper-2: #e4dfd2;
+  --ink: #161614;
+  --ink-soft: #46443d;
+  --muted: #9d9b91;
+  --accent: #c86a2b;
+  --accent-2: #e2ad4f;
+  --curtain: #541a1d;
+  --curtain-deep: #2f0b0f;
+  --line: rgba(242, 239, 230, 0.15);
+  --glow: rgba(255, 214, 160, 0.13);
+  --trust: #e2ad4f;
+  --pressure: #e0684a;
+  --truth: #7fa7b2;
+  --ok: #7da071;
 }
 
 :root[data-theme='newspaper'] {
@@ -38,8 +39,11 @@
   --ok: #5c6f4a;
 }
 
-/* 动效 tokens（与主题无关，见 docs/08 §7） */
+/* 动效 tokens 与字体栈（与主题无关） */
 :root {
+  --font-serif: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  --font-kai: "LXGW WenKai", "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, Menlo, Consolas, "Noto Serif SC", monospace;
   --ease-curtain: cubic-bezier(0.77, 0, 0.18, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 160ms;
