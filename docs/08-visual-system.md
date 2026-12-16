@@ -58,7 +58,7 @@
 |---|---|---|---|
 | 标题 / 幕名 / 导演视图 | 思源宋体 Noto Serif SC | 600 / 700 | 随项目打包（`public/fonts/` 子集 woff2）· OFL |
 | 正文 / 台词 / 界面正文 | 霞鹜文楷 LXGW WenKai（回落思源宋体 → 宋体 → serif） | 400 | 随项目打包（`public/fonts/` 子集 woff2）· OFL |
-| 报头小字 / 导演视图数字标签 | JetBrains Mono → Cascadia Mono → Consolas → monospace | 400 / 500 | 仅字体栈引用，本机已安装时生效，不随包分发 · OFL |
+| 报头小字 / 等宽标签 / 导演视图数字 | JetBrains Mono → Cascadia Mono → Consolas → "Noto Serif SC", monospace | 400 / 500 | 随包分发 Latin 子集 woff2（各约 21 KB，`public/fonts/OFL-JetBrainsMono.txt`）· OFL |
 
 字号阶梯（桌面）：
 
@@ -74,7 +74,7 @@
 
 中文排版：正文 `letter-spacing: 0.02em`；标题 `0.06em`；标点用全角；避免两端强制对齐。
 
-字体子集以 woff2 打包到 `public/fonts`：思源宋体 600 / 700 与霞鹜文楷 400，覆盖 GB2312 一级汉字（3755）+ 符号区 + ASCII + 种子剧本与界面全部用字（各约 4554–4555 字形）；`@font-face` 定义在 `src/styles/fonts.css`，其余字体名只是 CSS 回退栈，不随包分发。导出海报前 `await document.fonts.ready`。
+字体子集以 woff2 打包到 `public/fonts`：思源宋体 600 / 700 与霞鹜文楷 400，覆盖 GB2312 一级汉字（3755）+ 符号区 + ASCII + 种子剧本与界面全部用字（各约 4554–4555 字形）；JetBrains Mono 400 / 500 仅打包 Latin 子集（约 21 KB / 份，拉丁与数字等宽，中文回落宋体）；`@font-face` 定义在 `src/styles/fonts.css`，其余字体名只是 CSS 回退栈，不随包分发。导出海报前 `await document.fonts.ready`。
 
 ## 4. 色彩使用
 
@@ -189,7 +189,7 @@
 |---|---|---|---|
 | 思源宋体 Noto Serif SC（600 / 700） | Adobe / Google | OFL | 已子集化打包到 `public/fonts/`，附 `OFL-NotoSerifSC.txt` |
 | 霞鹜文楷 LXGW WenKai（400） | LXGW | OFL | 已子集化打包到 `public/fonts/`，附 `OFL-LXGWWenKai.txt` |
-| JetBrains Mono | JetBrains | OFL | 仅 CSS 字体栈引用（回落到 Cascadia Mono / Consolas），未随包分发 |
+| JetBrains Mono | JetBrains | OFL | 随包分发 Latin 子集 400 / 500（`public/fonts/jetbrains-mono-*.woff2` 与 `OFL-JetBrainsMono.txt`） |
 | 纸纹 grain | 程序生成（噪声） | 自有 | `public/grain.png` |
 | 图标 | 手写 SVG | 自有 | `public/favicon.svg` 与组件内联 SVG |
 
@@ -201,6 +201,7 @@
 
 - 纸底：`body` 在 `--bg #d9cfb8` 上叠两层 6px / 9px 的细网点与竖向中缝，`background-attachment: fixed`；首页文字由霞鹜文楷换成思源宋体（`"Noto Serif SC", "Songti SC", "SimSun", Georgia, serif`）。
 - 字体分工：正文与标题用宋体，报头式小字（`.home__latin`、`composer__label`、`stage__of`、`hud__item dt`、`ending__kicker`、`rehearsal-stage`、`director__kicker`、`trace-item__meta`、`sheet__foot` 等）用 `"JetBrains Mono", "Cascadia Mono", Consolas, "Noto Serif SC", monospace`（拉丁与数字等宽，中文回落宋体）。
+- D11 视觉升级（2026-12-16）：`theatre` 主题改为 **Ink & Ivory 编辑台视觉**——暖纸 `#f2efe6` / 墨黑 `#161614` / 克制橙 `#c86a2b` / 琥珀 `#e2ad4f`，参考 Winc 官网的配色与排版语言（仅设计语言，未使用其 GPL 代码或资源）；首页加报头、面板窗口头（`NEW PLAY · 新剧目 / NO. 01`）、编号步骤（`01 前提 / 02 示例 / 03 基调`）与统计条；舞台圆角画框、等宽 HUD、等宽标签。旧报纸 `newspaper` 主题保持不变。
 - 墨与印泥：正文 `--ink #171512`，次要文字 `--ink-soft #3d372e`，强调 / 门控 / 选中 / 负向用 `--accent #9e3325`（印泥红），正向 `--ok #5c6f4a`，真相 `--truth #4f6a74`。主按钮改墨底纸字，次按钮改透明墨线，幽灵按钮改墨色文字。
 - 首页：隐藏光柱与浮尘（`.home__beam` / `.home__dust`），刊名块上下加 3px 双线，`幕间` 墨色无阴影，`INTERLUDE` 印泥红；输入面板为 `--paper` 纸面 + 顶部 3px 墨线 + 5px 偏移硬阴影；示例 chip、基调、继续条、设置浮层统一纸面 / 墨线。
 - 舞台：`.stage__bar` 底边改 3px 双线；`.stage__frame` 为纸底 + 墨色 1px 边 + 6px 偏移阴影；字幕渐变改为 `rgba(246,239,221,0.98 → 0)` 纸面渐隐，墨字无文字阴影，对白左侧竖线 / 说话人名牌用印泥红，内心独白用 `--truth` 青灰；幕标题卡改纸色径向渐变；HUD 三格为纸片 + 墨线 + 1px 硬阴影；选项为纸面卡片、墨色左粗边（门控选项改印泥红边）、2px 硬阴影，悬停抬升。

@@ -214,3 +214,11 @@
 - 静态模式：`src/lib/static-mode.ts` 读取构建期 `VITE_STATIC_DEMO`；为 `1` 时 `start()` 不请求模型，按前提关键词 `matchSeedByPremise` 直接 `useSeed` 并提示 `COPY.notices.staticDemo`，首页显示静态演示说明；`tests/static-demo.test.ts`（3 项）覆盖 `isStaticDemo`、开演直接切种子与设置入口换种。
 - 部署：`.github/workflows/deploy-pages.yml` 在 `main` 推送后 `pnpm install --frozen-lockfile` → `VITE_STATIC_DEMO=1 pnpm build` → `index.html` 复制为 `404.html`、写 `.nojekyll` → `actions/deploy-pages@v4`；`public/CNAME` 写入自定义域 `mujian.lokumi.cloud`。仓库公开：https://github.com/Bronsan/mujian（`.env.example` 已改占位符，`.env` / `holo_work` / `holo_cards` 不入库）。
 - 验证：GitHub Actions 部署成功；静态构建 HTML 引用 `index-CgL_LtHo.js`（含「静态演示版」文案），字体与全息图集 200；DNS 切换后 `http://mujian.lokumi.cloud/` 返回 GitHub Pages 静态页。`pnpm verify` 33 文件 / 381 项通过，首屏 JS gzip 127.31 kB、首屏 CSS gzip 15.37 kB。
+
+### 11.6 D11 国赛视觉与美术升级（2026-12-16）
+
+- 角色：`silhouettes.ts` 重写 5 套正 / 背面剪影与主角背影（修长比例、分层发束、服装结构），新增 `SILHOUETTE_SHADOWS` / `SILHOUETTE_BACK_SHADOWS` / `PLAYER_SHADOW`；`CharacterLayer` 五层叠绘（主剪影渐变 → 暗面 → 高光 → 线稿 → 五官）、柔焦脚下投影与说话人轮廓光；`CastRow` 同步暗面 / 高光。
+- 场景：`palette.ts` 5 套调色低饱和重调，`SceneTheme` 新增 `glassDeep` / `haze` / `floorLight`；`SkyLayer` 加地平线光晕与第三层薄云；`BackdropLayer` 加地面光池与大气雾；`LightLayer` 加环境光、双主光锥；`scene.css` 加镜头光晕、`screen` 混合、云 / 星动效、道具投影；`SceneFrame` 幕布褶皱 / 金边收细；10 个地点预设（Corridor / Rooftop / Library / Studio / Gate / Stairwell / Dorm / Busstop / Classroom / Courtyard）与 `props/symbols.tsx` 全部重写，线宽约 ×0.62。
+- 前端：`tokens.css` 改 Ink & Ivory 配色并加 `--font-serif/-kai/-mono`；`fonts.css` 与 `index.html` 加入 JetBrains Mono 400/500（Latin 子集 21 KB，OFL）；`HomeView` 加报头、眉题、统计条与面板窗口头；`global.css` 末尾追加 D11 段（首页排版、等宽标签、按钮、HUD、选项、舞台画框、门控印章左内边距 52px、顶栏不换行等）。
+- 测试：`tests/render-scene.test.tsx` 新增 2 项（5 套剪影正 / 背面暗面互不相同、场景含 `skyglow-` / `haze-` / `scene__ambient` / `scene__haze` / 说话人暗面且节点 < 300）；`pnpm verify`：**33 文件 / 383 项通过**；节点数 210–258；首屏 JS gzip 133.21 kB（预算 300 kB）、CSS gzip 17.51 kB、`DirectorOverlay` gzip 3.68 kB、五部种子已打包。
+- 截图与材料：`docs/assets/screenshots/` 六张重拍（01-home 405 KB、02-rehearsal 476 KB、03-stage 883 KB、04-gate 897 KB 1061 高、05-ending 578 KB 1771 高、05-ending-poster 1.09 MB 1080×1440）；新增 `docs/17-submission-guide.md`、`docs/18-ai-collaboration.md`、`docs/19-national-tech-doc.md`、`docs/20-submission-intro.md`、`public/intro.html`、`public/submission/`、`deploy/package-submission.ps1`。

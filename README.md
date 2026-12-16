@@ -2,7 +2,7 @@
 
 > 一句话，生成一出能玩的戏。
 
-**Vibe Coding 挑战赛 · 个人赛道 · 方向 10（智能游戏原型与交互式叙事工坊）**
+**2026 第九届传智杯 · AI 创新应用挑战赛（Vibe Coding）· 个人 · 方向 10（智能游戏原型与交互式叙事工坊）**
 
 GitHub 仓库：**<https://github.com/Bronsan/mujian>** · 在线试玩（GitHub Pages 静态演示版）：**<https://mujian.lokumi.cloud>** · 种子直达：<https://mujian.lokumi.cloud/?demo=1>
 
@@ -24,11 +24,12 @@ AI 已经会写故事，但写出来的是「文章」，不是「作品」。�
 
 - **渐进式生成**：全剧固定三幕。第一幕开演前只写读本 / 选角 / 分幕 / 第一幕，之后每一幕都在玩家选完之后才请求生成（请求里带着此前所有选择与状态），不是从预置分支里挑。
 - **状态驱动**：信任 `trust` / 压力 `pressure` / 真相 `truth` 三个隐藏值（0–100，初始 50）决定门控选项与结局。门控选项只在状态达标后出现（第二幕信任 ≥ 62、第三幕真相 ≥ 68），带火漆印「解锁」。
-- **纸剧场渲染**：模型只输出 `SceneSpec`（地点 / 时间 / 调色板 / 道具 / 氛围），前端用分层 SVG 确定性渲染——不发一次生图请求，风格统一、零等待、刷新不跳变。5 套角色剪影各有**正面 / 背面两版**：说话人正面朝向观众（带五官与衣服正面线稿），其余角色背对观众（后脑、背缝、后领）。
+- **纸剧场渲染**：模型只输出 `SceneSpec`（地点 / 时间 / 调色板 / 道具 / 氛围），前端用分层 SVG 确定性渲染——不发一次生图请求，风格统一、零等待、刷新不跳变。10 个地点预设、13 个道具符号、5 套调色 × 5 个时间 × 5 种氛围；天空光晕、大气雾、地面光池、双主光锥与暗角叠加出舞台纵深。5 套角色剪影各有**正面 / 背面两版**：说话人正面朝向观众（带五官与衣服正面线稿），其余角色背对观众（后脑、背缝、后领）；2026-12-16 重绘为修长比例、分层发束与服装结构，加入暗面 / 高光 / 投影。
 - **双视图**：舞台负责好看；导演视图（`D` 键或「导演」按钮）展示结构图、角色秘密、状态条与每次生成的耗时 / 模型 / 原始输出摘要，负责可信。
 - **永远演得完**：模型坏 JSON 自动修复一次；失败 / 超时重试后降级到内置种子剧本；断网直接进入种子演示（`?demo=1`），零网络完整演完三幕并导出海报；刷新可从 localStorage 恢复上一场。
 - **静态演示站**：GitHub Pages 构建注入 `VITE_STATIC_DEMO=1`；没有 Node 服务时点「开演」不请求模型，按前提关键词直接切到最贴近的内置种子并提示；五部种子、导演视图、两套皮肤与海报都可用。
-- **两套皮肤**：纸剧场 `theatre`（默认）与旧报纸 `newspaper`（报头外框、纸面舞台、翻页转场），以及 375px 移动端适配。
+- **两套皮肤**：纸剧场 `theatre`（默认，Ink & Ivory 编辑台视觉）与旧报纸 `newspaper`（报头外框、纸面舞台、翻页转场），以及 375px 移动端适配。
+- **Ink & Ivory 视觉**：参考 Winc（<https://winc.si>）的暖纸 / 墨黑 / 克制橙配色、等宽小标签与编辑器窗口 chrome 排版语言（仅借鉴设计语言，未使用其 GPL 代码或资源）；首页报头、面板窗口头、编号步骤、统计条与舞台等宽 HUD 统一成套。
 - **结局海报**：结局由状态判定原型、模型写收束；`html-to-image` 导出 1080×1440 PNG。
 
 ## 五部内置种子剧本
@@ -93,7 +94,7 @@ pnpm start              # tsx server/index.ts：同源托管 dist/ + /api（默�
 | `pnpm build` | 类型检查 + 构建 `dist/` |
 | `pnpm start` | 生产单进程（静态托管 + `/api`） |
 | `pnpm typecheck` | `tsc --noEmit`（TS strict） |
-| `pnpm test` | Vitest：33 个文件 / 381 项（单元 + 组件 SSR + 真实 HTTP/SSE E2E） |
+| `pnpm test` | Vitest：33 个文件 / 383 项（单元 + 组件 SSR + 真实 HTTP/SSE E2E） |
 | `pnpm check:bundle` | 首屏 JS gzip 预算 300 kB、导演视图独立懒加载、五部种子已打包 |
 | `pnpm smoke [baseUrl] [--llm]` | 只读健康检查 7 项；加 `--llm` 再按顺序调用五个生成端点（消耗模型额度） |
 | `pnpm verify` | `typecheck → test → build → check:bundle` |
@@ -158,17 +159,43 @@ mujian/
 
 ## 测试与质量
 
-- `pnpm verify` 全绿：**33 个测试文件 / 381 项测试**；`pnpm build` 产出 `dist/assets/index-*.js` 首屏 gzip **127.31 kB**（预算 300 kB），首屏 CSS gzip 15.37 kB，`DirectorOverlay-*.js` 为独立懒加载 chunk（gzip 3.68 kB），五部种子全部打包。
-- 测试覆盖：状态 / 门控 / 结局判定、`simulatePaths` 穷举（17 条路径、四结局 3 / 4 / 3 / 7）、zod 校验与修复、SSE 解析、真实 HTTP/SSE 四条路径 E2E、慢网限速、幕间断网降级、刷新恢复、导演视图、两套皮肤、375px 移动端断点渲染、五部种子校验、角色正 / 背面剪影与 `data-facing`、场景节点数 < 300、海报导出逻辑、静态演示模式（`VITE_STATIC_DEMO=1` 直接切种子）等。
+- `pnpm verify` 全绿：**33 个测试文件 / 383 项测试**；`pnpm build` 产出 `dist/assets/index-*.js` 首屏 gzip **133.21 kB**（预算 300 kB），首屏 CSS gzip 17.51 kB，`DirectorOverlay-*.js` 为独立懒加载 chunk（gzip 3.68 kB），五部种子全部打包。
+- 测试覆盖：状态 / 门控 / 结局判定、`simulatePaths` 穷举（17 条路径、四结局 3 / 4 / 3 / 7）、zod 校验与修复、SSE 解析、真实 HTTP/SSE 四条路径 E2E、慢网限速、幕间断网降级、刷新恢复、导演视图、两套皮肤、375px 移动端断点渲染、五部种子校验、角色正 / 背面剪影与 `data-facing`、剪影正 / 背面暗面与高光、场景节点数 < 300（实测 210–258）、海报导出逻辑、静态演示模式（`VITE_STATIC_DEMO=1` 直接切种子）等。
 - 浏览器验收（D10，Edge headless + 本地假 LLM + 真实 Hono 托管 `dist/`）：从首页开演一路玩到《把话说出口》结局并真实点击「保存海报」导出 1080×1440 PNG；《零点协议》《加时赛》第一幕对白逐拍校验「说话人 1 个正面 + 配角 2 个背面 + 仅 1 个五官路径」；全程控制台 0 error / 0 exception。
 - Node 部署冒烟：`pnpm smoke http://127.0.0.1:8795` 7 项只读检查通过（`/api/health`、`/api/config` 不泄露、首页、静态资源、SPA 回退、API 404、五端点空体 400）；GitHub Pages 静态站不提供 `/api/*`，冒烟只针对 Node 服务。线上 `--llm` 完整生成未执行（节省模型额度；完整链路已在本地假模型与 E2E 中验证）。
 
-## 渲染：角色正面 / 背面（D10）
+## 10 分钟极速复现指南（国赛）
 
-- `src/render/silhouettes.ts` 为 5 套剪影（`tall / sharp / soft / small / sturdy`）各维护两套 140×300 造型：
-  - **正面**：`SILHOUETTE_PATHS` + `SILHOUETTE_HIGHLIGHTS` + `SILHOUETTE_DETAILS`（衣领、门襟、纽扣、口袋、裤线等）+ **`SILHOUETTE_FACES`**（眉、眼、鼻、嘴，5 套表情各不相同）。
-  - **背面**：`SILHOUETTE_BACK_PATHS`（后脑发型 / 发髻 / 兜帽、同款衣身背面）+ `SILHOUETTE_BACK_HIGHLIGHTS` + `SILHOUETTE_BACK_DETAILS`（发旋、后领、育克、背缝、后开衩、后袋、袖折、鞋底），**不画五官**。
-- `CharacterLayer` 按 `actor.speaker` 选择：说话人画正面（并输出 `data-facing="front"` 与唯一一条 `.scene__actor-face`），其余角色画背面（`data-facing="back"`）；叙述 / 内心时全部角色背对观众，主角背影 `PLAYER_PATH` 位于前景。结局卡与海报的 `CastRow` 同样使用正面五官版。
+对应国赛「复现性声明与 README」要求：环境配置、依赖清单与环境变量模板都在这里。
+
+| 步骤 | 命令 / 操作 | 说明 |
+|---|---|---|
+| 1 | 安装 Node ≥ 20（开发用 24）与 pnpm ≥ 9；`git clone https://github.com/Bronsan/mujian.git && cd mujian` | 仓库公开可访问；`pnpm-lock.yaml` 锁定依赖 |
+| 2 | `pnpm install --frozen-lockfile` | 依赖清单见 `package.json`（React 18、Vite 6、Hono 4、zod、Zustand、Vitest 3 等） |
+| 3 | `cp .env.example .env`，按需填 `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL` | 不配置也能跑：`.env.example` 为占位符，`.env` 不入库 |
+| 4 | `pnpm dev` → <http://localhost:5173>（或用 `?demo=1&seed=zero` 零网络看种子） | Vite 5173 + Hono 8787 |
+| 5 | `pnpm verify` | typecheck → 383 项测试 → build → check:bundle，约 1 分钟 |
+| 6 | `pnpm build && pnpm start` → `pnpm smoke http://127.0.0.1:8787` | 单进程同源托管 `dist/` + `/api`，7 项只读健康检查 |
+
+> 在线静态演示 <https://mujian.lokumi.cloud> 已部署（`VITE_STATIC_DEMO=1`，无需环境变量）；本机完整版实例 `http://127.0.0.1:8795` 由 `deploy/start-online.ps1` 启动。
+
+## 国赛提交材料（2026-12-27 15:00 截止）
+
+- 提交表单填写与打包步骤：[docs/17-submission-guide.md](docs/17-submission-guide.md)
+- 在线作品介绍页（表单「作品介绍文档」可直接填）：**<https://mujian.lokumi.cloud/intro.html>**，源稿 `public/intro.html` / [docs/20-submission-intro.md](docs/20-submission-intro.md)
+- 国赛技术文档（≤30 页，可打印为 PDF）：[docs/19-national-tech-doc.md](docs/19-national-tech-doc.md)
+- AI 协同演进记录 / Prompt 快照：[docs/18-ai-collaboration.md](docs/18-ai-collaboration.md)
+- 演示视频（5–8 分钟，含 ≥2 分钟 AI 协同复现）：脚本 [docs/10-demo-pitch.md](docs/10-demo-pitch.md) §7、提词卡 [docs/16-teleprompter.md](docs/16-teleprompter.md)
+- 源码与文档打包：`deploy/package-submission.ps1` → `deliverables/mujian-submission-YYYYMMDD.zip`（不含 `.env` / `node_modules` / `holo_work` / `holo_cards`）
+
+## 渲染：角色正面 / 背面与美术升级（D10 → D11）
+
+- `src/render/silhouettes.ts` 为 5 套剪影（`tall / sharp / soft / small / sturdy`）各维护两套 140×300 造型（D11 重绘为修长比例、分层发束与服装结构：围巾长外套 / 尖肩西装与文件夹 / 发髻开衫长裙 / 兜帽卫衣 / 立领厚外套）：
+  - **正面**：`SILHOUETTE_PATHS` + `SILHOUETTE_SHADOWS`（暗面）+ `SILHOUETTE_HIGHLIGHTS`（受光）+ `SILHOUETTE_DETAILS`（衣领、门襟、纽扣、口袋、裤线等）+ **`SILHOUETTE_FACES`**（眉、眼、鼻、嘴，5 套表情各不相同）。
+  - **背面**：`SILHOUETTE_BACK_PATHS`（后脑发型 / 发髻 / 兜帽、同款衣身背面）+ `SILHOUETTE_BACK_SHADOWS` + `SILHOUETTE_BACK_HIGHLIGHTS` + `SILHOUETTE_BACK_DETAILS`（发旋、后领、育克、背缝、后开衩、后袋、袖折、鞋底），**不画五官**。
+  - 主角背影 `PLAYER_PATH` + `PLAYER_SHADOW` / `PLAYER_HIGHLIGHT` / `PLAYER_DETAILS`；结局卡与海报的 `CastRow` 同步使用暗面 / 高光。
+- `CharacterLayer` 按 `actor.speaker` 选择：说话人画正面（并输出 `data-facing="front"` 与唯一一条 `.scene__actor-face`），其余角色画背面（`data-facing="back"`）；叙述 / 内心时全部角色背对观众，主角背影 `PLAYER_PATH` 位于前景；角色带柔焦脚下投影与说话人轮廓光。
+- 场景渲染层（D11）：天空加地平线光晕与三层云；`BackdropLayer` 加地面光池与大气雾；`LightLayer` 加环境光、双主光锥（screen 混合）与暗角；`scene.css` 加镜头光晕伪元素；10 个地点预设全部重绘（墙裙、砖缝、灯晕、玻璃反光、透视光斑），道具符号线条减细并加投影；5 套调色板改为低饱和 + 暖光源。
 
 ## 部署
 
@@ -197,11 +224,15 @@ mujian/
 | [docs/13-seed-story.md](docs/13-seed-story.md) | 种子剧本（《夜半琴声》全文 + 其余四部摘要） |
 | [docs/14-deployment.md](docs/14-deployment.md) | 单进程部署、HTTPS、健康检查、线上实例 |
 | [docs/15-a4.md](docs/15-a4.md) | 一页 A4 说明（问题、方案、技术、差异化、指标） |
-| [docs/16-teleprompter.md](docs/16-teleprompter.md) | 3 分钟录屏提词卡（开录前清单、逐秒口播、数值说明、兜底与检查） |
+| [docs/16-teleprompter.md](docs/16-teleprompter.md) | 录屏提词卡（3 分钟精简版 + 国赛版 5–8 分钟，含 AI 协同复现） |
+| [docs/17-submission-guide.md](docs/17-submission-guide.md) | 国赛提交清单、表单三字段填写、网盘打包与检查 |
+| [docs/18-ai-collaboration.md](docs/18-ai-collaboration.md) | AI 协同演进记录：真实 Prompt 快照、修复链、Prompt 策略 |
+| [docs/19-national-tech-doc.md](docs/19-national-tech-doc.md) | 国赛技术文档（≤30 页，可打印 PDF） |
+| [docs/20-submission-intro.md](docs/20-submission-intro.md) | 作品介绍文档 Markdown 源稿（7 项） |
 
 ## 边界与说明
 
 - 固定三幕、三状态、三个配角、四个结局原型；更长的剧情与自定义角色卡留待 v1.1。
 - 画面全部为确定性 SVG，不调用生图 API；不引入来源不明的素材。
-- 字体：思源宋体 Noto Serif SC（600 / 700）与霞鹜文楷 LXGW WenKai（400）以 woff2 子集随项目打包（OFL 许可，许可文本见 `public/fonts/OFL-*.txt` 与 `docs/08-visual-system.md` §11）；等宽与无衬线小字使用 JetBrains Mono / Inter / 系统字体回落。全息结局卡图集（`public/holo/`、`holo_cards/`）为项目自有。
+- 字体：思源宋体 Noto Serif SC（600 / 700）、霞鹜文楷 LXGW WenKai（400）与 JetBrains Mono（400 / 500，Latin 子集各约 21 KB）随项目打包（OFL 许可，许可文本见 `public/fonts/OFL-*.txt` 与 `docs/08-visual-system.md` §11）；其余小字回落系统字体。全息结局卡图集（`public/holo/`、`holo_cards/`）为项目自有。
 - 心理题材种子《夜半琴声》在结局页展示学校心理中心引导提示；其余四部种子与生成剧目不带内容提示。

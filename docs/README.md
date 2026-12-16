@@ -18,13 +18,17 @@
 | [07-frontend-design.md](07-frontend-design.md) | 组件树、状态机、打字机、双视图实现 | 前端 |
 | [08-visual-system.md](08-visual-system.md) | 设计原则、主题 tokens、字体、动效、海报 | 设计 / 前端 |
 | [09-api-contract.md](09-api-contract.md) | 端点、SSE 协议、错误码、curl 示例 | 开发 |
-| [10-demo-pitch.md](10-demo-pitch.md) | 3 分钟逐秒脚本、兜底方案、评审问答 | 演示者 |
+| [10-demo-pitch.md](10-demo-pitch.md) | 3 分钟逐秒脚本 + §10 国赛版 6 分钟脚本（含 AI 协同复现）、兜底方案、评审问答 | 演示者 |
 | [11-roadmap.md](11-roadmap.md) | D1–D10 排期、每日验收、砍功能顺序 | 开发 |
 | [12-testing.md](12-testing.md) | 单元 / 集成 / 手工测试、发布清单 | 开发 |
 | [13-seed-story.md](13-seed-story.md) | 完整种子剧本《夜半琴声》与其余四部种子摘要（含 D10 男性向《零点协议》《加时赛》） | 开发 |
 | [14-deployment.md](14-deployment.md) | 单进程部署、HTTPS、健康检查与冒烟脚本 | 开发 / 运维 |
 | [15-a4.md](15-a4.md) | 一页 A4 说明（问题、方案、技术、差异化、指标） | 评审 / 提交 |
-| [16-teleprompter.md](16-teleprompter.md) | 3 分钟录屏提词卡：开录前清单、逐秒口播、数值说明、兜底与录完检查 | 演示者 |
+| [16-teleprompter.md](16-teleprompter.md) | 录屏提词卡：3 分钟精简版 + 国赛版 5–8 分钟（§6，含 AI 协同复现） | 演示者 |
+| [17-submission-guide.md](17-submission-guide.md) | 国赛提交清单、表单三字段、网盘打包与检查 | 提交 / 评审 |
+| [18-ai-collaboration.md](18-ai-collaboration.md) | AI 协同演进记录：真实 Prompt 快照、修复链与 Prompt 策略 | 评审 |
+| [19-national-tech-doc.md](19-national-tech-doc.md) | 国赛技术文档（≤30 页，可打印 PDF） | 评审 |
+| [20-submission-intro.md](20-submission-intro.md) | 作品介绍文档 Markdown 源稿（在线页 `public/intro.html`） | 评审 / 提交 |
 
 ## 建议阅读顺序
 
@@ -60,4 +64,5 @@
 ## 状态
 
 v0.1 初稿 · 2026-12-14 · 对应 10 天冲刺。D10 更新（2026-12-15）：角色正 / 背面两版、五部种子（新增《零点协议》《加时赛》）、演示截图（`docs/assets/screenshots/`）、[15-a4.md](15-a4.md)、[16-teleprompter.md](16-teleprompter.md) 与根目录 [README.md](../README.md)。
+D11 国赛优化（2026-12-16）：Ink & Ivory 视觉、角色剪影与场景美术重绘、国赛提交材料（[17](17-submission-guide.md)–[20](20-submission-intro.md)、在线介绍页 `public/intro.html`）、六张截图重拍，测试 33 文件 / 383 项。
 线上演示：**https://mujian.lokumi.cloud**（GitHub Pages 静态演示站，方式 F；完整 Node 版见方式 E / 自部署；仓库 <https://github.com/Bronsan/mujian>）。

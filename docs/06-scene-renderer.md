@@ -85,9 +85,11 @@
 
 ## 6. 角色渲染
 
-- 5 套剪影取自 `silhouette`：`tall / small / sharp / soft / sturdy`，每套 140×300（脚底 y=300，中线 x=70，`translate(-70 -300)`），**按正面 / 背面各画一版**（D10 重画）：
-  - **正面（说话人）**：主剪影 `SILHOUETTE_PATHS`（头型、发型、颈、衣身、独立手臂 / 袖子、腿、鞋）+ 受光高光 `SILHOUETTE_HIGHLIGHTS` + 线稿细节 `SILHOUETTE_DETAILS`（衣领、门襟、纽扣、口袋、裤线、鞋底等）+ **五官 `SILHOUETTE_FACES`**（眉、眼点、鼻、嘴，单条 path；5 套表情各不相同）。
-  - **背面（配角）**：主剪影 `SILHOUETTE_BACK_PATHS`（后脑短发 / 发髻 / 兜帽 + 同款衣身背面；5 套互不相同）+ `SILHOUETTE_BACK_HIGHLIGHTS`（发顶、肩背）+ `SILHOUETTE_BACK_DETAILS`（发丝 / 发旋、后领、育克、背缝、后开衩、后袋、袖折、鞋底）；**不画五官**。
+- 5 套剪影取自 `silhouette`：`tall / small / sharp / soft / sturdy`，每套 140×300（脚底 y=300，中线 x=70，`translate(-70 -300)`），**按正面 / 背面各画一版**（D10 分正 / 背面，D11 重绘为修长比例、分层发束与服装结构）：
+  - **正面（说话人）**：主剪影 `SILHOUETTE_PATHS`（头型、发型、颈、衣身、独立手臂 / 袖子、腿、鞋）+ 暗面 `SILHOUETTE_SHADOWS` + 受光高光 `SILHOUETTE_HIGHLIGHTS` + 线稿细节 `SILHOUETTE_DETAILS`（衣领、门襟、纽扣、口袋、裤线、鞋底等）+ **五官 `SILHOUETTE_FACES`**（眉、眼、鼻、嘴，单条 path；5 套表情各不相同）。
+  - **背面（配角）**：主剪影 `SILHOUETTE_BACK_PATHS`（后脑短发 / 发髻 / 兜帽 + 同款衣身背面；5 套互不相同）+ 暗面 `SILHOUETTE_BACK_SHADOWS` + `SILHOUETTE_BACK_HIGHLIGHTS`（发顶、肩背）+ `SILHOUETTE_BACK_DETAILS`（发丝 / 发旋、后领、育克、背缝、后开衩、后袋、袖折、鞋底）；**不画五官**。
+  - CharacterLayer 叠绘顺序：主剪影（纵向渐变）→ 暗面（墨色低透明）→ 高光 → 线稿 → 五官；脚下柔焦投影 + 说话人轮廓光；主角背影 `PLAYER_PATH` + `PLAYER_SHADOW` / `PLAYER_HIGHLIGHT` / `PLAYER_DETAILS`。
+- D11 场景层升级：天空加地平线光晕（`skyglow-*`）与第三层薄云；`BackdropLayer` 加地面光池与大气雾（`haze-*`）；`LightLayer` 加环境光（`scene__ambient`）与双主光锥（screen 混合）；`scene.css` 加镜头光晕伪元素、星点闪烁、云动效、道具投影；10 个地点预设全部重绘（墙裙、砖缝、灯晕、玻璃反光、透视光斑），道具符号线条约 ×0.62 并加投影；5 套调色板低饱和重调，`SceneTheme` 新增 `glassDeep` / `haze` / `floorLight`。
   - 主角背影保持原样：`PLAYER_PATH` + `PLAYER_HIGHLIGHTS` + `PLAYER_DETAILS`（衣领、脊线、肩褶）。
 - 朝向选择：`CharacterLayer` 按 `actor.speaker` 决定——说话人用正面三层 + `.scene__actor-face`（全场景恰好一条），其余角色用背面三层；角色 `<g>` 输出 `data-facing="front" | "back"` 供测试与样式使用。叙述 / 内心时没有说话人，三名角色全部画背面（无 face 节点），主角背影位于前景。结局卡 / 海报的 `CastRow` 同样使用正面 + 五官版。
 - 颜色取角色 `color`，纸片填充 + 2px 深色描边 + 轻投影；线稿细节 `opacity .52`，五官 `opacity .78`。

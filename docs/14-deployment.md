@@ -108,7 +108,7 @@ curl http://127.0.0.1:8787/api/health
 
 当前 **https://mujian.lokumi.cloud** 由 GitHub Pages 托管前端静态站（公开仓库 `Bronsan/mujian`）：
 
-- **自动部署**：`.github/workflows/deploy-pages.yml` 在 `main` 推送（或手动 `workflow_dispatch`）后执行 `pnpm install --frozen-lockfile` → `pnpm build`（`VITE_STATIC_DEMO=1`）→ 复制 `dist/index.html` 为 `404.html`、写 `.nojekyll` → 发布到 GitHub Pages。构建结果在仓库 Actions → GitHub Pages 环境可查。
+- **自动部署**：`.github/workflows/deploy-pages.yml` 在 `main` 推送（或手动 `workflow_dispatch`）后执行 `pnpm install --frozen-lockfile` → `pnpm build`（`VITE_STATIC_DEMO=1`）→ 复制 `dist/index.html` 为 `404.html`、写 `.nojekyll` → 发布到 GitHub Pages。构建结果在仓库 Actions → GitHub Pages 环境可查。构建产物同时包含在线作品介绍页 `/intro.html` 与 `/submission/*.png`（供国赛表单「作品介绍文档」在线链接使用）。
 - **静态模式**：`src/lib/static-mode.ts` 读取构建期变量 `VITE_STATIC_DEMO`；开启时首页显示「静态演示版」说明，点「开演」不请求 `/api/*`，按前提关键词 `matchSeedByPremise` 直接切到最贴近的内置种子并提示（`COPY.notices.staticDemo`）。种子设置入口、导演视图、两套皮肤、结局海报全部可用。实时生成需要部署 Node 单进程服务（方式 A–E）。
 - **自定义域**：Pages 设置里 `cname = mujian.lokumi.cloud`，`public/CNAME` 随构建产物写入；Cloudflare DNS 的 `mujian` 记录为 `CNAME bronsan.github.io`，**Proxy status = DNS only**（关闭橙色云，便于 GitHub 自动签发 Let's Encrypt 证书）。首次切换后证书签发需几分钟到数十分钟，期间 HTTP 可用、HTTPS 可能连接重置。
 - **保留的 Tunnel**：`deploy/cloudflared.yml` 与本机 `127.0.0.1:8795` 进程保留，用于完整版；把 DNS 改回 Tunnel CNAME 即可切回。

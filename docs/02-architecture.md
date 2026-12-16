@@ -107,9 +107,11 @@ sequenceDiagram
 ```
 mujian/
 ├─ .github/workflows/deploy-pages.yml  # main 推送构建静态站并发布 GitHub Pages（VITE_STATIC_DEMO=1）
-├─ docs/                        # 本套文档（assets/screenshots/ 为演示截图）
+├─ docs/                        # 本套设计文档（assets/screenshots/ 为演示截图；17–20 为国赛材料）
 ├─ public/
-│  ├─ fonts/                    # 思源宋体 600/700、霞鹜文楷 400 子集（OFL）
+│  ├─ fonts/                    # 思源宋体 600/700、霞鹜文楷 400、JetBrains Mono 400/500 子集（OFL）
+│  ├─ intro.html                # 在线作品介绍页（GitHub Pages /intro.html）
+│  ├─ submission/               # 作品介绍页用六张最新截图
 │  ├─ holo/night-rain-piano/    # 种子结局全息卡图集
 │  ├─ grain.png                 # 纸纹
 │  ├─ CNAME                     # 自定义域 mujian.lokumi.cloud（GitHub Pages）
