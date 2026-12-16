@@ -27,6 +27,13 @@ function isTypingTarget(target: EventTarget | null): boolean {
   return target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT'
 }
 
+/** 可编辑 / 可选中区域：输入框、文本域、contenteditable 与显式 .selectable */
+function isSelectableTarget(target: EventTarget | null): boolean {
+  const element = target instanceof Element ? target : target instanceof Node ? target.parentElement : null
+  if (!element) return false
+  return Boolean(element.closest('input, textarea, select, [contenteditable="true"], .selectable'))
+}
+
 /** 全局快捷键 D：任意阶段开关导演视图（输入框里、修饰键组合、其它模态打开时不响应）。 */
 function isDirectorShortcut(event: KeyboardEvent): boolean {
   if (event.repeat) return false
@@ -73,6 +80,36 @@ export default function App() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  // 页面文字不可选中：除了输入框 / 文本域 / contenteditable / .selectable 之外，
+  // 阻止拖选（selectstart）、Ctrl/⌘+A 全选与复制非编辑区文本（含 SVG 文本）。
+  useEffect(() => {
+    const onSelectStart = (event: Event): void => {
+      if (!isSelectableTarget(event.target)) event.preventDefault()
+    }
+    const onSelectKey = (event: KeyboardEvent): void => {
+      if (!(event.ctrlKey || event.metaKey) || event.altKey) return
+      if (event.key.toLowerCase() !== 'a') return
+      if (isSelectableTarget(event.target)) return
+      event.preventDefault()
+    }
+    const onCopy = (event: ClipboardEvent): void => {
+      if (isSelectableTarget(event.target)) return
+      const selection = window.getSelection()
+      if (!selection || selection.isCollapsed) return
+      const anchor = selection.anchorNode
+      const element = anchor instanceof Element ? anchor : anchor?.parentElement ?? null
+      if (!element || !isSelectableTarget(element)) event.preventDefault()
+    }
+    document.addEventListener('selectstart', onSelectStart, true)
+    document.addEventListener('keydown', onSelectKey, true)
+    document.addEventListener('copy', onCopy, true)
+    return () => {
+      document.removeEventListener('selectstart', onSelectStart, true)
+      document.removeEventListener('keydown', onSelectKey, true)
+      document.removeEventListener('copy', onCopy, true)
+    }
   }, [])
 
   return (

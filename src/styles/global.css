@@ -8726,12 +8726,12 @@ body {
 
 :root[data-theme] .app--stage .stage {
   gap: 10px;
-  max-width: min(1120px, max(600px, calc((100vh - 304px) * 16 / 9)));
+  max-width: min(1120px, max(600px, calc((100vh - 316px) * 16 / 9)));
 }
 
 @supports (height: 100dvh) {
   :root[data-theme] .app--stage .stage {
-    max-width: min(1120px, max(600px, calc((100dvh - 304px) * 16 / 9)));
+    max-width: min(1120px, max(600px, calc((100dvh - 316px) * 16 / 9)));
   }
 }
 
@@ -8878,4 +8878,103 @@ body {
   min-height: 40px;
   padding-top: 8px;
   padding-bottom: 8px;
+}
+
+/* D16 补充：彻底禁止页面文字被选中（含 SVG 文本），输入框保留可见选区 */
+#root svg text {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#root ::selection {
+  background: transparent;
+  color: inherit;
+}
+
+#root input::selection,
+#root textarea::selection,
+#root [contenteditable='true']::selection,
+#root .selectable::selection {
+  background: Highlight;
+  color: HighlightText;
+}
+
+/* 浏览器放大 / 矮视口（如 125%–150% 缩放或 960×720 小窗）：更紧凑的舞台与选项，保证三选项免下拉 */
+:root[data-theme] .app--stage .stage {
+  max-width: min(1120px, max(300px, calc((100vh - 316px) * 16 / 9)));
+}
+
+@supports (height: 100dvh) {
+  :root[data-theme] .app--stage .stage {
+    max-width: min(1120px, max(300px, calc((100dvh - 316px) * 16 / 9)));
+  }
+}
+
+@media (max-height: 660px) {
+  .app--stage {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  :root[data-theme] .app--stage .stage {
+    gap: 6px;
+    max-width: min(1120px, max(240px, calc((100vh - 276px) * 16 / 9)));
+    max-width: min(1120px, max(240px, calc((100dvh - 276px) * 16 / 9)));
+  }
+
+  :root[data-theme] .stage__bar {
+    padding-bottom: 5px;
+  }
+
+  :root[data-theme] .stage__bar .hud__item {
+    padding: 2px 7px 3px;
+  }
+
+  :root[data-theme] .stage__bar .hud__item dt {
+    font-size: 9px;
+  }
+
+  :root[data-theme] .stage__bar .hud__item dd {
+    font-size: 16px;
+  }
+
+  :root[data-theme] .stage__director {
+    min-height: 30px;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  :root[data-theme] .stage__bar-title {
+    font-size: 14px;
+  }
+
+  :root[data-theme] .stage__bar-title .stage__act-no {
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+
+  :root[data-theme] .choices {
+    gap: 4px;
+  }
+
+  :root[data-theme] .choices__end {
+    display: none;
+  }
+
+  :root[data-theme] .choices__hint {
+    font-size: 10px;
+  }
+
+  :root[data-theme] .choice {
+    min-height: 34px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-size: 14.5px;
+  }
+
+  :root[data-theme] .choice__key {
+    width: 17px;
+    height: 17px;
+    font-size: 9px;
+  }
 }
