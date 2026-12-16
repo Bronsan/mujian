@@ -182,7 +182,7 @@ mujian/
 ## 国赛提交材料（2026-12-27 15:00 截止）
 
 - 提交表单填写与打包步骤：[docs/17-submission-guide.md](docs/17-submission-guide.md)
-- 在线作品介绍页（表单「作品介绍文档」可直接填）：**<https://mujian.lokumi.cloud/intro.html>**，源稿 `public/intro.html` / [docs/20-submission-intro.md](docs/20-submission-intro.md)
+- 在线作品介绍页（表单「作品介绍文档」可直接填）：**<https://mujian.lokumi.cloud/intro.html>**（HTTPS 证书签发前用 HTTP 访问；HTTPS 备用：<https://github.com/Bronsan/mujian/blob/main/docs/20-submission-intro.md>），源稿 `public/intro.html` / [docs/20-submission-intro.md](docs/20-submission-intro.md)
 - 国赛技术文档（≤30 页，可打印为 PDF）：[docs/19-national-tech-doc.md](docs/19-national-tech-doc.md)
 - AI 协同演进记录 / Prompt 快照：[docs/18-ai-collaboration.md](docs/18-ai-collaboration.md)
 - 演示视频（5–8 分钟，含 ≥2 分钟 AI 协同复现）：脚本 [docs/10-demo-pitch.md](docs/10-demo-pitch.md) §7、提词卡 [docs/16-teleprompter.md](docs/16-teleprompter.md)

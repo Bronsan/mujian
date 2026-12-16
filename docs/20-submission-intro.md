@@ -45,14 +45,31 @@
 
 ## （5）项目相关的图片 / 照片
 
-六张最新截图（`docs/assets/screenshots/`，同时展示在在线页）：
+六张最新截图（`docs/assets/screenshots/`，同时展示在在线页 <https://mujian.lokumi.cloud/intro.html>）：
 
-1. `01-home.png` —— 首页（Ink & Ivory 视觉：报头、面板窗口头、编号步骤）
-2. `02-rehearsal.png` —— 排练单（读本 / 选角 / 分幕 / 第一幕）
-3. `03-stage.png` —— 舞台（纸剧场《零点协议》，说话人正面 + 配角背面）
-4. `04-gate.png` —— 门控选项（第二幕，火漆印「解锁 · 因你此前的选择解锁」）
-5. `05-ending.png` —— 结局页（《把话说出口》、全息奖励卡、状态轨迹）
-6. `05-ending-poster.png` —— 导出的 1080×1440 结局海报（2026.12.16）
+![首页：Ink & Ivory 视觉](assets/screenshots/01-home.png)
+
+*01 首页 —— Ink & Ivory 视觉：报头、面板窗口头、编号步骤*
+
+![排练单：读本 / 选角 / 分幕](assets/screenshots/02-rehearsal.png)
+
+*02 排练单 —— 读本 / 选角 / 分幕 / 第一幕*
+
+![舞台：纸剧场《零点协议》](assets/screenshots/03-stage.png)
+
+*03 舞台 —— 纸剧场《零点协议》，说话人正面 + 配角背面*
+
+![门控选项：火漆印解锁](assets/screenshots/04-gate.png)
+
+*04 门控选项 —— 第二幕，火漆印「解锁 · 因你此前的选择解锁」*
+
+![结局页：《把话说出口》](assets/screenshots/05-ending.png)
+
+*05 结局页 —— 《把话说出口》、全息奖励卡、状态轨迹*
+
+![结局海报 1080×1440](assets/screenshots/05-ending-poster.png)
+
+*06 结局海报 —— 导出的 1080×1440 PNG（2026.12.16）*
 
 ## （6）项目之前是否发表过或获奖
 
