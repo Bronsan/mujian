@@ -249,3 +249,11 @@
 - 首页：`HomeView.tsx` 顶栏滚动方向监听（下滑隐藏 / 上滑回来，减少动效禁用），工作台窗口外层 `.home__tilt` 指针微视差（rAF + 0.55s 回正）；全局样式追加 D15 段：舞台顶栏 / 提示区入场、`sheet-in-v2`、导演视图 `.director-section` / `.trace-item` 错峰、`.director-state__fill` 生长、排练 `.rehearsal-stage--active .rehearsal-stage__mark` 光环、种子行 hover 箭头位移。
 - 验证：`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 151.23 kB（预算 300 kB）、首屏 CSS gzip 24.30 kB、`DirectorOverlay` 3.68 kB；旧报纸与纸剧场主题兼容，`prefers-reduced-motion` 下新动效全部关闭。
 
+### 11.11 D16 交互与留存（2026-12-16）
+
+- 文字不可选中：`global.css` D16 段设 `#root, .app { user-select:none; -webkit-touch-callout:none }`，`input / textarea / contenteditable / .selectable` 恢复 `user-select:text`（实测 `.home` computed `none`，`.composer__input` `text`）。
+- 选项免下拉：`.app--stage .stage { max-width: min(1120px, max(600px, calc((100dvh - 304px) * 16 / 9))) }`，紧凑化舞台顶栏 HUD、选项间距（6px）与卡片内边距（min-height 40px）；实测 1280×720（lastBottom 707）、1366×768（756）、1024×768（756）、1600×1000（925，stage 仍 1120 宽）、390×844（641）均 fits。
+- 更多测试内容：`COPY.examplePool` 3 句（零点协议 / 加时赛 / 礼堂来信），`ExampleChips` 内部 batch 切换 + `chips-swap` 0.38s；`HomePreview` 6 幕（夜半琴声 3 + 零点协议 3，`03 / 06 幕`）；`crewNotes` 扩为 5 句。
+- 留存：`src/lib/collection.ts`（localStorage 去重、上限 80、静默失败），`EndingView` 的 `useEffect` 在抵达结局时写入；`HomeView` 读取并展示「结局收藏 N 条 · 已解锁 M 部剧目」（实测写入 3 条 / 2 部后显示「结局收藏 3 条 · 已解锁 2 部剧目」）。
+- 构建与截图：`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 152.20 kB、CSS gzip 24.76 kB、DirectorOverlay 3.68 kB；重拍 01-home（1600×1220，含换一批灵感与六幕预览）、03-stage（1600×1000）、04-gate（1600×1000，choicesBottom 946）。
+

@@ -236,3 +236,11 @@
 - **设置浮层**：`translateY(18px) scale(.97)` → 原位（0.34s ease-out）；**排练**当前阶段增加 1.9s 呼吸光环。
 - 全部新动效写入 D15 段，并在 `prefers-reduced-motion` 下关闭。
 
+## D16 交互细节与留存（2026-12-16，续）
+
+- **文字不可选中**：`#root` / `.app` 设置 `user-select: none`（含 `-webkit-touch-callout: none`），输入框、文本域、`contenteditable`、`.selectable` 恢复 `user-select: text`；避免误拖选破坏舞台与按钮点击手感。
+- **选项全显（免下拉）**：`.app--stage .stage` 最大宽度改为 `min(1120px, max(600px, (100dvh - 304px) * 16 / 9))`，按视口高度反推 16:9 画幅宽度；舞台纵向留白与选项卡片收紧（卡片最小高度 40px、选项间距 6px、HUD 紧凑），实测 1280×720、1366×768、1024×768、1600×1000、390×844 下三个选项全部落在视口内（`choicesBottom ≤ innerHeight`）。
+- **更多可测内容**：首页示例新增 `examplePool`（零点协议 / 加时赛 / 悬疑礼堂三句），ExampleChips 的「换一批灵感 ↻」在两批示例间轮换（`chips-swap` 0.38s 淡入）；HomePreview 在《夜半琴声》《零点协议》共六幕间循环（6 种场景 / 调色板 / 角色组合）；剧组手记扩为 5 句轮播。
+- **结局收藏（留存）**：`src/lib/collection.ts` 在抵达结局时把 `剧目·结局` 写入 `localStorage`（去重、上限 80 条、无痕 / 配额不足静默）；首页种子区显示「结局收藏 N 条 · 已解锁 M 部剧目」，未收藏时提示开演第一场戏。
+- **微动效**：芯片批次切换淡入、收藏胶囊、品牌 hover 强调色变化。
+
