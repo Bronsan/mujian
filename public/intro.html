@@ -106,7 +106,7 @@
 <header class="hero"><div class="wrap">
   <p class="kicker">2026 第九届传智杯 · AI 创新应用挑战赛（Vibe Coding）· 个人 · 方向 10 · 中小学语文 / 编剧课堂情景化教学</p>
   <h1>幕间<span>INTERLUDE</span></h1>
-  <p class="lead">一句话，把课文排成一出能玩的戏。面向中小学语文与编剧课堂的情景化教学互动教具（结合课程思政）：输入一句古诗文、一段课文、一个主题，或学生的一条日记笔记，模型变成一个小剧组——读本、选角、分幕、写戏；学生每做一个选择，下一幕就按此前的选择与状态现场生成。舞台用分层 SVG 纸剧场实时布景，落幕带走 1080×1440 结局海报与分享文案。</p>
+  <p class="lead">一句话，把课文排成一出能玩的戏。面向中小学语文与编剧课堂的情景化教学互动教具（结合课程思政）：首页以「课堂剧场」为主展示——选一个课例（《岳阳楼记》《木兰诗》《论语·侍坐》），或写下自己的前提 / 课文 / 日记笔记，模型变成一个小剧组——读本、选角、分幕、写戏；学生每做一个选择，下一幕就按此前的选择与状态现场生成。舞台用分层 SVG 纸剧场实时布景，落幕带走 1080×1440 结局海报与分享文案。</p>
   <div class="hero__meta">
     <span><b>03</b> 个语文课例</span><span><b>05</b> 部内置种子</span><span><b>33</b> 个测试文件 / <b>383</b> 项测试</span><span><b>0</b> 张 AI 生成图（全 SVG）</span>
   </div>
@@ -122,7 +122,7 @@
   <div class="sec-head"><span class="sec-no">01</span><h2>项目详情及使用方式</h2></div>
   <div class="cols">
     <div>
-      <p><b>场景落地</b>：面向中小学语文与编剧课堂的情景化教学（课程思政）——教师输入一句古诗文 / 一段课文 / 一个主题，5–10 分钟生成三幕幕布剧；学生在门控选项里做价值判断，教师用导演视图讲结构、角色与价值因果，最后导出海报 / 分享文案。首页「课堂剧场」内置三个课例：<b>《岳阳楼记》</b>（家国情怀 · 先忧后乐）、<b>《木兰诗》</b>（责任担当 · 家国）、<b>《论语·侍坐》</b>（理想与表达 · 文化自信），点击即填入前提；也可输入一条学生日记 / 笔记，改编成以自己为主角的三幕短剧。完整 40 分钟课堂流程与评价量规见仓库 <code>docs/21-classroom-teaching.md</code>。</p>
+      <p><b>场景落地</b>：面向中小学语文与编剧课堂的情景化教学（课程思政）——教师输入一句古诗文 / 一段课文 / 一个主题，5–10 分钟生成三幕幕布剧；学生在门控选项里做价值判断，教师用导演视图讲结构、角色与价值因果，最后导出海报 / 分享文案。首页把「课堂剧场」作为<b>主展示</b>（hero 之后第一块内容）：五步课堂流程 + 三个课例——<b>《岳阳楼记》</b>（家国情怀 · 先忧后乐）、<b>《木兰诗》</b>（责任担当 · 家国）、<b>《论语·侍坐》</b>（理想与表达 · 文化自信），点击即填入前提；自由创作台、示例、五部内置种子等作为<b>附带能力</b>列在下方，也可输入一条学生日记 / 笔记，改编成以自己为主角的三幕短剧。完整 40 分钟课堂流程与评价量规见仓库 <code>docs/21-classroom-teaching.md</code>。</p>
       <p>输入一句设定（≤120 字），模型经五个结构化阶段写出「读本 / 选角 / 分幕 / 三幕剧本 / 结局」：第一幕开演前只写读本、选角、分幕与第一幕；之后每一幕都在玩家选完之后才请求生成，请求携带此前全部选择与「信任 / 压力 / 真相」状态。结局由状态规则判定原型，模型只写收束。</p>
       <p>五部内置种子（《夜半琴声》《最后一班校车》《第七个工位》《零点协议》《加时赛》）构成完整离线兜底：断网、模型坏 JSON、超时或静态托管时，都能零网络演完三幕并导出海报。</p>
       <h3>使用方式</h3>
@@ -154,8 +154,8 @@ pnpm verify            # typecheck → test → build → check:bundle</code></p
     <div class="card"><div class="card__no">02 / STATE</div><h3>状态驱动门控与结局</h3><p>信任 / 压力 / 真相（0–100，初始 50）决定门控选项与结局：第二幕信任 ≥ 62、第三幕真相 ≥ 68 解锁带火漆印的门控项；结局按「崩解 → 坦白 → 未寄出的信 → 余温」顺序判定。</p></div>
     <div class="card"><div class="card__no">03 / RENDERING</div><h3>纸剧场确定性渲染</h3><p>模型只输出 SceneSpec，前端用七层 SVG 实时布景：10 个地点预设、13 个道具符号、5 套调色 × 5 个时间 × 5 种氛围。不发一次生图请求，风格统一、零等待、不跳变。</p></div>
     <div class="card"><div class="card__no">04 / CHARACTERS</div><h3>5 套角色剪影 · 正 / 背面两版</h3><p>说话人正面朝向观众（五官 + 服装正面线稿），其余角色背对观众（后脑 / 后领 / 背缝 / 开衩）；修长比例、分层发束、暗面 + 高光 + 地面柔焦投影。</p></div>
-    <div class="card"><div class="card__no">05 / VISUAL</div><h3>Winc 式浅色编辑台首页</h3><p>参考 Winc 官网的暖纸 / 墨黑 / 克制橙配色、页边斜线 hatch、居中大字号宋体标题、胶囊按钮与编辑器窗口 chrome：剧目工作台窗口内真实舞台循环三幕、台词逐字打出；入场分层上浮 + 滚动 reveal + 卡片 hover 轻抬。另有旧报纸皮肤与 375px 移动端适配。</p></div>
-    <div class="card"><div class="card__no">07 / CLASSROOM</div><h3>课堂剧场 · 课程思政落地</h3><p>三个语文课例（《岳阳楼记》《木兰诗》《论语·侍坐》）标注思政点、点击即填入；「换一批灵感」含语文课堂示例批次；学生日记 / 笔记也能改编为三幕短剧；幕间 AI 阶段提示（布景中 / 对词中 / 走位中）与结局「保存海报 + 复制分享文案」形成课堂闭环；配套 40 分钟课堂流程、思政落点对照与评价量规。</p></div>
+    <div class="card"><div class="card__no">05 / VISUAL</div><h3>Winc 式浅色编辑台首页 · 课堂主展示</h3><p>参考 Winc 官网的暖纸 / 墨黑 / 克制橙配色、页边斜线 hatch、居中大字号宋体标题、胶囊按钮与编辑器窗口 chrome：hero 下方先主展示课堂剧场（五步流程 + 三张课例卡），自由创作台作为附带窗口排在下方（真实舞台循环三幕、台词逐字打出）；入场分层上浮 + 滚动 reveal + 卡片 hover 轻抬。另有旧报纸皮肤与 375px 移动端适配。</p></div>
+    <div class="card"><div class="card__no">07 / CLASSROOM</div><h3>课堂剧场 · 首页主展示 · 课程思政落地</h3><p>首页 hero 下方即五步课堂流程 + 三个语文课例（《岳阳楼记》《木兰诗》《论语·侍坐》）标注思政点、点击即填入；其余内容（自由前提、示例、五部种子）作为附带能力列在下方；「换一批灵感」含语文课堂示例批次；学生日记 / 笔记也能改编为三幕短剧；幕间 AI 阶段提示（布景中 / 对词中 / 走位中）与结局「保存海报 + 复制分享文案」形成课堂闭环；配套 40 分钟课堂流程、思政落点对照与评价量规。</p></div>
     <div class="card"><div class="card__no">06 / MOTION &amp; RESILIENCE</div><h3>动效编排 + 永远演得完</h3><p>反馈分层（即时 100–150ms / 中型 100–300ms / 场景 500–800ms）：选项数字角标、HUD +N/-N 浮字、火漆印盖章、节拍进度条、每幕开场幕布拉开、结局编舞与折线描线生长、首页遮罩标题 + 顶栏收起 + 窗口微视差、导演视图错峰入场；「换一批灵感」三组示例轮换、六幕舞台预览循环、结局收藏（本机）；选项在常见分辨率下免下拉全显；坏 JSON 自动修复一次，断网 / 超时降级种子，导出 1080×1440 海报。</p></div>
   </div>
 </div></section>
@@ -165,14 +165,14 @@ pnpm verify            # typecheck → test → build → check:bundle</code></p
   <div class="stats">
     <div class="stat"><b>33</b><span>测试文件</span></div>
     <div class="stat"><b>383</b><span>项测试全绿（pnpm verify）</span></div>
-    <div class="stat"><b>154.20 kB</b><span>首屏 JS gzip（预算 300 kB）</span></div>
+    <div class="stat"><b>154.53 kB</b><span>首屏 JS gzip（预算 300 kB）</span></div>
     <div class="stat"><b>210–258</b><span>场景 SVG 节点数（预算 &lt; 300）</span></div>
   </div>
   <ul class="clean">
     <li><b>本地假 LLM + 真实 HTTP/SSE E2E</b>：假 OpenAI 服务 + 真实 Hono 应用，不 mock 网络层；四条典型路径（坦白 / 余温 / 崩解 / 未寄出的信）各自验证 7 次上游调用、终值与 <code>validateStory</code> 通过。</li>
     <li><b>异常链路</b>：坏 JSON 修复一次、持续 500 降级种子、慢网分片心跳、幕间断网、刷新恢复、请求中断、限流 429、端点空体 400。</li>
     <li><b>渲染回归</b>：五部种子逐幕渲染（对白 1 正 2 背 1 五官 / 叙述 3 背 0 五官）、10 个地点 × 3 道具、5 × 5 极端调色、剪影暗面与高光、节点数 &lt; 300、无 NaN / undefined / Infinity。</li>
-    <li><b>体积与健康门禁</b>：<code>pnpm check:bundle</code> 校验首屏 JS 预算、导演视图独立懒加载（3.69 kB gzip）与五部种子打包；<code>pnpm smoke</code> 7 项只读健康检查。</li>
+    <li><b>体积与健康门禁</b>：<code>pnpm check:bundle</code> 校验首屏 JS 预算、导演视图独立懒加载（3.68 kB gzip）与五部种子打包；<code>pnpm smoke</code> 7 项只读健康检查。</li>
     <li><b>安全与质量</b>：<code>pnpm audit --prod</code> 0 漏洞（zod 4.6.7 / @hono/node-server 2.1.13）；同源 CSP、X-Frame-Options、Permissions-Policy、nosniff、no-referrer、HSTS（HTTPS）齐全；生产构建实测首页 / 种子流程 / 海报导出控制台 0 error。</li>
     <li><b>AI 辅助流程</b>：测试用例与夹具由 AI 在明确验收标准下生成，作者以 <code>pnpm verify</code> 与浏览器走查复核；发现的问题（如降级提示缺失、海报日期、门控印章遮字）反向补成修复与断言。Prompt 快照见仓库 <code>docs/18-ai-collaboration.md</code>。</li>
   </ul>
@@ -196,13 +196,13 @@ pnpm verify            # typecheck → test → build → check:bundle</code></p
 <section id="s5"><div class="wrap">
   <div class="sec-head"><span class="sec-no">05</span><h2>项目相关的图片 / 照片</h2></div>
   <div class="gallery">
-    <figure><img src="submission/01-home.png" alt="首页：幕间 Interlude，Winc 式浅色编辑台，剧目工作台窗口与一句话前提输入" loading="lazy"><figcaption><b>01 首页</b>Winc 式浅色编辑台：居中大标题 + 剧目工作台窗口（真实舞台预览 / 逐字台词 / 表单）</figcaption></figure>
+    <figure><img src="submission/01-home.png" alt="首页：幕间 Interlude 课堂剧场主展示 + 自由创作台，Winc 式浅色编辑台" loading="lazy"><figcaption><b>01 首页</b>课堂剧场主展示（hero 下方）：三个语文课例 + 五步流程，下方为附带能力的自由创作台（真实舞台预览 / 表单）</figcaption></figure>
+    <figure><img src="submission/07-classroom.png" alt="课堂剧场：首页主展示的五个流程步骤、三个语文课例与课程思政点" loading="lazy"><figcaption><b>07 课堂剧场</b>首页主展示：五步课堂流程 + 《岳阳楼记》《木兰诗》《论语·侍坐》三个课例与思政点，点击即填入前提</figcaption></figure>
     <figure><img src="submission/02-rehearsal.png" alt="排练单：读本、选角、分幕" loading="lazy"><figcaption><b>02 排练单</b>读本 / 选角 / 分幕 / 第一幕，角色秘密只在导演视图可见</figcaption></figure>
     <figure><img src="submission/03-stage.png" alt="舞台：零点协议纸剧场场景" loading="lazy"><figcaption><b>03 舞台</b>《零点协议》纸剧场：说话人正面 + 配角背面，等宽 HUD</figcaption></figure>
     <figure><img src="submission/04-gate.png" alt="第二幕门控选项：解锁" loading="lazy"><figcaption><b>04 门控选项</b>第二幕火漆印「解锁 · 因你此前的选择解锁」</figcaption></figure>
     <figure><img src="submission/05-ending.png" alt="结局页：把话说出口" loading="lazy"><figcaption><b>05 结局页</b>《把话说出口》结局卡、全息奖励卡、状态轨迹</figcaption></figure>
     <figure><img src="submission/05-ending-poster.png" alt="导出的结局海报 1080×1440" loading="lazy"><figcaption><b>06 结局海报</b>真实导出的 1080×1440 PNG（2026.12.16）</figcaption></figure>
-    <figure><img src="submission/07-classroom.png" alt="课堂剧场：三个语文课例与课程思政点" loading="lazy"><figcaption><b>07 课堂剧场</b>《岳阳楼记》《木兰诗》《论语·侍坐》三个课例与思政点，点击即填入前提</figcaption></figure>
   </div>
 </div></section>
 

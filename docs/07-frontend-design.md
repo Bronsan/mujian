@@ -382,3 +382,9 @@ useTypewriter(text, {
 - `src/lib/seed.ts`：`SEED_IDS = ['seed-night-piano', 'seed-bus', 'seed-desk', 'seed-zero', 'seed-overtime']`；`RAW_SEEDS` 增加 `zero.json` / `overtime.json`；`PREMISE_HINTS` 追加 `seed-zero`（`/零点|倒计时|主控室|主控|量子|离线签名|密钥|最高权限/`）与 `seed-overtime`（`/决胜局|加时赛|战队|电竞|选手|队长|决赛/`）；收尾巡检去掉「协议」「指令」「冠军」等通用词并补通用词不误判反例；`SEED_LIBRARY` 驱动 `SettingsSheet` 的演示模式列表（五部）。
 - `src/lib/params.ts`：`SEED_ALIASES` 增加 `zero` / `seed-zero` / `overtime` / `seed-overtime`；`?demo=1&seed=zero|overtime` 直达。
 - 测试：`tests/seed-paths.test.ts` 五部种子逐部校验 + 新两部断言（标题 / genre / 无 `contentNote` / 人物 / 四结局标题 / genre 与前提匹配）；`tests/params-trace.test.ts` 增补 `zero` / `overtime`；`tests/d8-theme-fallback.test.tsx` 设置浮层标题循环五部、无 genre 降级用例改「温情」。
+
+## 19. D18 首页主次重排（2026-12-18）
+
+- `HomeView`：hero → `#classroom` 课堂剧场（主展示）→ `#write` 自由创作台（附带）→ `#features` 幕后能力（附带）→ `#seeds` 五部内置种子（附带离线兜底）→ 页脚；点击课例 `applyLesson` 写入 `premise` 并 `scrollToComposer` 聚焦 `#premise-input`；导航与工作台 tab 同步指向课堂 / 自由创作 / 内置种子。
+- 样式：`global.css` D18 段——hero 收紧使 1440×1000 / 1600×1000 首屏内完整显示三个课例卡；`.home__lesson-flow` 五步流程胶囊；课例卡放大、强调色顶条、思政标签与 CTA 胶囊；`.home__workbench-head` 降权；newspaper 主题强调色渐变；≤640px 移动端与 `prefers-reduced-motion` 降级。
+- 测试与验收：`pnpm typecheck`、`pnpm verify`（33 文件 / 383 项）通过；首屏 JS gzip 154.53 kB（raw 492.93 kB）、CSS gzip 26.15 kB（raw 158.01 kB）、DirectorOverlay 3.68 kB、index.html 0.78 kB；截图 `01-home.png`（1600×1961）与 `07-classroom.png`（1600×644）。

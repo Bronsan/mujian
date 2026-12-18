@@ -253,3 +253,11 @@
   - CSS 再补 `#root svg text { user-select: none }`、`#root ::selection { background: transparent; color: inherit }`，输入框 / 文本域 ::selection 使用系统高亮色。
 - **浏览器缩放 / 矮视口（如 125%–150% 缩放、960×727 小窗）**：基础策略 `max-width: min(1120px, max(300px, (100dvh - 316px) * 16 / 9))`；`@media (max-height: 660px)` 再切紧凑模式：`(100dvh - 276px) * 16 / 9`、隐藏「本幕终」、HUD / 顶栏 / 选项最小高度压到 34px、选项间距 4px、字号 14.5px。实测 `newspaper` 主题 960×727（lastBottom 720 ≤ 727）与 768×582（三选项 lastBottom 565 ≤ 582，scrollH 582）均无需下拉。
 
+## D18 首页主次重排：课堂实例主展示、其他为附带（2026-12-18，续）
+
+- **信息层级**：`HomeView` 结构改为 hero → **课堂剧场（主展示）** → 自由创作台（附带）→ 幕后能力（附带说明）→ 五部内置种子（附带离线兜底）→ 页脚；顶栏导航改为「课堂实例 / 自由创作 / 内置剧目 / GitHub」，工作台标签页改为「自由创作 / 课堂实例 / 内置种子」。
+- **Hero 收紧**：主按钮「选一个课堂实例」→ `#classroom`，次按钮「直接写一句前提」→ `#write`；缩短 lede 与上下留白，1440×1000 / 1600×1000 下首屏内完整呈现三个课例卡（`grid.bottom ≈ 987–988 ≤ 1000`）。
+- **课堂剧场主展示**：kicker 标注 `CLASSROOM THEATRE · 主要展示 · 语文课堂情景化教学`，标题加大（`clamp(2rem,3.4vw,2.85rem)`）；新增 `home__lesson-flow` 五步流程胶囊（选课例 → 生成读本/选角/分幕 → 三幕演剧 → 门控抉择 → 导演复盘 + 海报分享）；课例卡加大内边距（24/26px）、圆角 16px、hover 顶部 3px 强调条展开、标题 `clamp(1.45rem,1.9vw,1.75rem)`、正文 1rem、思政标签强调色描边、「用这句开演 →」改为描边胶囊 hover 填强调色；补 `:root[data-theme] .home--js .home__lesson[data-reveal].is-in:hover` 修复 reveal 的 `transform:none` 压过 hover 位移的问题。课堂区加极淡强调色渐变底（两主题各自取值）。
+- **附带区块降权**：自由创作台前增加 `home__workbench-head`（kicker `FREE PLAY · 自由创作台（附带）`，标题字号缩至 `clamp(1.5rem,2.3vw,1.95rem)`）；幕后能力 `BONUS · 幕后能力（附带说明）`；五部种子 `APPENDIX · 附带：五部内置种子（离线兜底）` 并在 aside 说明课堂实例由完整版实时生成、种子作为附带兜底；侧栏标签改为「附带 · 五部内置剧目」。
+- **响应式**：≤640px 收紧课堂区与 hero 留白、流程胶囊换行、卡片单列（≤880px），390×844 实测无横向溢出（`scrollWidth 390 = innerWidth 390`）；`newspaper` 主题使用印泥红渐变与思政标签配色；`prefers-reduced-motion` 下关闭卡片条与 CTA 过渡。
+- **截图**：重拍 `01-home.png`（1600×1961，hero + 课堂剧场主展示 + 附带自由创作台，工作台已填入《岳阳楼记》课例前提）与 `07-classroom.png`（1600×644，主展示课堂区），同步 `public/submission/`；`public/intro.html` 图库把 07 课堂剧场提前至第二位并更新 01/07 说明。

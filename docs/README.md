@@ -67,4 +67,5 @@
 v0.1 初稿 · 2026-12-14 · 对应 10 天冲刺。D10 更新（2026-12-15）：角色正 / 背面两版、五部种子（新增《零点协议》《加时赛》）、演示截图（`docs/assets/screenshots/`）、[15-a4.md](15-a4.md)、[16-teleprompter.md](16-teleprompter.md) 与根目录 [README.md](../README.md)。
 D11 国赛优化（2026-12-16）：Ink & Ivory 视觉、角色剪影与场景美术重绘、国赛提交材料（[17](17-submission-guide.md)–[20](20-submission-intro.md)、在线介绍页 `public/intro.html`）、六张截图重拍，测试 33 文件 / 383 项。
 D17 痛点叙事整改（2026-12-18）：按评审意见「四（一）补痛点叙事」将主场景指向**中小学语文 / 编剧课堂的情景化教学（课程思政）**，新增 [21-classroom-teaching.md](21-classroom-teaching.md)、首页「课堂剧场」三个课例（《岳阳楼记》《木兰诗》《论语·侍坐》）、幕间 AI 阶段提示与结局分享文案，技术文档第一章补齐场景落地论证。
+D18 首页主次重排（2026-12-18）：按「把课堂实例作为主要展示，其他为其余附带」重排首页——hero 之后主展示课堂剧场（五步流程 + 三个语文课例大卡），自由创作台 / 幕后能力 / 五部内置种子降为附带；重拍 01-home（1600×1961）与 07-classroom（1600×644）；同步 README、docs/00/01/07/08/10/11/15/16/18/19/20/21、docs/12 与 `public/intro.html`，首屏 JS gzip 154.53 kB / CSS gzip 26.15 kB。
 线上演示：**https://mujian.lokumi.cloud**（GitHub Pages 静态演示站，方式 F；完整 Node 版见方式 E / 自部署；仓库 <https://github.com/Bronsan/mujian>）。

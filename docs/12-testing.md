@@ -271,3 +271,10 @@
 - 产品指向：`COPY.classroomExamples`（《岳阳楼记》家国情怀·先忧后乐 /《木兰诗》责任担当·家国 /《论语·侍坐》理想与表达·文化自信）与 `COPY.examplePool` 增加个人日记示例；`ExampleChips` 扩为三组示例轮换；`HomeView` 新增 `#classroom`「课堂剧场」区（课例卡点击填入前提并聚焦工作台）、导航 / kicker / lede 改指向课堂；`InterludeView` 新增 `COPY.interlude.phases`（布景中 / 对词中 / 走位中）分阶段提示；`EndingView` 新增「复制分享文案」按钮与 `src/lib/share.ts`（Clipboard API + execCommand 回退、`buildShareText` 含片名 / 结局 / 引语 / 在线地址）。
 - 验证：`pnpm typecheck`、`pnpm test`（33 文件 / 383 项）通过；`pnpm verify` 构建与 bundle 预算通过（体积见 docs/10 / README 当前值）。
 
+### 11.14 D18 首页主次重排：课堂实例主展示、其他为附带（2026-12-18）
+
+- 依据：作者要求「把课堂实例作为主要展示，其他为其余附带」。
+- 结构：`HomeView` 顺序改为 hero → `#classroom` 课堂剧场 → `#write` 自由创作台 → `#features` 幕后能力 → `#seeds` 五部内置种子 → 页脚；导航改为「课堂实例 / 自由创作 / 内置剧目 / GitHub」；工作台标签页改为「自由创作 / 课堂实例 / 内置种子」；hero 主按钮指向 `#classroom`，次按钮指向 `#write`。
+- 样式：`global.css` 追加 D18 段——收回 hero 垂直留白（`padding-block: clamp(1.9rem,3.6vw,2.75rem) clamp(1.1rem,2.2vw,1.6rem)`）、标题 `clamp(2.2rem,4.2vw,3.7rem)`；课堂区强调色渐变底（newspaper 用印泥红）、主标题 `clamp(2rem,3.4vw,2.85rem)`、五步流程胶囊 `home__lesson-flow`、课例卡 padding 24/26px / 圆角 16px / hover 顶部强调条与 CTA 填充；修复 `.home--js [data-reveal].is-in` 的 `transform:none` 压过课例卡 hover 位移；`home__workbench-head` 标题缩至 `clamp(1.5rem,2.3vw,1.95rem)`；≤640px 移动端收紧。
+- 浏览器实测（Vite dev + preview）：1440×1000 课例网格 `bottom 987 ≤ 1000`、1600×1000 `bottom 988 ≤ 1000`，均无横向溢出（`scrollWidth 1425 ≤ 1440` / `1585 ≤ 1600`）；390×844 `scrollWidth 390 = innerWidth 390`；newspaper 主题背景为 `rgba(158,51,37,.06)` 渐变且布局正常；点击第一个课例后 `#premise-input` 值被填入、焦点在输入框、`#write` 顶部对齐 76px。截图：01-home 1600×1961（hero + 课堂主展示 + 自由创作台，工作台已填《岳阳楼记》）、07-classroom 1600×644（主展示区）。
+- 回归：`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 154.53 kB（raw 492.93 kB，预算 300 kB）、CSS gzip 26.15 kB（raw 158.01 kB）、DirectorOverlay 12.81 kB / gzip 3.68 kB、index.html 0.78 kB；同步 README、docs/00/01/08/10/11/15/16/18/19/20/21、`public/intro.html` 与 `public/submission/01-home.png`、`07-classroom.png`。
