@@ -14,6 +14,7 @@ import { ExampleChips } from './ExampleChips'
 import { TonePicker } from './TonePicker'
 import { ResumeBar } from './ResumeBar'
 import { HomePreview } from './HomePreview'
+import { ClassroomShowcase } from './ClassroomShowcase'
 
 const SEED_SWATCHES = ['blue', 'ochre', 'green', 'red', 'violet'] as const
 
@@ -38,7 +39,7 @@ const FEATURES = [
   {
     no: '03',
     title: '纸剧场实时布景',
-    body: '模型只输出 SceneSpec；天空、地点、道具、灯光、角色、特效与外框七层 SVG 确定性渲染。10 个地点、5 套调色、5 个时间与 5 种氛围，不发一次生图请求——语文课堂也能把《岳阳楼记》排成一出戏。',
+    body: '模型只输出 SceneSpec；天空、地点、道具、灯光、角色、特效与外框七层 SVG 确定性渲染。14 个地点（含岳阳楼、洞庭湖、边关、古厅堂）、5 套调色、5 个时间与 5 种氛围，不发一次生图请求——语文课堂也能把《岳阳楼记》排成一出戏。',
   },
 ] as const
 
@@ -46,7 +47,7 @@ const NUMBERS = [
   { value: '05', label: '部内置剧目' },
   { value: '03', label: '幕固定结构' },
   { value: '04', label: '种结局原型' },
-  { value: '10', label: '个地点预设' },
+  { value: '14', label: '个地点预设' },
   { value: '383', label: '项自动化测试' },
 ] as const
 
@@ -256,10 +257,10 @@ export function HomeView() {
       <section className="home__classroom" id="classroom">
         <div className="home__wrap">
           <div className="home__sec-head" data-reveal="true">
-            <p className="home__kicker">CLASSROOM THEATRE · 主要展示 · 语文课堂情景化教学</p>
+            <p className="home__kicker">CLASSROOM THEATRE · 主要展示 · 可玩的语文课本剧</p>
             <h2 className="home__h2">把课文排成一出戏，让思政落进选择里</h2>
             <p className="home__aside">
-              给中小学语文与编剧课堂的互动教具：一句古诗文或一段课文，现场生成三幕幕布剧；学生在门控选项里做价值判断，教师用导演视图复盘，最后带走结局海报。
+              给中小学语文与编剧课堂的互动教具：选一部课例就能直接演三幕课本剧；也可现场生成任意古诗文 / 课文，学生在门控选项里做价值判断，教师用导演视图复盘，最后带走结局海报。
               <span className="home__collection">课程思政 · 家国情怀 / 责任担当 / 文化自信 / 诚信友善</span>
             </p>
           </div>
@@ -270,30 +271,9 @@ export function HomeView() {
             <li><b>04</b> 门控抉择</li>
             <li><b>05</b> 导演复盘 + 海报分享</li>
           </ol>
-          <div className="home__lesson-grid">
-            {COPY.classroomExamples.map((lesson, index) => (
-              <button
-                key={lesson.title}
-                type="button"
-                className="home__lesson"
-                data-reveal="true"
-                style={{ '--reveal-delay': `${index * 80}ms` } as CSSProperties}
-                onClick={() => applyLesson(lesson.premise)}
-              >
-                <span className="home__lesson-top">
-                  <span className="home__lesson-no">{String(index + 1).padStart(2, '0')}</span>
-                  <span className="home__lesson-civic">{lesson.civic}</span>
-                </span>
-                <span className="home__lesson-title">{lesson.title}</span>
-                <span className="home__lesson-text">{lesson.premise}</span>
-                <span className="home__lesson-go" aria-hidden="true">
-                  用这句开演 →
-                </span>
-              </button>
-            ))}
-          </div>
+          <ClassroomShowcase onUseLesson={applyLesson} />
           <p className="home__lesson-note">
-            课堂实例是主展示：点击任一课例即填入前提并回到工作台，完整版现场生成三幕课本剧，静态演示版会降级到最贴近的内置剧目。其他内容（自由前提、个人日记 / 笔记、五部内置种子）作为附带能力列在下方。
+            课堂实例是主展示：上方舞台实时预览三部可直接开演的课堂剧本（《岳阳楼记》《木兰诗》《论语·侍坐》各三幕、四结局）；点「直接开演」即可离线演完，点「用这句实时生成」或在下方自由创作台可任意开题。五部内置种子作为附带兜底列在下方。
           </p>
         </div>
       </section>
