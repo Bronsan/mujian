@@ -3,6 +3,7 @@ import type { Ending, PathEntry, StateMap, Story } from '@shared/schema'
 import { STATE_LABELS } from '@shared/constants'
 import { COPY } from '@/lib/copy'
 import { formatPosterDate } from '@/lib/poster'
+import { costumeForLocation } from '@/render/silhouettes'
 import { CastRow } from './CastRow'
 import { StateChart } from './StateChart'
 
@@ -68,7 +69,7 @@ export function PosterFrame({ story, ending, path, state }: PosterFrameProps) {
 
       <section className="poster__middle">
         <div className="poster__cast">
-          <CastRow cast={story.cast} className="poster__cast-row" ink="#241c15" />
+          <CastRow cast={story.cast} costume={costumeForLocation(ending.scene.location)} className="poster__cast-row" ink="#241c15" />
         </div>
         <div className="poster__trend">
           <p className="poster__section-label">{COPY.ending.trendTitle}</p>

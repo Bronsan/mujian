@@ -12,6 +12,8 @@ import { BackdropLayer } from './layers/BackdropLayer'
 import { PropLayer } from './layers/PropLayer'
 import { LightLayer } from './layers/LightLayer'
 import { CharacterLayer } from './layers/CharacterLayer'
+import { costumeForLocation } from './silhouettes'
+import { MOOD_EXPRESSION } from './faces'
 import { FXLayer } from './layers/FXLayer'
 import './scene.css'
 
@@ -59,6 +61,7 @@ export const Scene = memo(function Scene({
   const frameRef = useRef<number | null>(null)
 
   const theme = useMemo(() => buildSceneTheme(spec), [spec])
+  const costume = costumeForLocation(spec.location)
   const layout = useMemo(
     () => layoutScene({ spec, cast, speakerId, playerPresent, variantSeed }),
     [spec, cast, speakerId, playerPresent, variantSeed],
@@ -123,6 +126,7 @@ export const Scene = memo(function Scene({
       data-skin={skin}
       data-palette={spec.palette}
       data-location={spec.location}
+      data-costume={costume}
       data-time={spec.time}
       data-mood={spec.mood}
       style={vars}
@@ -144,6 +148,8 @@ export const Scene = memo(function Scene({
           player={layout.player}
           theme={theme}
           showNameplates={layout.showNameplates}
+          costume={costume}
+          expression={MOOD_EXPRESSION[spec.mood]}
           uid={uid}
         />
         <FXLayer theme={theme} seed={variantSeed} hasRain={layout.hasRain} />

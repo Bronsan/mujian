@@ -268,6 +268,8 @@ const NARRATION_CAST_MARKS: Array<{ x: number; y: number; scale: number }> = [
 ]
 
 const PLAYER_MARKS: number[] = [800, 560, 1040, 420, 1180, 300, 1300]
+/** 主角头顶上方留给主角的净空（配角不站进这一列） */
+const PLAYER_HEADROOM = 170
 const PLAYER_BASELINE = 800
 const PLAYER_SCALE = 0.6
 
@@ -410,21 +412,15 @@ export function layoutScene(input: LayoutInput): SceneLayout {
       placeActor(character, chosen.x, chosen.y, chosen.scale, 0.55, false, otherIndex * 120)
     }
   } else {
-    for (const character of cast) {
-      const candidates = NARRATION_CAST_MARKS.map((mark) => ({
-        ...mark,
-        rect: actorRect(mark.x, mark.y, mark.scale),
-      }))
-      const chosen = firstFree(candidates, occupied) ?? candidates[0]
-      placeActor(character, chosen.x, chosen.y, chosen.scale, 0.5, false, actors.length * 120)
-    }
     if (playerPresent) {
+      // 先定主角：主角头顶到台口的一列留给主角，配角避开这一列，免得前后叠在一起
       const candidates = PLAYER_MARKS.map((x) => ({
         x,
         rect: playerRect(x, PLAYER_BASELINE, PLAYER_SCALE),
       }))
       const chosen = firstFree(candidates, occupied) ?? candidates[0]
       occupied.push(chosen.rect)
+      occupied.push({ x: chosen.rect.x, y: chosen.rect.y - PLAYER_HEADROOM, width: chosen.rect.width, height: PLAYER_HEADROOM })
       player = {
         x: chosen.x,
         y: PLAYER_BASELINE,
@@ -434,6 +430,14 @@ export function layoutScene(input: LayoutInput): SceneLayout {
       spotlight = { x: chosen.x, y: 790, spread: 0.72 }
     } else {
       spotlight = { x: 800, y: 790, spread: 0.72 }
+    }
+    for (const character of cast) {
+      const candidates = NARRATION_CAST_MARKS.map((mark) => ({
+        ...mark,
+        rect: actorRect(mark.x, mark.y, mark.scale),
+      }))
+      const chosen = firstFree(candidates, occupied) ?? candidates[0]
+      placeActor(character, chosen.x, chosen.y, chosen.scale, 0.5, false, actors.length * 120)
     }
   }
 

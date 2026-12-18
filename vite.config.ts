@@ -15,6 +15,17 @@ export default defineConfig({
       '/api': 'http://localhost:8787',
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // 运行时与导出库单独成块：应用代码改动时它们的哈希不变，浏览器缓存可以继续命中
+        manualChunks: {
+          react: ['react', 'react-dom', 'zustand'],
+          export: ['html-to-image'],
+        },
+      },
+    },
+  },
   test: {
     environment: 'node',
     include: ['tests/**/*.test.{ts,tsx}'],

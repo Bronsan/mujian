@@ -9909,3 +9909,35 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* D20：可读性与触控目标（舞台 HUD 最小字号、导演开关高度、触屏点击区）   */
+/* ------------------------------------------------------------------ */
+
+/* HUD 标签不小于 11px：短视口压缩后 9.5px 在投影 / 平板上读不清 */
+:root[data-theme] .stage__bar .hud__item dt {
+  font-size: 11px;
+}
+
+/* 导演开关与 HUD 同高，鼠标与触屏都好点 */
+.stage__director {
+  min-height: 40px;
+}
+
+/* 触屏（平板 / 手机）：首页导航、继续条、分幕与实例切换的点击区放大到 44px */
+@media (pointer: coarse) {
+  .home__nav a,
+  .home__apptab,
+  .home__showcase-acts [role='tab'],
+  .home__showcase-picker [role='tab'],
+  .home__pill,
+  .resume-bar__main,
+  .resume-bar__btn,
+  .chip {
+    min-height: 44px;
+  }
+
+  .stage__director {
+    min-height: 44px;
+  }
+}

@@ -397,10 +397,29 @@
 }
 
 /* D14：说话人切换时五官淡入；舞台画面轻按反馈（尊重减少动效） */
-.scene__actor-face {
+.scene__actor-face,
+.scene__actor-eyes {
   transform-box: fill-box;
   transform-origin: 50% 50%;
   animation: scene-face-in 0.42s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+/* 眨眼：4.6s 一次，闭合只占 4% 的周期；相位随角色错开 */
+.scene__actor-eyes {
+  animation:
+    scene-face-in 0.42s cubic-bezier(0.33, 1, 0.68, 1) both,
+    scene-blink 4.6s ease-in-out var(--blink-delay, 0s) infinite;
+}
+
+@keyframes scene-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
 }
 
 @keyframes scene-face-in {
@@ -415,7 +434,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene__actor-face {
+  .scene__actor-face,
+  .scene__actor-eyes {
     animation: none;
   }
 }

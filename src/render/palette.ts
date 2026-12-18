@@ -1,4 +1,4 @@
-import type { Mood, Palette, SceneSpec, Time } from '@shared/schema'
+import type { Location, Mood, Palette, SceneSpec, Time } from '@shared/schema'
 
 /**
  * 纸剧场的有限调色。
@@ -138,6 +138,17 @@ export const PALETTE_DEFS: Record<Palette, PaletteDef> = {
   },
 }
 
+/** 室内地点：时间不靠天空表现，改由整体压暗（夜里更暗、灯下更亮）。 */
+export const INDOOR_LOCATIONS: readonly Location[] = ['classroom', 'corridor', 'stairwell', 'dorm', 'studio', 'library', 'hall']
+
+const INDOOR_DIM: Record<Time, number> = {
+  day: 0,
+  dawn: 0.1,
+  dusk: 0.2,
+  night: 0.36,
+  rain: 0.24,
+}
+
 export interface MoodSettings {
   /** 暗角强度 0–1 */
   vignette: number
@@ -188,6 +199,8 @@ export interface SceneTheme extends MoodSettings {
   floorLight: string
   /** 星点数量（夜间与晨昏才有） */
   stars: number
+  /** 室内布景的压暗程度（0 = 白天，夜里最大）；室外地点恒为 0 */
+  dim: number
   dustColor: string
   /** 道具纸片色（同时注入为 --sp-* CSS 变量） */
   propFill: string
@@ -237,10 +250,11 @@ function starCount(time: Time): number {
 }
 
 /** 由 SceneSpec 的 palette / time / mood 计算画面主题（不读 theme：theatre 外框走 CSS tokens）。 */
-export function buildSceneTheme(spec: Pick<SceneSpec, 'palette' | 'time' | 'mood'>): SceneTheme {
+export function buildSceneTheme(spec: Pick<SceneSpec, 'palette' | 'time' | 'mood'> & { location?: Location }): SceneTheme {
   const def = PALETTE_DEFS[spec.palette]
   const mood = MOOD_SETTINGS[spec.mood]
   const sky = def.sky[spec.time]
+  const indoor = spec.location !== undefined && (INDOOR_LOCATIONS as readonly string[]).includes(spec.location)
   const glass = mixHex(sky[2], '#fff4dc', 0.35)
   return {
     palette: spec.palette,
@@ -265,6 +279,7 @@ export function buildSceneTheme(spec: Pick<SceneSpec, 'palette' | 'time' | 'mood
     haze: mixHex(sky[1], def.glow, 0.22),
     floorLight: mixHex(def.floor, def.glow, 0.24),
     stars: starCount(spec.time),
+    dim: indoor ? INDOOR_DIM[spec.time] : 0,
     dustColor: def.glow,
     propFill: def.propFill,
     propShade: def.propShade,

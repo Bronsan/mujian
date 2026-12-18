@@ -32,6 +32,8 @@ export const BackdropLayer = memo(function BackdropLayer({ location, theme, seed
       <path d="M104 724H1496M104 804H1496" stroke={theme.ink} strokeWidth="2" opacity=".16" fill="none" />
       <path d="M104 664H1496" stroke={theme.rim} strokeWidth="1.5" opacity=".22" fill="none" />
       <LocationPreset location={location} theme={theme} seed={seed} />
+      {/* 室内压暗：夜里 / 雨天的布景整体沉下去，只留灯光与人物（窗外天色已由 glass 表现） */}
+      {theme.dim > 0 && <rect className="scene__dim" x="104" y="64" width="1392" height="836" fill={theme.ink} opacity={theme.dim} />}
       {/* 大气雾：压在地点预设之上、道具与人物之下，拉开前后景层次 */}
       <rect className="scene__haze" x="104" y="470" width="1392" height="230" fill={`url(#${hazeId})`} />
     </g>

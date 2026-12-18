@@ -34,7 +34,7 @@ AI 已经会写故事，但写出来的是「文章」，不是「作品」。�
 - **状态驱动**：信任 `trust` / 压力 `pressure` / 真相 `truth` 三个隐藏值（0–100，初始 50）决定门控选项与结局。门控选项只在状态达标后出现（第二幕信任 ≥ 62、第三幕真相 ≥ 68），带火漆印「解锁」。
 - **课堂情景化教学（课程思政，主展示）**：首页 hero 之后第一块主展示即「课堂剧场」——五步课堂流程 + 三个语文课例（《岳阳楼记》《木兰诗》《论语·侍坐》，标注思政点），**三部都写成可离线完整演出的三幕课堂剧本**（真实 `Scene` 舞台预览、四结局、静态站 / 断网可直接开演，完整版可现场生成任意古诗文 / 课文）；「换一批灵感」含语文课堂示例批次，个人日记 / 笔记同样可生成以自己为主角的三幕短剧（作为附带场景）；配套 [docs/21-classroom-teaching.md](docs/21-classroom-teaching.md)（40 分钟课堂流程、课程思政落点对照、评价量规）。
 - **可玩性与留存小巧思**：首页「换一批灵感」在三组示例间轮换、真实舞台预览在《夜半琴声》《零点协议》六幕间循环（含光标打字）；抵达结局自动记入本机「结局收藏」（首页显示已收藏结局数与已解锁剧目数）；结局页「保存海报」+「复制分享文案」形成分享闭环；幕间 AI 阶段提示（布景中 / 对词中 / 走位中）；舞台画幅按视口高度自适应，三个选项在 1280×720 / 1366×768 等常见分辨率下无需下拉即可全部显示；页面文字不可选中（输入框保持可编辑）。
-- **纸剧场渲染**：模型只输出 `SceneSpec`（地点 / 时间 / 调色板 / 道具 / 氛围），前端用分层 SVG 确定性渲染——不发一次生图请求，风格统一、零等待、刷新不跳变。14 个地点预设（含岳阳楼 `pavilion`、洞庭湖 `lake`、边关 `frontier`、古厅堂 `hall` 四个课堂文史场景）、13 个道具符号、5 套调色 × 5 个时间 × 5 种氛围；天空光晕、大气雾、地面光池、双主光锥与暗角叠加出舞台纵深。5 套角色剪影各有**正面 / 背面两版**：说话人正面朝向观众（带五官与衣服正面线稿），其余角色背对观众（后脑、背缝、后领）；2026-12-16 重绘为修长比例、分层发束与服装结构，加入暗面 / 高光 / 投影。
+- **纸剧场渲染**：模型只输出 `SceneSpec`（地点 / 时间 / 调色板 / 道具 / 氛围），前端用分层 SVG 确定性渲染——不发一次生图请求，风格统一、零等待、刷新不跳变。14 个地点预设（含岳阳楼 `pavilion`、洞庭湖 `lake`、边关 `frontier`、古厅堂 `hall` 四个课堂文史场景）、13 个道具符号、5 套调色 × 5 个时间 × 5 种氛围；天空光晕、大气雾、地面光池、双主光锥与暗角叠加出舞台纵深。5 套角色剪影各有**正面 / 背面两版**：说话人正面朝向观众（带五官与衣服正面线稿），其余角色背对观众（后脑、背缝、后领）；2026-12-16 重绘为修长比例、分层发束与服装结构，加入暗面 / 高光 / 投影；2026-12-18（D20）文史地点（岳阳楼 / 洞庭湖 / 边关 / 古厅堂）角色自动换古装（文士 / 官员 / 老者 / 少年 / 武士五套正背面 + 点睛层），五官随场景情绪微调并轻眨眼，室内夜间 / 雨天整体压暗布景，角色身后加径向暗场衬底。
 - **双视图**：舞台负责好看；导演视图（`D` 键或「导演」按钮）展示结构图、角色秘密、状态条与每次生成的耗时 / 模型 / 原始输出摘要，负责可信。
 - **永远演得完**：模型坏 JSON 自动修复一次；失败 / 超时重试后降级到内置种子剧本；断网直接进入种子演示（`?demo=1`），零网络完整演完三幕并导出海报；刷新可从 localStorage 恢复上一场。
 - **静态演示站**：GitHub Pages 构建注入 `VITE_STATIC_DEMO=1`；没有 Node 服务时点「开演」不请求模型，按前提关键词直接切到最贴近的内置剧目并提示（课堂实例篇名 / 名句 → 对应课堂剧本 `seed-yueyang` / `seed-mulan` / `seed-shizuo`，其余 → 五部种子）；八部剧目、导演视图、两套皮肤与海报都可用。
@@ -107,7 +107,7 @@ pnpm start              # tsx server/index.ts：同源托管 dist/ + /api（默�
 | `pnpm build` | 类型检查 + 构建 `dist/` |
 | `pnpm start` | 生产单进程（静态托管 + `/api`） |
 | `pnpm typecheck` | `tsc --noEmit`（TS strict） |
-| `pnpm test` | Vitest：33 个文件 / 390 项（单元 + 组件 SSR + 真实 HTTP/SSE E2E） |
+| `pnpm test` | Vitest：33 个文件 / 394 项（单元 + 组件 SSR + 真实 HTTP/SSE E2E） |
 | `pnpm check:bundle` | 首屏 JS gzip 预算 300 kB、导演视图独立懒加载、五部种子 + 三部课堂实例已打包 |
 | `pnpm smoke [baseUrl] [--llm]` | 只读健康检查 7 项；加 `--llm` 再按顺序调用五个生成端点（消耗模型额度） |
 | `pnpm verify` | `typecheck → test → build → check:bundle` |
@@ -172,7 +172,7 @@ mujian/
 
 ## 测试与质量
 
-- `pnpm verify` 全绿：**33 个测试文件 / 390 项测试**；`pnpm build` 产出 `dist/assets/index-*.js` 首屏 gzip **168.62 kB**（预算 300 kB），首屏 CSS gzip 27.10 kB，`DirectorOverlay-*.js` 为独立懒加载 chunk（gzip 3.68 kB），五部种子 + 三部课堂实例全部打包。
+- `pnpm verify` 全绿：**33 个测试文件 / 394 项测试**；`pnpm build` 产出首屏 JS gzip **173.86 kB**（预算 300 kB；`manualChunks` 将 React + Zustand 拆为 `react-*.js`、`html-to-image` 拆为 `export-*.js`，应用改动不失效缓存），首屏 CSS gzip 27.23 kB，`DirectorOverlay-*.js` 为独立懒加载 chunk（gzip 3.72 kB），五部种子 + 三部课堂实例全部打包。
 - 测试覆盖：状态 / 门控 / 结局判定、`simulatePaths` 穷举（17 条路径、四结局 3 / 4 / 3 / 7）、zod 校验与修复、SSE 解析、真实 HTTP/SSE 四条路径 E2E、慢网限速、幕间断网降级、刷新恢复、导演视图、两套皮肤、375px 移动端断点渲染、五部种子校验、角色正 / 背面剪影与 `data-facing`、剪影正 / 背面暗面与高光、场景节点数 < 300（实测 210–258）、海报导出逻辑、静态演示模式（`VITE_STATIC_DEMO=1` 直接切种子）等。
 - 浏览器验收（D10，Edge headless + 本地假 LLM + 真实 Hono 托管 `dist/`）：从首页开演一路玩到《把话说出口》结局并真实点击「保存海报」导出 1080×1440 PNG；《零点协议》《加时赛》第一幕对白逐拍校验「说话人 1 个正面 + 配角 2 个背面 + 仅 1 个五官路径」；全程控制台 0 error / 0 exception。
 - 安全与依赖：`pnpm audit --prod` 0 漏洞（`zod 4.6.7`、`@hono/node-server 2.1.13`）；所有响应带 `nosniff` / `no-referrer` / `X-Frame-Options: DENY` / `Permissions-Policy` / 同源 `Content-Security-Policy`（HTTPS 时 HSTS）；生产构建下首页、种子流程与「保存海报」实测控制台 0 error。
@@ -188,7 +188,7 @@ mujian/
 | 2 | `pnpm install --frozen-lockfile` | 依赖清单见 `package.json`（React 18、Vite 6、Hono 4、zod、Zustand、Vitest 3 等） |
 | 3 | `cp .env.example .env`，按需填 `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL` | 不配置也能跑：`.env.example` 为占位符，`.env` 不入库 |
 | 4 | `pnpm dev` → <http://localhost:5173>（或用 `?demo=1&seed=zero` 零网络看种子） | Vite 5173 + Hono 8787 |
-| 5 | `pnpm verify` | typecheck → 390 项测试 → build → check:bundle，约 1 分钟 |
+| 5 | `pnpm verify` | typecheck → 394 项测试 → build → check:bundle，约 1 分钟 |
 | 6 | `pnpm build && pnpm start` → `pnpm smoke http://127.0.0.1:8787` | 单进程同源托管 `dist/` + `/api`，7 项只读健康检查 |
 
 > 在线静态演示 <https://mujian.lokumi.cloud> 已部署（`VITE_STATIC_DEMO=1`，无需环境变量）；本机完整版实例 `http://127.0.0.1:8795` 由 `deploy/start-online.ps1` 启动。

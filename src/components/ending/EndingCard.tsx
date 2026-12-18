@@ -1,5 +1,6 @@
 import type { Ending, Story } from '@shared/schema'
 import { COPY } from '@/lib/copy'
+import { costumeForLocation } from '@/render/silhouettes'
 import { CastRow } from './CastRow'
 
 interface EndingCardProps {
@@ -30,7 +31,7 @@ export function EndingCard({ story, ending, className }: EndingCardProps) {
         </span>
       </div>
       <blockquote className="ending__quote ending-card__quote">{ending.quote}</blockquote>
-      <CastRow cast={story.cast} className="ending-card__cast" />
+      <CastRow cast={story.cast} costume={costumeForLocation(ending.scene.location)} className="ending-card__cast" />
     </article>
   )
 }

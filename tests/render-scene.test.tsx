@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { LOCATIONS, PALETTES, SILHOUETTES, TIMES } from '@shared/schema'
+import { LOCATIONS, MOODS, PALETTES, SILHOUETTES, TIMES } from '@shared/schema'
 import type { Cast, SceneSpec } from '@shared/schema'
 import { hashString } from '@/lib/hash'
 import { SEED_IDS, loadSeed } from '@/lib/seed'
 import { Scene } from '@/render/Scene'
 import { PRESET_LOCATIONS } from '@/render/presets'
 import { SYMBOL_PROPS, symbolFor } from '@/render/props/symbols'
-import { SILHOUETTE_PATHS, SILHOUETTE_BACK_PATHS, SILHOUETTE_BACK_DETAILS, SILHOUETTE_BACK_HIGHLIGHTS, SILHOUETTE_BACK_SHADOWS, SILHOUETTE_FACES, SILHOUETTE_BOX, SILHOUETTE_DETAILS, SILHOUETTE_HIGHLIGHTS, SILHOUETTE_SHADOWS, PLAYER_DETAILS, PLAYER_HIGHLIGHT, PLAYER_SHADOW } from '@/render/silhouettes'
+import { SILHOUETTE_PATHS, SILHOUETTE_BACK_PATHS, SILHOUETTE_BACK_DETAILS, SILHOUETTE_BACK_HIGHLIGHTS, SILHOUETTE_BACK_SHADOWS, SILHOUETTE_FACES, SILHOUETTE_BOX, SILHOUETTE_DETAILS, SILHOUETTE_HIGHLIGHTS, SILHOUETTE_SHADOWS, PLAYER_DETAILS, PLAYER_HIGHLIGHT, PLAYER_SHADOW, ANCIENT_LOCATIONS, ANCIENT_FIGURES, costumeForLocation } from '@/render/silhouettes'
+import { MOOD_EXPRESSION, faceFor } from '@/render/faces'
+import type { Expression } from '@/render/faces'
 import { seed } from './helpers/server-fixtures'
 
 const cast = seed.story.cast as Cast
@@ -118,7 +120,11 @@ describe('Scene 渲染：种子三幕', () => {
       expect((markup.match(/class="scene__actor-face"/g) ?? []).length).toBe(1)
       const speaker = cast.find((member) => member.id === speakerId)!
       expect(markup).toContain(SILHOUETTE_PATHS[speaker.silhouette])
-      expect(markup).toContain(SILHOUETTE_FACES[speaker.silhouette])
+      // 五官按场景情绪生成：眉鼻嘴一层、眼睛单独一层（眨眼用）
+      const face = faceFor(speaker.silhouette, MOOD_EXPRESSION[act.scene.mood])
+      expect(markup).toContain(face.rest)
+      expect(markup).toContain(face.eyes)
+      expect((markup.match(/class="scene__actor-eyes"/g) ?? []).length).toBe(1)
       for (const other of cast.filter((member) => member.id !== speakerId)) {
         expect(markup).toContain(SILHOUETTE_BACK_PATHS[other.silhouette])
         expect(markup).toContain(SILHOUETTE_BACK_DETAILS[other.silhouette])
@@ -293,7 +299,8 @@ describe('Scene 渲染：地点、调色板与角色覆盖', () => {
       expect(frontMarkup).toContain(SILHOUETTE_PATHS[silhouette])
       expect(frontMarkup).toContain(SILHOUETTE_DETAILS[silhouette])
       expect(frontMarkup).toContain(SILHOUETTE_HIGHLIGHTS[silhouette])
-      expect(frontMarkup).toContain(SILHOUETTE_FACES[silhouette])
+      expect(frontMarkup).toContain(faceFor(silhouette, 'tense').rest)
+      expect(frontMarkup).toContain(faceFor(silhouette, 'tense').eyes)
       // 两名配角：背面主剪影 + 背面线稿 + 背面高光
       for (const other of others) {
         expect(frontMarkup).toContain(SILHOUETTE_BACK_PATHS[other])
@@ -308,7 +315,10 @@ describe('Scene 渲染：地点、调色板与角色覆盖', () => {
       expect(backMarkup).toContain(SILHOUETTE_BACK_PATHS[silhouette])
       expect(backMarkup).toContain(SILHOUETTE_BACK_DETAILS[silhouette])
       expect(backMarkup).toContain(SILHOUETTE_BACK_HIGHLIGHTS[silhouette])
-      expect(backMarkup).not.toContain(SILHOUETTE_FACES[silhouette])
+      expect(backMarkup).not.toContain(faceFor(silhouette, 'tense').rest)
+      expect(backMarkup).not.toContain(faceFor(silhouette, 'tense').eyes)
+      // 眼睛层始终只属于当前说话人
+      expect((backMarkup.match(/class="scene__actor-eyes"/g) ?? []).length).toBe(1)
     }
     expect(SILHOUETTE_BOX.width).toBe(140)
     // 不同剪影路径互不相同
@@ -359,6 +369,97 @@ describe('Scene 渲染：地点、调色板与角色覆盖', () => {
         expect(nodeCount(markup)).toBeLessThan(300)
       }
     }
+  })
+})
+
+describe('服饰与表情（D20）', () => {
+  it('文史地点换古装，其余地点保持时装', () => {
+    expect([...ANCIENT_LOCATIONS].sort()).toEqual(['frontier', 'hall', 'lake', 'pavilion'])
+    for (const location of LOCATIONS) {
+      const ancient = (ANCIENT_LOCATIONS as readonly string[]).includes(location)
+      expect(costumeForLocation(location)).toBe(ancient ? 'ancient' : 'modern')
+      const spec: SceneSpec = {
+        theme: 'theatre',
+        palette: 'warm',
+        location,
+        time: 'dusk',
+        props: [],
+        mood: 'calm',
+        focus: '服饰检查',
+      }
+      const markup = renderScene(spec, { speakerId: 'zhouye', variantSeed: 3 })
+      expect(markup).toContain(`data-costume="${ancient ? 'ancient' : 'modern'}"`)
+      const lead = (cast as Cast).find((member) => member.id === 'zhouye')!
+      if (ancient) {
+        expect(markup).toContain(ANCIENT_FIGURES[lead.silhouette].front.path)
+        expect(markup).toContain(ANCIENT_FIGURES[lead.silhouette].front.accent)
+      } else {
+        expect(markup).toContain(SILHOUETTE_PATHS[lead.silhouette])
+      }
+    }
+  })
+
+  it('5 套古装剪影正背面齐全、互不相同，且都有点睛层', () => {
+    for (const silhouette of SILHOUETTES) {
+      const { front, back } = ANCIENT_FIGURES[silhouette]
+      expect(front.path.startsWith('M')).toBe(true)
+      expect(front.path.length).toBeGreaterThan(200)
+      expect(front.path).not.toBe(back.path)
+      expect(front.details).not.toBe(back.details)
+      expect(front.accent.length).toBeGreaterThan(10)
+      expect(back.accent.length).toBeGreaterThan(10)
+      expect(front.highlights.endsWith('Z')).toBe(true)
+      expect(front.shadows.endsWith('Z')).toBe(true)
+      // 古装与时装的主剪影不同
+      expect(front.path).not.toBe(SILHOUETTE_PATHS[silhouette])
+    }
+    expect(new Set(SILHOUETTES.map((key) => ANCIENT_FIGURES[key].front.path)).size).toBe(SILHOUETTES.length)
+    expect(new Set(SILHOUETTES.map((key) => ANCIENT_FIGURES[key].back.path)).size).toBe(SILHOUETTES.length)
+  })
+
+  it('五种情绪各有表情：眉眼嘴随情绪变化，平静表情等于常量', () => {
+    const expressions: Expression[] = ['neutral', 'tense', 'warm', 'eerie', 'hopeful']
+    for (const silhouette of SILHOUETTES) {
+      const neutral = faceFor(silhouette, 'neutral')
+      expect(neutral.rest + neutral.eyes).toBe(SILHOUETTE_FACES[silhouette])
+      const set = new Set(expressions.map((expression) => faceFor(silhouette, expression).rest))
+      // 至少四种情绪的五官互不相同
+      expect(set.size).toBeGreaterThanOrEqual(4)
+      for (const expression of expressions) {
+        const face = faceFor(silhouette, expression)
+        expect(face.rest.startsWith('M')).toBe(true)
+        expect(face.eyes.startsWith('M')).toBe(true)
+        expect(faceFor(silhouette, expression)).toEqual(face)
+      }
+    }
+  })
+
+  it('场景情绪决定说话人的表情，室内地点夜里压暗布景', () => {
+    for (const mood of MOODS) {
+      const spec: SceneSpec = {
+        theme: 'theatre',
+        palette: 'cold',
+        location: 'dorm',
+        time: 'night',
+        props: [],
+        mood,
+        focus: '表情检查',
+      }
+      const markup = renderScene(spec, { speakerId: 'zhouye', variantSeed: 9 })
+      const lead = (cast as Cast).find((member) => member.id === 'zhouye')!
+      expect(markup).toContain(faceFor(lead.silhouette, MOOD_EXPRESSION[mood]).rest)
+      expect(markup).toContain('class="scene__dim"')
+    }
+    const outdoor: SceneSpec = {
+      theme: 'theatre',
+      palette: 'cold',
+      location: 'rooftop',
+      time: 'night',
+      props: [],
+      mood: 'calm',
+      focus: '天台',
+    }
+    expect(renderScene(outdoor, { speakerId: 'zhouye', variantSeed: 9 })).not.toContain('class="scene__dim"')
   })
 })
 

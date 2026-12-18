@@ -91,6 +91,12 @@
   - CharacterLayer 叠绘顺序：主剪影（纵向渐变）→ 暗面（墨色低透明）→ 高光 → 线稿 → 五官；脚下柔焦投影 + 说话人轮廓光；主角背影 `PLAYER_PATH` + `PLAYER_SHADOW` / `PLAYER_HIGHLIGHT` / `PLAYER_DETAILS`。
 - D11 场景层升级：天空加地平线光晕（`skyglow-*`）与第三层薄云；`BackdropLayer` 加地面光池与大气雾（`haze-*`）；`LightLayer` 加环境光（`scene__ambient`）与双主光锥（screen 混合）；`scene.css` 加镜头光晕伪元素、星点闪烁、云动效、道具投影；14 个地点预设全部重绘（墙裙、砖缝、灯晕、玻璃反光、透视光斑），道具符号线条约 ×0.62 并加投影；5 套调色板低饱和重调，`SceneTheme` 新增 `glassDeep` / `haze` / `floorLight`。
   - 主角背影保持原样：`PLAYER_PATH` + `PLAYER_HIGHLIGHTS` + `PLAYER_DETAILS`（衣领、脊线、肩褶）。
+- D20 服饰与表情：
+  - **古装**（`silhouettes-ancient.ts`）：文史地点 `pavilion / lake / frontier / hall` 的角色换古装，由 `costumeForLocation()` 按地点推导（生成剧目的地点枚举不含这四个）。5 套体型各一套：tall 文士（束发小冠、交领广袖长袍）、sharp 官员（幞头、圆领袍、革带、卷轴）、soft 老者（幅巾、长须、交领长袍）、small 少年（总角、短褐、绑腿）、sturdy 武士（抹额高髻、披膊铠甲、护心镜、战裙、披风）。每套同样分正面 / 背面；腰带、披帛、护心镜等点睛部位走独立的 `accent` 层，用调色板的 `propAccent` 着色。结局卡与海报的 `CastRow` 按结局场景地点用同一套服饰。
+  - **表情**（`faces.ts`）：五官由「锚点 + 情绪微调」生成，`MOOD_EXPRESSION` 把场景情绪映射到 `neutral / tense / warm / eerie / hopeful`，眉、眼、嘴各自位移或变形；眼睛单独一层 `scene__actor-eyes`，4.6s 一次眨眼（相位随角色错开，减少动效时关闭）。`SILHOUETTE_FACES` 保留为平静表情的合并常量。
+  - **角色衬底**：`CharacterLayer` 在每位角色身后铺一层径向渐变的暗场（说话人 0.32、配角 0.6），把半透明的配角从繁复背景里托出来。
+  - **室内压暗**：室内地点（`classroom / corridor / stairwell / dorm / studio / library / hall`）按时间整体压暗布景（day 0 / dawn 0.1 / dusk 0.2 / rain 0.24 / night 0.36），只留灯光、道具与人物；室外地点恒为 0。
+  - **叙述站位**：先定主角背影，再让配角避开主角头顶上方的一列（`PLAYER_HEADROOM`），避免前后叠在一起。
 - 朝向选择：`CharacterLayer` 按 `actor.speaker` 决定——说话人用正面三层 + `.scene__actor-face`（全场景恰好一条），其余角色用背面三层；角色 `<g>` 输出 `data-facing="front" | "back"` 供测试与样式使用。叙述 / 内心时没有说话人，三名角色全部画背面（无 face 节点），主角背影位于前景。结局卡 / 海报的 `CastRow` 同样使用正面 + 五官版。
 - 颜色取角色 `color`，纸片填充 + 2px 深色描边 + 轻投影；线稿细节 `opacity .52`，五官 `opacity .78`。
 - 站位：

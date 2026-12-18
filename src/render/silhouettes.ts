@@ -1,4 +1,7 @@
-import type { Silhouette } from '@shared/schema'
+import type { Location, Silhouette } from '@shared/schema'
+import { ANCIENT_FIGURES } from './silhouettes-ancient'
+import { faceFor } from './faces'
+import type { FigureLayers, FigureSet } from './silhouettes-ancient'
 
 /**
  * 5 套角色纸雕剪影，坐标系 140×300（脚底在 y=300，中线 x=70）。
@@ -229,13 +232,16 @@ export const SILHOUETTE_DETAILS: Record<Silhouette, string> = {
 /* 正面五官                                                             */
 /* ------------------------------------------------------------------ */
 
-/** 正面五官：单条 path，圆头描边绘制（眉、眼、鼻、嘴）。只在说话人（正面）上绘制。 */
+/**
+ * 正面五官（平静表情）：单条 path，圆头描边绘制（眉、眼、鼻、嘴）。只在说话人（正面）上绘制。
+ * 运行时按情绪取 faceFor() 的两条路径（眼睛单独一层便于眨眼）；这里保留合并后的常量供结局卡、海报与测试使用。
+ */
 export const SILHOUETTE_FACES: Record<Silhouette, string> = {
-  tall: 'M60 24.5Q63 23 66.5 24M73.5 24Q77 23 80 24.5M61.5 29.5Q64 28.4 66.5 29.5M73.5 29.5Q76 28.4 78.5 29.5M64 29.8h.01M76 29.8h.01M70 30L69.4 35.2H70.6M66.5 39.2Q70 40.8 73.5 39.2',
-  sharp: 'M61 24L67 23M73 23L79 24M62 30L66 30.5M74 30.5L78 30M64 30.8h.01M76 30.8h.01M70 30L69.4 35.5H70.6M66 39.5Q70 38.5 74 39.5',
-  soft: 'M60 31Q63 29 66 30.5M74 30.5Q77 29 80 31M61 35.5Q63.5 37 66 35.5M74 35.5Q76.5 37 79 35.5M70 35L69.4 40.5H70.6M64 44.5Q70 48 76 44.5',
-  small: 'M62.5 40.5Q65 39.5 67.5 40.5M72.5 40.5Q75 39.5 77.5 40.5M63.5 45Q65.8 46.3 68 45M72 45Q74.2 46.3 76.5 45M70 44.5L69.5 49H70.5M66 53Q70 54.8 74 53',
-  sturdy: 'M60 25Q64 23 67.5 24.5M72.5 24.5Q76 23 80 25M62.5 30.5Q65 29.5 67.5 30.5M72.5 30.5Q75 29.5 77.5 30.5M70 30L69.4 35.5H70.8M65 40.5Q70 41.5 75 40.5',
+  tall: faceFor('tall').rest + faceFor('tall').eyes,
+  sharp: faceFor('sharp').rest + faceFor('sharp').eyes,
+  soft: faceFor('soft').rest + faceFor('soft').eyes,
+  small: faceFor('small').rest + faceFor('small').eyes,
+  sturdy: faceFor('sturdy').rest + faceFor('sturdy').eyes,
 }
 
 /* ------------------------------------------------------------------ */
@@ -411,3 +417,53 @@ export const PLAYER_SHADOW =
 
 export const SILHOUETTE_BOX = { width: 140, height: 300 } as const
 export const PLAYER_BOX = { width: 200, height: 260 } as const
+
+/* ------------------------------------------------------------------ */
+/* 服饰：时装 / 古装                                                   */
+/* ------------------------------------------------------------------ */
+
+export { ANCIENT_FIGURES }
+export type { FigureLayers, FigureSet }
+
+/** 服饰版本：时装（默认）与古装（文史场景）。 */
+export type Costume = 'modern' | 'ancient'
+
+/** 文史场景：角色换古装（生成剧目的地点枚举里没有这四个，不会误伤现代戏）。 */
+export const ANCIENT_LOCATIONS: readonly Location[] = ['pavilion', 'lake', 'frontier', 'hall']
+
+export function costumeForLocation(location: Location): Costume {
+  return (ANCIENT_LOCATIONS as readonly string[]).includes(location) ? 'ancient' : 'modern'
+}
+
+const MODERN_FIGURES: Record<Silhouette, FigureSet> = {
+  tall: {
+    front: { path: SILHOUETTE_PATHS.tall, shadows: SILHOUETTE_SHADOWS.tall, highlights: SILHOUETTE_HIGHLIGHTS.tall, details: SILHOUETTE_DETAILS.tall, accent: '' },
+    back: { path: SILHOUETTE_BACK_PATHS.tall, shadows: SILHOUETTE_BACK_SHADOWS.tall, highlights: SILHOUETTE_BACK_HIGHLIGHTS.tall, details: SILHOUETTE_BACK_DETAILS.tall, accent: '' },
+  },
+  sharp: {
+    front: { path: SILHOUETTE_PATHS.sharp, shadows: SILHOUETTE_SHADOWS.sharp, highlights: SILHOUETTE_HIGHLIGHTS.sharp, details: SILHOUETTE_DETAILS.sharp, accent: '' },
+    back: { path: SILHOUETTE_BACK_PATHS.sharp, shadows: SILHOUETTE_BACK_SHADOWS.sharp, highlights: SILHOUETTE_BACK_HIGHLIGHTS.sharp, details: SILHOUETTE_BACK_DETAILS.sharp, accent: '' },
+  },
+  soft: {
+    front: { path: SILHOUETTE_PATHS.soft, shadows: SILHOUETTE_SHADOWS.soft, highlights: SILHOUETTE_HIGHLIGHTS.soft, details: SILHOUETTE_DETAILS.soft, accent: '' },
+    back: { path: SILHOUETTE_BACK_PATHS.soft, shadows: SILHOUETTE_BACK_SHADOWS.soft, highlights: SILHOUETTE_BACK_HIGHLIGHTS.soft, details: SILHOUETTE_BACK_DETAILS.soft, accent: '' },
+  },
+  small: {
+    front: { path: SILHOUETTE_PATHS.small, shadows: SILHOUETTE_SHADOWS.small, highlights: SILHOUETTE_HIGHLIGHTS.small, details: SILHOUETTE_DETAILS.small, accent: '' },
+    back: { path: SILHOUETTE_BACK_PATHS.small, shadows: SILHOUETTE_BACK_SHADOWS.small, highlights: SILHOUETTE_BACK_HIGHLIGHTS.small, details: SILHOUETTE_BACK_DETAILS.small, accent: '' },
+  },
+  sturdy: {
+    front: { path: SILHOUETTE_PATHS.sturdy, shadows: SILHOUETTE_SHADOWS.sturdy, highlights: SILHOUETTE_HIGHLIGHTS.sturdy, details: SILHOUETTE_DETAILS.sturdy, accent: '' },
+    back: { path: SILHOUETTE_BACK_PATHS.sturdy, shadows: SILHOUETTE_BACK_SHADOWS.sturdy, highlights: SILHOUETTE_BACK_HIGHLIGHTS.sturdy, details: SILHOUETTE_BACK_DETAILS.sturdy, accent: '' },
+  },
+}
+
+const FIGURES: Record<Costume, Record<Silhouette, FigureSet>> = {
+  modern: MODERN_FIGURES,
+  ancient: ANCIENT_FIGURES,
+}
+
+/** 取某套服饰、某个体型、正面或背面的四层路径（主剪影 / 暗面 / 高光 / 线稿 + 点睛层）。 */
+export function figureFor(costume: Costume, silhouette: Silhouette, facing: 'front' | 'back'): FigureLayers {
+  return FIGURES[costume][silhouette][facing]
+}

@@ -272,3 +272,13 @@
 ### D19 补充：附带种子区文案同步（2026-12-18）
 
 - 修正五部经典种子区遗留的旧说明「课堂实例由完整版实时生成；以下五部预置剧目作为附带兜底」——改为「主展示的三部课堂剧本之外，五部经典预置剧目作为附带兜底；八部剧目共用同一套数值骨架…课堂剧本可回上方『课堂剧场』直接开演」，kicker / 标题同步为「五部经典内置种子」「五部经典预置剧目，零网络也能开演」，避免与 D19 三部可离线课堂剧本矛盾。
+
+## D20 服饰、表情与可读性（2026-12-18，续）
+
+- **古装系统**（`src/render/silhouettes-ancient.ts` + `silhouettes.ts`）：文史地点 `pavilion / lake / frontier / hall` 由 `costumeForLocation()` 推导 `data-costume="ancient"`，5 套体型各一套正 / 背面古装（tall 文士小冠广袖、sharp 官员幞头圆领革带、soft 老者幅巾长须、small 少年总角短褐、sturdy 武士抹额披膊铠甲 + 披风），点睛部位走独立 `accent` 层取调色板 `propAccent`；`CastRow` 结局卡 / 海报按场景地点复用。
+- **表情系统**（`src/render/faces.ts`）：`MOOD_EXPRESSION` 映射 `calm / tense / warm / eerie / hopeful` → `neutral / tense / warm / eerie / hopeful`，`expressionFace()` 在锚点上微调眉、眼、嘴；眼睛独立 `scene__actor-eyes` 层 4.6s 眨眼（相位错开，reduced-motion 关闭）；`SILHOUETTE_FACES` 保留为平静常量。
+- **场景氛围**：`palette.ts` 新增 `dim`（室内地点按时间压暗：day 0 / dawn .1 / dusk .2 / rain .24 / night .36，室外 0），`BackdropLayer` 叠 `scene__dim` 矩形；`CharacterLayer` 在角色身后铺径向暗场（说话人 .32、配角 .6）；`layout.ts` 叙述时先定主角，配角避开 `PLAYER_HEADROOM = 170` 的主角头顶列。
+- **可读性与触控**：`global.css` D20 段——舞台 HUD `dt` 最小 11px、导演开关最小 40px；`@media (pointer: coarse)` 下首页导航 / 标签页 / 分幕与实例切换 / 胶囊 / 继续条 / 示例 chip 点击区 ≥ 44px。
+- **构建分包**：`vite.config.ts` `manualChunks` 将 `react`（react + react-dom + zustand）与 `export`（html-to-image）拆为独立缓存块；首屏仍为 3 个 JS 块合计 raw 558.60 kB / gzip 173.86 kB（预算 300 kB）、CSS gzip 27.23 kB、`DirectorOverlay` 3.72 kB、index.html 0.93 kB。
+- **开发工具**：`dev/gallery.html` + `dev/gallery.tsx`（仅开发用 Vite 页面）集中预览现代 / 古装剪影正背面、五种情绪表情、20 个道具、14 个地点与 5×5 调色 × 时间矩阵。
+- **截图刷新**：D20 古装上线后重拍 `01-home.png`（1600×2286）、`07-classroom.png`（1600×969）、`08-classroom-stage.png`（1600×1000，《岳阳楼记》古装实机）并同步 `public/submission/`。
