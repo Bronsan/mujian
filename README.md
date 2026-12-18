@@ -172,7 +172,7 @@ mujian/
 
 ## 测试与质量
 
-- `pnpm verify` 全绿：**33 个测试文件 / 390 项测试**；`pnpm build` 产出 `dist/assets/index-*.js` 首屏 gzip **168.60 kB**（预算 300 kB），首屏 CSS gzip 27.10 kB，`DirectorOverlay-*.js` 为独立懒加载 chunk（gzip 3.68 kB），五部种子 + 三部课堂实例全部打包。
+- `pnpm verify` 全绿：**33 个测试文件 / 390 项测试**；`pnpm build` 产出 `dist/assets/index-*.js` 首屏 gzip **168.62 kB**（预算 300 kB），首屏 CSS gzip 27.10 kB，`DirectorOverlay-*.js` 为独立懒加载 chunk（gzip 3.68 kB），五部种子 + 三部课堂实例全部打包。
 - 测试覆盖：状态 / 门控 / 结局判定、`simulatePaths` 穷举（17 条路径、四结局 3 / 4 / 3 / 7）、zod 校验与修复、SSE 解析、真实 HTTP/SSE 四条路径 E2E、慢网限速、幕间断网降级、刷新恢复、导演视图、两套皮肤、375px 移动端断点渲染、五部种子校验、角色正 / 背面剪影与 `data-facing`、剪影正 / 背面暗面与高光、场景节点数 < 300（实测 210–258）、海报导出逻辑、静态演示模式（`VITE_STATIC_DEMO=1` 直接切种子）等。
 - 浏览器验收（D10，Edge headless + 本地假 LLM + 真实 Hono 托管 `dist/`）：从首页开演一路玩到《把话说出口》结局并真实点击「保存海报」导出 1080×1440 PNG；《零点协议》《加时赛》第一幕对白逐拍校验「说话人 1 个正面 + 配角 2 个背面 + 仅 1 个五官路径」；全程控制台 0 error / 0 exception。
 - 安全与依赖：`pnpm audit --prod` 0 漏洞（`zod 4.6.7`、`@hono/node-server 2.1.13`）；所有响应带 `nosniff` / `no-referrer` / `X-Frame-Options: DENY` / `Permissions-Policy` / 同源 `Content-Security-Policy`（HTTPS 时 HSTS）；生产构建下首页、种子流程与「保存海报」实测控制台 0 error。

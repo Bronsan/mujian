@@ -39,7 +39,7 @@
 - **自动化测试**：Vitest 共 33 个测试文件 / 390 项，覆盖状态与门控、结局判定、`simulatePaths` 穷举（每部剧目 17 条合法路径、四结局 3 / 4 / 3 / 7）、zod 校验与修复、SSE 解析、真实 HTTP/SSE E2E、慢网心跳、幕间断网降级、刷新恢复、导演视图、两套皮肤、375px 渲染、8 部预置剧目校验（五部种子 + 三部课堂实例）、静态演示命中课堂剧本、角色正 / 背面与 `data-facing`、14 个地点预设、5 × 5 极端调色组合、剪影暗面、海报导出、静态演示模式等。
 - **本地假 LLM + 真实 Hono E2E**：`tests/helpers/e2e-harness.ts` 启动假 OpenAI 服务与真实 Hono 应用（不 mock 网络层），四条典型路径（坦白 / 余温 / 崩解 / 未寄出的信）各自验证 7 次上游调用、终值、`validateStory` 通过。
 - **渲染回归**：五部种子 + 三部课堂实例逐幕渲染（对白 1 正 2 背 1 五官 / 叙述 3 背 0 五官）、SVG 节点数 < 300（实测 210–258，课堂实例同样满足）、无 `NaN|undefined|Infinity`。
-- **体积与健康门禁**：`pnpm verify` = typecheck → test → build → check:bundle；首屏 JS gzip 168.60 kB（预算 300 kB）、首屏 CSS gzip 27.10 kB、导演视图独立懒加载 3.68 kB；`pnpm smoke` 7 项只读健康检查（`/api/health`、`/api/config` 不泄露、首页、静态资源、SPA 回退、API 404、五端空体 400）。
+- **体积与健康门禁**：`pnpm verify` = typecheck → test → build → check:bundle；首屏 JS gzip 168.62 kB（预算 300 kB）、首屏 CSS gzip 27.10 kB、导演视图独立懒加载 3.68 kB；`pnpm smoke` 7 项只读健康检查（`/api/health`、`/api/config` 不泄露、首页、静态资源、SPA 回退、API 404、五端空体 400）。
 - **AI 辅助流程**：测试与夹具由 AI 在明确验收标准下生成，作者用 `pnpm verify` 与浏览器走查复核；发现的问题反向补成修复与断言（如 `useSeedFallback` 提示缺失、海报日期、门控印章遮字等）；完整的 AI 协同 Prompt 快照见 `docs/18-ai-collaboration.md`。
 
 ## （4）项目中涉及的关键技术

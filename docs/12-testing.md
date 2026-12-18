@@ -286,5 +286,9 @@
 - 场景：`shared/schema.ts` `LOCATIONS` 10→14（`pavilion` / `lake` / `frontier` / `hall`），新增 `Pavilion.tsx` / `Lake.tsx` / `Frontier.tsx` / `Hall.tsx` 并注册；渲染测试「14 个地点各有专门预设」节点数 < 300。
 - 匹配与入口：`seed.ts` `BUILTIN_SEED_IDS`（5）/ `CLASSROOM_SEED_IDS`（3）/ `SEED_IDS`（8）/ `CLASSROOM_LIBRARY`；`SEED_LIBRARY` 保持五部经典种子；`PREMISE_HINTS` 课堂优先；`params.ts` 增 `yueyang|mulan|shizuo`；`COPY.home.staticNote` 注明含三部课堂实例；`HomeView` 数字带地点 10→14、feature 文案 14 地点。
 - 首页展示：`ClassroomShowcase.tsx` 真实 `Scene` 舞台（16:9）+ 三幕切换 + 课例选择 + 前提 / 角色 / 四结局 + 「直接开演《…》→」+「用这句实时生成」；CSS D19 段（成片窗口 chrome、侧栏、选择卡、四结局胶囊、≤1040 / ≤640 响应式、newspaper 活动态）。
-- 测试：`seed-paths.test.ts` 扩为 8 个 `SEED_IDS` 逐部校验与路径分布（+6 项）、`static-demo.test.ts` 新增课堂实例静态命中（+1 项）、`params-trace.test.ts` 增课堂别名、`render-scene.test.tsx` 14 地点；`pnpm verify` 33 文件 / 390 项通过；首屏 JS gzip 168.60 kB（raw 545.27 kB，预算 300 kB）、CSS gzip 27.10 kB（raw 165.61 kB）、DirectorOverlay 12.81 kB / gzip 3.68 kB、index.html 0.78 kB。
+- 测试：`seed-paths.test.ts` 扩为 8 个 `SEED_IDS` 逐部校验与路径分布（+6 项）、`static-demo.test.ts` 新增课堂实例静态命中（+1 项）、`params-trace.test.ts` 增课堂别名、`render-scene.test.tsx` 14 地点；`pnpm verify` 33 文件 / 390 项通过；首屏 JS gzip 168.62 kB（raw 545.31 kB，预算 300 kB）、CSS gzip 27.10 kB（raw 165.61 kB）、DirectorOverlay 12.81 kB / gzip 3.68 kB、index.html 0.78 kB。
 - 浏览器验收（Vite dev）：1440×1000 / 1600×1000 无横向溢出；移动端 390×844 `scrollWidth = innerWidth = 390`；newspaper 活动态使用 `#9e3325`；点击课例 2 / 幕 3 舞台与字幕切换正确；`?demo=1&seed=yueyang` 进入《岳阳楼记》第一幕 `data-preset="pavilion"`、3 名角色与 8 拍对白；重拍 `01-home.png`（1600×2286）、`07-classroom.png`（1600×969），新增 `08-classroom-stage.png`（1600×1000）并同步 `public/submission/`。
+
+### 11.16 D19 补充：附种子区文案修正（2026-12-18）
+
+- 用户截图指出首页附带种子区仍写着「课堂实例由完整版实时生成」；已改为五部经典种子作为附带兜底、八部剧目共用数值骨架，并引导回课堂剧场直接开演；kicker / 标题同步为「五部经典内置种子」「五部经典预置剧目，零网络也能开演」。
