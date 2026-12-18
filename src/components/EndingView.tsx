@@ -12,6 +12,7 @@ import { COPY } from '@/lib/copy'
 import { downloadDataUrl, nextPaint, posterFileName, renderPosterPng } from '@/lib/poster'
 import { hashString } from '@/lib/hash'
 import { addToCollection } from '@/lib/collection'
+import { buildShareText, copyText } from '@/lib/share'
 
 /**
  * 预置剧目《夜半琴声》的专属全息结局卡。
@@ -71,6 +72,11 @@ export function EndingView() {
 
   const holo = HOLO_KITS[story.id]
   const showResourceNote = story.brief.genre === '校园心理' || Boolean(story.brief.contentNote)
+
+  const handleShare = async (): Promise<void> => {
+    const ok = await copyText(buildShareText(story.brief.title, ending.title, ending.quote))
+    notify(ok ? COPY.ending.shareCopied : COPY.ending.shareFailed)
+  }
 
   const handleSavePoster = async (): Promise<void> => {
     if (exporting) return
@@ -155,6 +161,15 @@ export function EndingView() {
               }}
             >
               {exporting ? COPY.ending.savingPoster : COPY.ending.savePoster}
+            </button>
+            <button
+              type="button"
+              className="btn btn--secondary ending__share"
+              onClick={() => {
+                void handleShare()
+              }}
+            >
+              {COPY.ending.share}
             </button>
             <button type="button" className="btn btn--secondary" onClick={restart}>
               {COPY.ending.replay}

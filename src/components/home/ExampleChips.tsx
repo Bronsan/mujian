@@ -6,9 +6,13 @@ interface ExampleChipsProps {
   selected: string
 }
 
-const BATCHES: readonly (readonly string[])[] = [COPY.examples, COPY.examplePool]
+const BATCHES: readonly (readonly string[])[] = [
+  COPY.examples,
+  COPY.examplePool,
+  COPY.classroomExamples.map((lesson) => lesson.premise),
+]
 
-/** 示例前提：默认展示三句；「换一批灵感」在两组示例间轮换（更多题材可测）。 */
+/** 示例前提：默认展示三句；「换一批灵感」在三组示例（综合 / 更多灵感 / 语文课堂）间轮换。 */
 export function ExampleChips({ onPick, selected }: ExampleChipsProps) {
   const [batch, setBatch] = useState(0)
   const list = BATCHES[batch % BATCHES.length]

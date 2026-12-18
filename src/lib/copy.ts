@@ -38,6 +38,25 @@ export const COPY = {
     '零点前七分钟，主控室收到一条最高权限指令——签发人是我三年前亲手除名的搭档。',
     '总决赛决胜局开始前，官方通知我们：队里有人收了钱，要输掉这一局。',
     '毕业典礼前一晚，我在礼堂后台捡到一封没寄出的信。',
+    '今天晚自习后，我在操场边坐了很久，想把没对妈妈说完的那句话写下来。',
+  ],
+  // 语文 / 编剧课堂情景化教学示例（首页课堂剧场 & 换一批灵感第三组）
+  classroomExamples: [
+    {
+      title: '《岳阳楼记》',
+      civic: '家国情怀 · 先忧后乐',
+      premise: '《岳阳楼记》先天下之忧而忧，后天下之乐而乐——把范仲淹的洞庭湖之夜排成一出三幕幕布剧。',
+    },
+    {
+      title: '《木兰诗》',
+      civic: '责任担当 · 家国',
+      premise: '《木兰诗》可汗大点兵，木兰替父从军——把这首北朝民歌排成一出三幕幕布剧。',
+    },
+    {
+      title: '《论语·侍坐》',
+      civic: '理想与表达 · 文化自信',
+      premise: '《论语·侍坐》孔子问志，四个弟子各言其志——把这段对话排成一出三幕幕布剧。',
+    },
   ],
   rehearsal: {
     kicker: '幕间 · 后台',
@@ -95,6 +114,7 @@ export const COPY = {
     retry: '重试',
     useSeed: '用预置剧目继续',
     waitingLine: '等待落笔…',
+    phases: ['布景中', '对词中', '走位中'],
   },
   ending: {
     pending: '落幕中…',
@@ -110,6 +130,9 @@ export const COPY = {
     trendStart: '起',
     trendAria: (trust: number, pressure: number, truth: number) =>
       `状态折线：信任 ${trust}，压力 ${pressure}，真相 ${truth}`,
+    share: '复制分享文案',
+    shareCopied: '分享文案已复制，去发给朋友或贴进班级群吧',
+    shareFailed: '复制失败，请先保存海报再手动分享',
     noEnding: '还没有抵达任何结局。',
   },
   settings: {

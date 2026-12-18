@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useStoryStore } from '@/store/useStoryStore'
 import { ACT_CN, COPY } from '@/lib/copy'
 import { buildTraceLines } from '@/lib/trace'
@@ -14,6 +15,16 @@ export function InterludeView() {
   const actCn = ACT_CN[actIndex - 1]
   const lines = buildTraceLines(interlude?.draft ?? '')
   const lastLine = lines.reduce((acc, line, index) => (line ? index : acc), -1)
+  const [phaseIndex, setPhaseIndex] = useState(0)
+
+  // 拟剧场化的分阶段提示：布景中 → 对词中 → 走位中（让等待期也有节奏与状态）
+  useEffect(() => {
+    if (failed) return
+    const timer = window.setInterval(() => {
+      setPhaseIndex((index) => (index + 1) % COPY.interlude.phases.length)
+    }, 1600)
+    return () => window.clearInterval(timer)
+  }, [failed])
 
   return (
     <section className={`interlude${failed ? ' interlude--error' : ''}`} aria-label="幕间">
@@ -37,6 +48,17 @@ export function InterludeView() {
       ) : (
         <div className="interlude__stage" role="status" aria-live="polite">
           <h2 className="interlude__title">{COPY.interlude.title(actCn)}</h2>
+          <ol className="interlude__phases" aria-hidden="true">
+            {COPY.interlude.phases.map((phase, index) => (
+              <li
+                key={phase}
+                className={index === phaseIndex ? 'is-on' : index < phaseIndex ? 'is-done' : undefined}
+              >
+                <i />
+                {phase}
+              </li>
+            ))}
+          </ol>
           <div className="interlude__trace" aria-hidden="true">
             {lines.map((line, index) => (
               <span className="interlude__trace-line" key={index}>

@@ -38,7 +38,7 @@ const FEATURES = [
   {
     no: '03',
     title: '纸剧场实时布景',
-    body: '模型只输出 SceneSpec；天空、地点、道具、灯光、角色、特效与外框七层 SVG 确定性渲染。10 个地点、5 套调色、5 个时间与 5 种氛围，不发一次生图请求。',
+    body: '模型只输出 SceneSpec；天空、地点、道具、灯光、角色、特效与外框七层 SVG 确定性渲染。10 个地点、5 套调色、5 个时间与 5 种氛围，不发一次生图请求——语文课堂也能把《岳阳楼记》排成一出戏。',
   },
 ] as const
 
@@ -82,15 +82,28 @@ export function HomeView() {
     setCollection(summarizeCollection(readCollection()))
   }, [])
 
-  // 「开始写一句前提」：平滑滚到工作台并把焦点交给输入框（减少一步点击）
+  // 平滑滚到工作台并把焦点交给输入框（减少一步点击）
+  const scrollToComposer = useCallback(() => {
+    const input = document.getElementById('premise-input')
+    if (input instanceof HTMLElement) input.focus({ preventScroll: true })
+    document.getElementById('write')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+  }, [reduced])
+
   const focusComposer = useCallback(
     (event: ReactMouseEvent<HTMLAnchorElement>) => {
       event.preventDefault()
-      const input = document.getElementById('premise-input')
-      if (input instanceof HTMLElement) input.focus({ preventScroll: true })
-      document.getElementById('write')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+      scrollToComposer()
     },
-    [reduced],
+    [scrollToComposer],
+  )
+
+  // 点击课堂课例：把课文前提填入工作台并滚过去（完整版会现场生成三幕幕布剧）
+  const applyLesson = useCallback(
+    (text: string) => {
+      setPremise(text)
+      scrollToComposer()
+    },
+    [scrollToComposer, setPremise],
   )
 
   // 顶栏滚动时变为半透明毛玻璃 + 细线；向下滚动隐藏、向上滚动回来（Winc 的 sticky bar）
@@ -202,7 +215,7 @@ export function HomeView() {
             <a href="#write" onClick={focusComposer}>
               开始创作
             </a>
-            <a href="#features">为什么是幕间</a>
+            <a href="#classroom">课堂剧场</a>
             <a href="#seeds">五部剧目</a>
             <a href="https://github.com/Bronsan/mujian" target="_blank" rel="noopener noreferrer">
               GitHub
@@ -217,7 +230,7 @@ export function HomeView() {
 
       <section className="home__hero">
         <div className="home__wrap">
-          <p className="home__kicker">AI 互动叙事剧场 · VIBE CODING · 2026</p>
+          <p className="home__kicker">语文课堂 · 编剧课堂 · AI 情景化教学剧场</p>
           <h1 className="home__headline">
             <span className="home__headline-mask">
               <span className="home__headline-line">一句话，</span>
@@ -227,15 +240,15 @@ export function HomeView() {
             </span>
           </h1>
           <p className="home__lede">
-            把模型变成一个小剧组：读本、选角、分幕、写戏。你每做一个选择，下一幕就按此前的选择与状态现场生成；舞台用分层 SVG
-            纸剧场实时布景，落幕带走一张 1080×1440 的结局海报。
+            把一句古诗文、一段课文，或一条自己的日记笔记，交给一个小剧组：读本、选角、分幕、写戏。你每做一个选择，下一幕就按此前的选择与状态现场生成；舞台用分层 SVG
+            纸剧场实时布景，落幕带走一张 1080×1440 的结局海报——中小学语文与编剧课堂的情景化教学互动教具。
           </p>
           <div className="home__hero-actions">
             <a className="home__pill home__pill--ink" href="#write" onClick={focusComposer}>
               开始写一句前提
             </a>
-            <a className="home__pill home__pill--line" href="?demo=1&seed=zero">
-              先看《零点协议》
+            <a className="home__pill home__pill--line" href="#classroom">
+              看语文课堂示例
             </a>
           </div>
         </div>
@@ -361,6 +374,44 @@ export function HomeView() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      <section className="home__classroom" id="classroom">
+        <div className="home__wrap">
+          <div className="home__sec-head" data-reveal="true">
+            <p className="home__kicker">CLASSROOM · 语文课堂的情景化教学</p>
+            <h2 className="home__h2">把课文排成一出戏，让思政落进选择里</h2>
+            <p className="home__aside">
+              给中小学语文与编剧课堂的互动教具：输入一句古诗文、一段课文或一个主题，现场生成三幕幕布剧；学生在门控选项里做价值判断，教师用导演视图讲解结构、角色与因果，最后把结局海报带回课堂。
+              <span className="home__collection">课程思政 · 家国情怀 / 责任担当 / 文化自信 / 诚信友善</span>
+            </p>
+          </div>
+          <div className="home__lesson-grid">
+            {COPY.classroomExamples.map((lesson, index) => (
+              <button
+                key={lesson.title}
+                type="button"
+                className="home__lesson"
+                data-reveal="true"
+                style={{ '--reveal-delay': `${index * 80}ms` } as CSSProperties}
+                onClick={() => applyLesson(lesson.premise)}
+              >
+                <span className="home__lesson-top">
+                  <span className="home__lesson-no">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="home__lesson-civic">{lesson.civic}</span>
+                </span>
+                <span className="home__lesson-title">{lesson.title}</span>
+                <span className="home__lesson-text">{lesson.premise}</span>
+                <span className="home__lesson-go" aria-hidden="true">
+                  用这句开演 →
+                </span>
+              </button>
+            ))}
+          </div>
+          <p className="home__lesson-note">
+            点击课例会填入前提并回到工作台：完整版会现场生成三幕剧本；静态演示版会选用最贴近的内置剧目。也可以输入一条自己的日记或笔记，把日常改编成以你为主角的三幕短剧。
+          </p>
         </div>
       </section>
 

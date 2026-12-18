@@ -8978,3 +8978,221 @@ body {
     font-size: 9px;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* D17：语文课堂 / 编剧课堂情景化教学指向 + AI 阶段提示 + 分享闭环        */
+/* ------------------------------------------------------------------ */
+
+:root[data-theme] .home__classroom {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+  scroll-margin-top: 56px;
+}
+
+:root[data-theme] .home__lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+:root[data-theme] .home__lesson {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px 20px 16px;
+  font: inherit;
+  color: var(--h-ink);
+  text-align: left;
+  background: var(--h-card);
+  border: 1px solid var(--h-rule);
+  border-radius: 14px;
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.33, 1, 0.68, 1),
+    box-shadow 0.25s cubic-bezier(0.33, 1, 0.68, 1),
+    border-color 0.25s ease;
+}
+
+:root[data-theme] .home__lesson:hover {
+  transform: translateY(-3px);
+  border-color: rgba(26, 26, 24, 0.26);
+  box-shadow: 0 20px 40px -28px rgba(30, 30, 20, 0.35);
+}
+
+:root[data-theme] .home__lesson:active {
+  transform: translateY(0) scale(0.995);
+}
+
+:root[data-theme] .home__lesson:focus-visible {
+  outline: 2px solid var(--h-ink);
+  outline-offset: 3px;
+}
+
+:root[data-theme] .home__lesson-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+:root[data-theme] .home__lesson-no {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--h-accent);
+}
+
+:root[data-theme] .home__lesson-civic {
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: var(--h-soft);
+  border: 1px solid var(--h-rule);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+:root[data-theme] .home__lesson-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  color: var(--h-ink);
+}
+
+:root[data-theme] .home__lesson-text {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--h-soft);
+}
+
+:root[data-theme] .home__lesson-go {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--h-quiet);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+:root[data-theme] .home__lesson:hover .home__lesson-go {
+  color: var(--h-accent);
+  transform: translateX(3px);
+}
+
+:root[data-theme] .home__lesson-note {
+  margin: 14px 0 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  color: var(--h-quiet);
+}
+
+/* 幕间：拟剧场化 AI 分阶段提示（布景中 / 对词中 / 走位中） */
+.interlude__phases {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(242, 231, 213, 0.55);
+}
+
+.interlude__phases li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid rgba(242, 231, 213, 0.18);
+  border-radius: 999px;
+  opacity: 0.62;
+  transition:
+    opacity 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.interlude__phases li i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.interlude__phases li.is-on {
+  opacity: 1;
+  color: var(--paper);
+  border-color: var(--accent-2);
+  background: rgba(201, 168, 106, 0.14);
+}
+
+.interlude__phases li.is-on i {
+  background: var(--accent-2);
+  opacity: 1;
+  animation: phase-blink 1.4s ease-in-out infinite;
+}
+
+.interlude__phases li.is-done {
+  opacity: 0.86;
+  color: var(--paper-2);
+}
+
+@keyframes phase-blink {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+:root[data-theme='newspaper'] .interlude__phases {
+  color: var(--ink-soft);
+}
+
+:root[data-theme='newspaper'] .interlude__phases li {
+  border-color: rgba(23, 21, 18, 0.28);
+}
+
+:root[data-theme='newspaper'] .interlude__phases li.is-on {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: rgba(158, 51, 37, 0.1);
+}
+
+:root[data-theme='newspaper'] .interlude__phases li.is-on i {
+  background: var(--accent);
+}
+
+@media (max-width: 880px) {
+  :root[data-theme] .home__lesson-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme] .home__lesson {
+    transition: none;
+  }
+
+  .interlude__phases li.is-on i {
+    animation: none;
+  }
+}
