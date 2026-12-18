@@ -29,6 +29,7 @@
 | [18-ai-collaboration.md](18-ai-collaboration.md) | AI 协同演进记录：真实 Prompt 快照、修复链与 Prompt 策略 | 评审 |
 | [19-national-tech-doc.md](19-national-tech-doc.md) | 国赛技术文档（≤30 页，可打印 PDF） | 评审 |
 | [20-submission-intro.md](20-submission-intro.md) | 作品介绍文档 Markdown 源稿（在线页 `public/intro.html`） | 评审 / 提交 |
+| [21-classroom-teaching.md](21-classroom-teaching.md) | 课堂情景化教学使用手册（中小学语文 / 编剧课堂 · 课程思政 · 课例 · 评价量规） | 教师 / 评审 |
 
 ## 建议阅读顺序
 
@@ -65,4 +66,5 @@
 
 v0.1 初稿 · 2026-12-14 · 对应 10 天冲刺。D10 更新（2026-12-15）：角色正 / 背面两版、五部种子（新增《零点协议》《加时赛》）、演示截图（`docs/assets/screenshots/`）、[15-a4.md](15-a4.md)、[16-teleprompter.md](16-teleprompter.md) 与根目录 [README.md](../README.md)。
 D11 国赛优化（2026-12-16）：Ink & Ivory 视觉、角色剪影与场景美术重绘、国赛提交材料（[17](17-submission-guide.md)–[20](20-submission-intro.md)、在线介绍页 `public/intro.html`）、六张截图重拍，测试 33 文件 / 383 项。
+D17 痛点叙事整改（2026-12-18）：按评审意见「四（一）补痛点叙事」将主场景指向**中小学语文 / 编剧课堂的情景化教学（课程思政）**，新增 [21-classroom-teaching.md](21-classroom-teaching.md)、首页「课堂剧场」三个课例（《岳阳楼记》《木兰诗》《论语·侍坐》）、幕间 AI 阶段提示与结局分享文案，技术文档第一章补齐场景落地论证。
 线上演示：**https://mujian.lokumi.cloud**（GitHub Pages 静态演示站，方式 F；完整 Node 版见方式 E / 自部署；仓库 <https://github.com/Bronsan/mujian>）。

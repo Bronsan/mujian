@@ -262,5 +262,12 @@
 - 用户截图反馈：旧报纸主题（newspaper）在缩放 / 小窗视口下整页文字被蓝色全选、第三个选项仍被截断。
 - 防选中：`App.tsx` 全局捕获阶段守卫 `selectstart`（非可编辑区 preventDefault）、`keydown` Ctrl/⌘+A（输入框内放行）、`copy`（非编辑区阻止）；`global.css` 补 `#root svg text { user-select:none }`、`#root ::selection { background:transparent; color:inherit }`、输入框 / 文本域 `::selection` 恢复系统高亮。浏览器验证：`.app` userSelect `none`；舞台字幕 `selectstart` 与 Ctrl+A 均 `defaultPrevented=true`；前提输入框 Ctrl+A `defaultPrevented=false`、userSelect `text`。
 - 选项全显：基础宽度公式 reserve 304→316（`max(300px, ...)`）；新增 `@media (max-height: 660px)` 紧凑模式（reserve 276、隐藏「本幕终」、HUD / 顶栏 / 选项收紧，选项最小高度 34px、间距 4px、字号 14.5px）。浏览器（newspaper 主题）实测：960×727 lastBottom 720 ≤ 727；768×582 三选项 lastBottom 565 ≤ 582、scrollH 582；纸剧场主题 1366×768 / 1280×720 / 1024×768 / 1600×1000 / 390×844 保持通过。
-- 回归：`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 152.46 kB、CSS gzip 24.97 kB、DirectorOverlay 3.68 kB。
+- 回归：`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 154.20 kB、CSS gzip 25.45 kB、DirectorOverlay 3.68 kB。
+
+### 11.13 D17 痛点叙事整改：语文 / 编剧课堂情景化教学（2026-12-18）
+
+- 依据：评审意见 DOCX《幕间Interlude 参赛评审意见指导》四（一）补痛点叙事（权重 25%，P1）与作者方向：使用人面向中小学语文 / 编剧课堂，做情景化教学（如学习古诗文时用一段话生成幕布剧），结合课程思政，落地化、有实用价值。
+- 文档：`docs/19` §1 重写为「项目概述与场景落地（痛点叙事）」——1.1 真实痛点、1.2 场景落地论证表（场景类别 / 具体对象 / 技术动作 / 实际收益）、1.3 40 分钟《岳阳楼记》课堂流程、1.4 技术答案；开头补充赛道 8/10 题面适配（本人日记 / 笔记改编为以自己为主角的三幕短剧）；新增 `docs/21-classroom-teaching.md`；README、docs/00/01/15/17/20、`public/intro.html`、docs/README、docs/10 §11、docs/16 §7 同步。
+- 产品指向：`COPY.classroomExamples`（《岳阳楼记》家国情怀·先忧后乐 /《木兰诗》责任担当·家国 /《论语·侍坐》理想与表达·文化自信）与 `COPY.examplePool` 增加个人日记示例；`ExampleChips` 扩为三组示例轮换；`HomeView` 新增 `#classroom`「课堂剧场」区（课例卡点击填入前提并聚焦工作台）、导航 / kicker / lede 改指向课堂；`InterludeView` 新增 `COPY.interlude.phases`（布景中 / 对词中 / 走位中）分阶段提示；`EndingView` 新增「复制分享文案」按钮与 `src/lib/share.ts`（Clipboard API + execCommand 回退、`buildShareText` 含片名 / 结局 / 引语 / 在线地址）。
+- 验证：`pnpm typecheck`、`pnpm test`（33 文件 / 383 项）通过；`pnpm verify` 构建与 bundle 预算通过（体积见 docs/10 / README 当前值）。
 

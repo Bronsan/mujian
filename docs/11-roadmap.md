@@ -32,6 +32,8 @@
 
 > 进度（2026-12-16，D16 交互与留存）：按反馈完成四项——① 继续优化动画：芯片批次切换淡入、收藏胶囊 / 品牌 hover 微动效，延续 D15 幕布、视差、错峰与遮罩动效；② 页面文字不可选中：`#root`/`.app` `user-select:none`（输入框 / 文本域恢复可选可编辑）；③ 多塞内容用于测试：首页新增 3 句 `examplePool` 与「换一批灵感 ↻」轮换、HomePreview 扩为《夜半琴声》+《零点协议》六幕循环、剧组手记扩为 5 句；④ 选项免下拉：`.app--stage .stage` 按视口高度反推 16:9 宽度并压缩周边留白 / 选项间距，实测 1280×720、1366×768、1024×768、1600×1000、390×844 下 `choicesBottom ≤ innerHeight`；⑤ 留存小巧思：`collection.ts` 抵达结局自动写入本机结局收藏（去重），首页种子区显示「结局收藏 N 条 · 已解锁 M 部剧目」。`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 152.20 kB、CSS gzip 24.76 kB、DirectorOverlay 3.68 kB；重拍 01-home（1600×1220）、03-stage（1600×1000）、04-gate（1600×1000，选项全部在视口内），同步 public/submission/。
 
+> 进度（2026-12-18，D17 痛点叙事整改）：按评审意见 DOCX「四（一）补痛点叙事」与作者方向，将主场景明确为**中小学语文 / 编剧课堂的情景化教学互动教具（结合课程思政）**：`docs/19` 第一章新增 1.1 真实痛点 / 1.2 场景落地论证（场景类别 / 具体对象 / 技术动作 / 实际收益）/ 1.3 40 分钟《岳阳楼记》课堂流程 / 1.4 技术答案，并覆盖赛道 8/10 题面的日记笔记改编；新增 `docs/21-classroom-teaching.md`（教师使用手册：40 分钟流程、三个课例、提示词模板、课程思政对照、评价量规、边界）；`HomeView` 新增「课堂剧场」区（《岳阳楼记》《木兰诗》《论语·侍坐》三个课例卡，标注思政点，点击即填入前提并聚焦工作台）、首页 kicker/lede/nav 指向课堂，`ExampleChips` 增加第三组课堂示例 `COPY.classroomExamples`，`examplePool` 增加个人日记示例；`InterludeView` 新增 AI 阶段提示「布景中 / 对词中 / 走位中」；`EndingView` 新增「复制分享文案」（`src/lib/share.ts`：Clipboard API + execCommand 回退）；同步 README、docs/00/01/15/17/18/19/20/21、docs/README、docs/10 §11（课堂版演示脚本）、docs/16 §7（课堂版提词卡）与 `public/intro.html`。`pnpm verify` 全绿（测试数见 docs/12），提交包重建。
+
 ## 1. 总览
 
 | 天 | 日期 | 目标 | 交付 | 验收 |
