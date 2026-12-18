@@ -212,11 +212,11 @@ export function HomeView() {
             幕间 <em>Interlude</em>
           </a>
           <nav className="home__nav" aria-label="首页导航">
+            <a href="#classroom">课堂实例</a>
             <a href="#write" onClick={focusComposer}>
-              开始创作
+              自由创作
             </a>
-            <a href="#classroom">课堂剧场</a>
-            <a href="#seeds">五部剧目</a>
+            <a href="#seeds">内置剧目</a>
             <a href="https://github.com/Bronsan/mujian" target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
@@ -230,7 +230,7 @@ export function HomeView() {
 
       <section className="home__hero">
         <div className="home__wrap">
-          <p className="home__kicker">语文课堂 · 编剧课堂 · AI 情景化教学剧场</p>
+          <p className="home__kicker">中小学语文 · 编剧课堂 · AI 情景化教学剧场</p>
           <h1 className="home__headline">
             <span className="home__headline-mask">
               <span className="home__headline-line">一句话，</span>
@@ -240,22 +240,73 @@ export function HomeView() {
             </span>
           </h1>
           <p className="home__lede">
-            把一句古诗文、一段课文，或一条自己的日记笔记，交给一个小剧组：读本、选角、分幕、写戏。你每做一个选择，下一幕就按此前的选择与状态现场生成；舞台用分层 SVG
-            纸剧场实时布景，落幕带走一张 1080×1440 的结局海报——中小学语文与编剧课堂的情景化教学互动教具。
+            面向中小学语文与编剧课堂的情景化教学互动教具：选一个课堂实例，把《岳阳楼记》《木兰诗》《论语·侍坐》排成一出三幕幕布剧；也可以写下一句自己的前提、课文或日记笔记，让模型小剧组现场生成、分层 SVG 纸剧场实时布景，落幕带走一张 1080×1440 结局海报。
           </p>
           <div className="home__hero-actions">
-            <a className="home__pill home__pill--ink" href="#write" onClick={focusComposer}>
-              开始写一句前提
+            <a className="home__pill home__pill--ink" href="#classroom">
+              选一个课堂实例
             </a>
-            <a className="home__pill home__pill--line" href="#classroom">
-              看语文课堂示例
+            <a className="home__pill home__pill--line" href="#write" onClick={focusComposer}>
+              直接写一句前提
             </a>
           </div>
         </div>
       </section>
 
+      <section className="home__classroom" id="classroom">
+        <div className="home__wrap">
+          <div className="home__sec-head" data-reveal="true">
+            <p className="home__kicker">CLASSROOM THEATRE · 主要展示 · 语文课堂情景化教学</p>
+            <h2 className="home__h2">把课文排成一出戏，让思政落进选择里</h2>
+            <p className="home__aside">
+              给中小学语文与编剧课堂的互动教具：一句古诗文或一段课文，现场生成三幕幕布剧；学生在门控选项里做价值判断，教师用导演视图复盘，最后带走结局海报。
+              <span className="home__collection">课程思政 · 家国情怀 / 责任担当 / 文化自信 / 诚信友善</span>
+            </p>
+          </div>
+          <ol className="home__lesson-flow" aria-label="课堂实例使用流程" data-reveal="true">
+            <li><b>01</b> 选课例</li>
+            <li><b>02</b> 生成读本 / 选角 / 分幕</li>
+            <li><b>03</b> 三幕演剧</li>
+            <li><b>04</b> 门控抉择</li>
+            <li><b>05</b> 导演复盘 + 海报分享</li>
+          </ol>
+          <div className="home__lesson-grid">
+            {COPY.classroomExamples.map((lesson, index) => (
+              <button
+                key={lesson.title}
+                type="button"
+                className="home__lesson"
+                data-reveal="true"
+                style={{ '--reveal-delay': `${index * 80}ms` } as CSSProperties}
+                onClick={() => applyLesson(lesson.premise)}
+              >
+                <span className="home__lesson-top">
+                  <span className="home__lesson-no">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="home__lesson-civic">{lesson.civic}</span>
+                </span>
+                <span className="home__lesson-title">{lesson.title}</span>
+                <span className="home__lesson-text">{lesson.premise}</span>
+                <span className="home__lesson-go" aria-hidden="true">
+                  用这句开演 →
+                </span>
+              </button>
+            ))}
+          </div>
+          <p className="home__lesson-note">
+            课堂实例是主展示：点击任一课例即填入前提并回到工作台，完整版现场生成三幕课本剧，静态演示版会降级到最贴近的内置剧目。其他内容（自由前提、个人日记 / 笔记、五部内置种子）作为附带能力列在下方。
+          </p>
+        </div>
+      </section>
+
       <section className="home__showcase" id="write">
         <div className="home__wrap" onPointerMove={handleTiltMove} onPointerLeave={handleTiltLeave}>
+          <div className="home__sec-head home__workbench-head" data-reveal="true">
+            <p className="home__kicker">FREE PLAY · 自由创作台（附带）</p>
+            <h2 className="home__h2">也可以写下你自己的前提、课文或日记</h2>
+            <p className="home__aside">
+              课堂实例会一键填到这里；也支持一句古诗文、一段课文、一个课堂主题，或学生自己的日记笔记。选基调后点「开演」，完整版现场生成三幕剧本。
+            </p>
+          </div>
           <div className="home__tilt" ref={tiltRef}>
             <div className="home__app">
             <div className="home__titlebar">
@@ -270,13 +321,13 @@ export function HomeView() {
             <div className="home__tabbar">
               <span className="home__apptab home__apptab--on">
                 <i className="home__apptab-dot" aria-hidden="true" />
-                新剧目
+                自由创作
               </span>
-              <a className="home__apptab" href="#seeds">
-                五部种子
+              <a className="home__apptab" href="#classroom">
+                课堂实例
               </a>
-              <a className="home__apptab" href="#features">
-                为什么是幕间
+              <a className="home__apptab" href="#seeds">
+                内置种子
               </a>
               <span className="home__tabbar-meta" aria-hidden="true">
                 NO. 01 / NEW PLAY
@@ -299,7 +350,7 @@ export function HomeView() {
                     </li>
                   ))}
                 </ol>
-                <p className="home__side-label">五部内置剧目</p>
+                <p className="home__side-label">附带 · 五部内置剧目</p>
                 <ul className="home__side-seeds">
                   {SEED_LIBRARY.map((item, index) => (
                     <li key={item.id}>
@@ -346,7 +397,7 @@ export function HomeView() {
       <section className="home__features" id="features">
         <div className="home__wrap">
           <div className="home__sec-head" data-reveal="true">
-            <p className="home__kicker">WHY INTERLUDE · 不是文字，是作品</p>
+            <p className="home__kicker">BONUS · 幕后能力（附带说明）</p>
             <h2 className="home__h2">三幕短剧，真的跟着你的选择走</h2>
             <p className="home__aside">
               模型只负责写内容；状态、门控、结局原型与舞台渲染由确定性代码接管。所以它既像被现场写出来的，又永远演得完。
@@ -377,51 +428,13 @@ export function HomeView() {
         </div>
       </section>
 
-      <section className="home__classroom" id="classroom">
-        <div className="home__wrap">
-          <div className="home__sec-head" data-reveal="true">
-            <p className="home__kicker">CLASSROOM · 语文课堂的情景化教学</p>
-            <h2 className="home__h2">把课文排成一出戏，让思政落进选择里</h2>
-            <p className="home__aside">
-              给中小学语文与编剧课堂的互动教具：输入一句古诗文、一段课文或一个主题，现场生成三幕幕布剧；学生在门控选项里做价值判断，教师用导演视图讲解结构、角色与因果，最后把结局海报带回课堂。
-              <span className="home__collection">课程思政 · 家国情怀 / 责任担当 / 文化自信 / 诚信友善</span>
-            </p>
-          </div>
-          <div className="home__lesson-grid">
-            {COPY.classroomExamples.map((lesson, index) => (
-              <button
-                key={lesson.title}
-                type="button"
-                className="home__lesson"
-                data-reveal="true"
-                style={{ '--reveal-delay': `${index * 80}ms` } as CSSProperties}
-                onClick={() => applyLesson(lesson.premise)}
-              >
-                <span className="home__lesson-top">
-                  <span className="home__lesson-no">{String(index + 1).padStart(2, '0')}</span>
-                  <span className="home__lesson-civic">{lesson.civic}</span>
-                </span>
-                <span className="home__lesson-title">{lesson.title}</span>
-                <span className="home__lesson-text">{lesson.premise}</span>
-                <span className="home__lesson-go" aria-hidden="true">
-                  用这句开演 →
-                </span>
-              </button>
-            ))}
-          </div>
-          <p className="home__lesson-note">
-            点击课例会填入前提并回到工作台：完整版会现场生成三幕剧本；静态演示版会选用最贴近的内置剧目。也可以输入一条自己的日记或笔记，把日常改编成以你为主角的三幕短剧。
-          </p>
-        </div>
-      </section>
-
       <section className="home__seedsec" id="seeds">
         <div className="home__wrap">
           <div className="home__sec-head" data-reveal="true">
-            <p className="home__kicker">BUILT-IN SEEDS · 断网也能演完</p>
+            <p className="home__kicker">APPENDIX · 附带：五部内置种子（离线兜底）</p>
             <h2 className="home__h2">五部预置剧目，零网络直接开演</h2>
             <p className="home__aside">
-              共用同一套数值骨架：每部 17 条合法路径、四结局可达 3 / 4 / 3 / 7。点任意一部，直接进入它的第一幕。
+              课堂实例由完整版实时生成；以下五部预置剧目作为附带兜底，用于静态演示与断网环境。共用同一套数值骨架：每部 17 条合法路径、四结局可达 3 / 4 / 3 / 7，点任意一部直接进入第一幕。
               <span className="home__collection">
                 {collection.total > 0 ? (
                   <>

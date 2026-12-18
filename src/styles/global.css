@@ -9196,3 +9196,272 @@ body {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* D18：首页主次重排——课堂实例是主展示，自由创作 / 剧目 / 能力为附带       */
+/* ------------------------------------------------------------------ */
+
+:root[data-theme] .home__classroom {
+  padding-block: clamp(1.25rem, 2.5vw, 2rem) clamp(3.5rem, 6.5vw, 5.5rem);
+  background: linear-gradient(180deg, rgba(200, 106, 43, 0.055), rgba(200, 106, 43, 0) 68%);
+}
+
+:root[data-theme='newspaper'] .home__classroom {
+  background: linear-gradient(180deg, rgba(158, 51, 37, 0.06), rgba(158, 51, 37, 0) 68%);
+}
+
+:root[data-theme] .home__classroom .home__kicker {
+  color: var(--h-accent);
+}
+
+:root[data-theme] .home__classroom .home__h2 {
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+}
+
+/* 课堂实例五步流程 */
+:root[data-theme] .home__lesson-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--h-soft);
+}
+
+:root[data-theme] .home__lesson-flow li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  background: var(--h-card);
+  border: 1px solid var(--h-rule);
+  border-radius: 999px;
+}
+
+:root[data-theme] .home__lesson-flow li b {
+  font-weight: 500;
+  color: var(--h-accent);
+  letter-spacing: 0.1em;
+}
+
+/* 主展示课例卡片：更大、更醒目 */
+:root[data-theme] .home__lesson-grid {
+  gap: 18px;
+}
+
+:root[data-theme] .home__lesson {
+  position: relative;
+  overflow: hidden;
+  gap: 10px;
+  padding: 24px 26px 22px;
+  border-radius: 16px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) inset, 0 18px 36px -32px rgba(30, 30, 20, 0.28);
+}
+
+:root[data-theme] .home__lesson::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--h-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+:root[data-theme] .home__lesson:hover::before {
+  transform: scaleX(1);
+}
+
+:root[data-theme] .home__lesson:hover {
+  transform: translateY(-4px);
+  border-color: rgba(26, 26, 24, 0.24);
+  box-shadow: 0 26px 48px -30px rgba(30, 30, 20, 0.4);
+}
+
+/* 滚动显现（.is-in）的 transform:none 优先级高于 hover，需要显式补回 */
+:root[data-theme] .home--js .home__lesson[data-reveal].is-in:hover {
+  transform: translateY(-4px);
+}
+
+:root[data-theme] .home--js .home__lesson[data-reveal].is-in:active {
+  transform: translateY(0) scale(0.995);
+}
+
+:root[data-theme] .home__lesson-civic {
+  padding: 3px 10px;
+  font-size: 10px;
+  color: var(--h-accent);
+  border-color: rgba(200, 106, 43, 0.32);
+  background: rgba(200, 106, 43, 0.06);
+}
+
+:root[data-theme='newspaper'] .home__lesson-civic {
+  border-color: rgba(158, 51, 37, 0.35);
+  background: rgba(158, 51, 37, 0.07);
+}
+
+:root[data-theme] .home__lesson-title {
+  font-size: clamp(1.45rem, 1.9vw, 1.75rem);
+}
+
+:root[data-theme] .home__lesson-text {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+:root[data-theme] .home__lesson-go {
+  display: inline-flex;
+  align-items: center;
+  margin-top: auto;
+  padding: 6px 13px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--h-ink);
+  border: 1px solid var(--h-rule);
+  border-radius: 999px;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+:root[data-theme] .home__lesson:hover .home__lesson-go {
+  color: var(--h-paper);
+  background: var(--h-accent);
+  border-color: var(--h-accent);
+  transform: translateX(2px);
+}
+
+:root[data-theme] .home__lesson-note {
+  margin-top: 16px;
+  font-size: 11px;
+}
+
+/* 自由创作台（附带）：标题轻量化，排在课堂主展示之后 */
+:root[data-theme] .home__showcase {
+  padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(3rem, 6vw, 4.5rem);
+}
+
+:root[data-theme] .home__workbench-head {
+  margin-bottom: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+
+:root[data-theme] .home__workbench-head .home__h2 {
+  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+}
+
+:root[data-theme] .home__workbench-head .home__aside {
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 640px) {
+  :root[data-theme] .home__classroom {
+    padding-block: 1rem 2.75rem;
+  }
+
+  :root[data-theme] .home__classroom .home__h2 {
+    font-size: 1.65rem;
+  }
+
+  :root[data-theme] .home__lesson-flow {
+    gap: 6px;
+    margin-bottom: 14px;
+    font-size: 10px;
+  }
+
+  :root[data-theme] .home__lesson-flow li {
+    padding: 5px 9px;
+  }
+
+  :root[data-theme] .home__lesson {
+    padding: 19px 18px 18px;
+  }
+
+  :root[data-theme] .home__lesson-title {
+    font-size: 1.35rem;
+  }
+
+  :root[data-theme] .home__lesson-text {
+    font-size: 0.9375rem;
+  }
+
+  :root[data-theme] .home__showcase {
+    padding-block: 1.25rem 2.5rem;
+  }
+
+  :root[data-theme] .home__workbench-head .home__h2 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme] .home__lesson::before,
+  :root[data-theme] .home__lesson-go {
+    transition: none;
+  }
+}
+
+/* D18 补充：收紧首屏，让课堂实例卡片在第一屏内可见 */
+:root[data-theme] .home__hero {
+  padding-block: clamp(1.9rem, 3.6vw, 2.75rem) clamp(1.1rem, 2.2vw, 1.6rem);
+}
+
+:root[data-theme] .home__headline {
+  font-size: clamp(2.2rem, 4.2vw, 3.7rem);
+  margin: 0.9rem auto 0.95rem;
+}
+
+:root[data-theme] .home__lede {
+  max-width: 46rem;
+  font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+  line-height: 1.7;
+}
+
+:root[data-theme] .home__hero-actions {
+  margin-top: clamp(1.15rem, 2vw, 1.6rem);
+}
+
+:root[data-theme] .home__classroom .home__sec-head {
+  margin-bottom: 0.95rem;
+}
+
+:root[data-theme] .home__classroom .home__aside {
+  width: min(28rem, 100%);
+}
+
+@media (max-width: 640px) {
+  :root[data-theme] .home__hero {
+    padding-block: 1.6rem 1.15rem;
+  }
+
+  :root[data-theme] .home__headline {
+    font-size: clamp(1.9rem, 8.3vw, 2.4rem);
+    margin: 0.75rem auto 0.85rem;
+  }
+
+  :root[data-theme] .home__hero-actions {
+    margin-top: 1rem;
+  }
+
+  :root[data-theme] .home__classroom .home__aside {
+    width: 100%;
+  }
+}
+
+:root[data-theme] .home__classroom .home__aside {
+  width: min(30rem, 100%);
+  font-size: 0.9375rem;
+  line-height: 1.68;
+}
+
+:root[data-theme] .home__classroom {
+  padding-block: clamp(0.75rem, 1.6vw, 1.15rem) clamp(3.5rem, 6.5vw, 5.5rem);
+}
