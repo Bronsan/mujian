@@ -261,3 +261,10 @@
 - **附带区块降权**：自由创作台前增加 `home__workbench-head`（kicker `FREE PLAY · 自由创作台（附带）`，标题字号缩至 `clamp(1.5rem,2.3vw,1.95rem)`）；幕后能力 `BONUS · 幕后能力（附带说明）`；五部种子 `APPENDIX · 附带：五部内置种子（离线兜底）` 并在 aside 说明课堂实例由完整版实时生成、种子作为附带兜底；侧栏标签改为「附带 · 五部内置剧目」。
 - **响应式**：≤640px 收紧课堂区与 hero 留白、流程胶囊换行、卡片单列（≤880px），390×844 实测无横向溢出（`scrollWidth 390 = innerWidth 390`）；`newspaper` 主题使用印泥红渐变与思政标签配色；`prefers-reduced-motion` 下关闭卡片条与 CTA 过渡。
 - **截图**：重拍 `01-home.png`（1600×1961，hero + 课堂剧场主展示 + 附带自由创作台，工作台已填入《岳阳楼记》课例前提）与 `07-classroom.png`（1600×644，主展示课堂区），同步 `public/submission/`；`public/intro.html` 图库把 07 课堂剧场提前至第二位并更新 01/07 说明。
+
+## D19 课堂剧场成片展示：真实舞台 + 三部可演课堂剧本（2026-12-18，续）
+
+- **首页主展示升级**：D18 的三个文字课例卡升级为 `ClassroomShowcase` 成片窗口——顶部 chrome（`课堂剧场 · 成片实录` / `三幕课本剧 · 分层 SVG 纸剧场`）；左侧 16:9 真实 `Scene` 舞台（复用 `.home__stagepane-frame` / chip / caption 样式）+ 三幕切换胶囊（`第一幕 · 洞庭夜雨` 等）+ 本幕目标 / 转折；右侧三课例选择（`.home__lesson--pick` 紧凑横向选择卡 + `is-on` 强调色描边）、前提、登场角色、四结局一览（`home__showcase-endings` 两列小胶囊，原型用强调色等宽字）、主按钮「直接开演《…》→」+「用这句实时生成」+ 静态 / 完整版说明。
+- **响应式**：≤1040px 窗口改为上下堆叠、课例选择变三列；≤640px 选择变单列、按钮占满整行、四结局单列；390×844 实测 `scrollWidth = innerWidth = 390`，无横向溢出；newspaper 主题活动态使用印泥红（`rgba(158,51,37,.08)` / `#9e3325`）。
+- **新增 4 个文史场景**：`Pavilion`（岳阳楼）、`Lake`（洞庭湖）、`Frontier`（边关）、`Hall`（古厅堂 / 杏坛），沿用纸片剪影语言与主题色变量，控制节点数 < 300。
+- **截图**：重拍 `01-home.png`（1600×2286，hero + 课堂成片展示 + 自由创作台）、`07-classroom.png`（1600×969，课堂主展示全貌）；新增 `08-classroom-stage.png`（1600×1000，`?demo=1&seed=yueyang` 真实舞台第三拍，`pavilion` 雨夜岳阳楼）并同步 `public/submission/`。

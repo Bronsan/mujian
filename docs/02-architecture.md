@@ -111,7 +111,7 @@ mujian/
 ├─ public/
 │  ├─ fonts/                    # 思源宋体 600/700、霞鹜文楷 400、JetBrains Mono 400/500 子集（OFL）
 │  ├─ intro.html                # 在线作品介绍页（GitHub Pages /intro.html）
-│  ├─ submission/               # 作品介绍页用六张最新截图
+│  ├─ submission/               # 作品介绍页用八张最新截图
 │  ├─ holo/night-rain-piano/    # 种子结局全息卡图集
 │  ├─ grain.png                 # 纸纹
 │  ├─ CNAME                     # 自定义域 mujian.lokumi.cloud（GitHub Pages）
@@ -137,7 +137,7 @@ mujian/
 │  ├─ render/
 │  │  ├─ Scene.tsx, scene.css, layout.ts, palette.ts, silhouettes.ts
 │  │  ├─ layers/                # Sky / Backdrop / Prop / Light / Character / FX / SceneFrame
-│  │  ├─ presets/               # 10 个地点背景 + Generic 兜底
+│  │  ├─ presets/               # 14 个地点背景 + Generic 兜底
 │  │  └─ props/                 # 道具 symbol 库
 │  ├─ components/
 │  │  ├─ home/                  # HomeView, PremiseComposer, ExampleChips, TonePicker, ResumeBar
@@ -146,7 +146,7 @@ mujian/
 │  │  ├─ ending/                # EndingCard, PosterFrame, CastRow, StateChart
 │  │  ├─ director/              # DirectorOverlay（懒加载）, StructureGraph, StateBars, TraceTimeline, CastPanel
 │  │  └─ *.tsx                  # InterludeView, StageView, EndingView, StateHUD, SettingsSheet, HoloCard, ErrorBoundary, ErrorSheet, BeatView
-│  └─ data/seeds/               # 五部种子 JSON（night-piano / bus / desk / zero / overtime）
+│  └─ data/seeds/               # 五部种子 + 三部课堂实例 JSON（night-piano / bus / desk / zero / overtime / yueyang / mulan / shizuo）
 ├─ scripts/
 │  ├─ m1.ts                     # M1 验收：pnpm m1 一条命令生成完整故事
 │  ├─ smoke.ts                  # 只读健康检查（pnpm smoke）

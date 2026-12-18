@@ -89,7 +89,7 @@
   - **正面（说话人）**：主剪影 `SILHOUETTE_PATHS`（头型、发型、颈、衣身、独立手臂 / 袖子、腿、鞋）+ 暗面 `SILHOUETTE_SHADOWS` + 受光高光 `SILHOUETTE_HIGHLIGHTS` + 线稿细节 `SILHOUETTE_DETAILS`（衣领、门襟、纽扣、口袋、裤线、鞋底等）+ **五官 `SILHOUETTE_FACES`**（眉、眼、鼻、嘴，单条 path；5 套表情各不相同）。
   - **背面（配角）**：主剪影 `SILHOUETTE_BACK_PATHS`（后脑短发 / 发髻 / 兜帽 + 同款衣身背面；5 套互不相同）+ 暗面 `SILHOUETTE_BACK_SHADOWS` + `SILHOUETTE_BACK_HIGHLIGHTS`（发顶、肩背）+ `SILHOUETTE_BACK_DETAILS`（发丝 / 发旋、后领、育克、背缝、后开衩、后袋、袖折、鞋底）；**不画五官**。
   - CharacterLayer 叠绘顺序：主剪影（纵向渐变）→ 暗面（墨色低透明）→ 高光 → 线稿 → 五官；脚下柔焦投影 + 说话人轮廓光；主角背影 `PLAYER_PATH` + `PLAYER_SHADOW` / `PLAYER_HIGHLIGHT` / `PLAYER_DETAILS`。
-- D11 场景层升级：天空加地平线光晕（`skyglow-*`）与第三层薄云；`BackdropLayer` 加地面光池与大气雾（`haze-*`）；`LightLayer` 加环境光（`scene__ambient`）与双主光锥（screen 混合）；`scene.css` 加镜头光晕伪元素、星点闪烁、云动效、道具投影；10 个地点预设全部重绘（墙裙、砖缝、灯晕、玻璃反光、透视光斑），道具符号线条约 ×0.62 并加投影；5 套调色板低饱和重调，`SceneTheme` 新增 `glassDeep` / `haze` / `floorLight`。
+- D11 场景层升级：天空加地平线光晕（`skyglow-*`）与第三层薄云；`BackdropLayer` 加地面光池与大气雾（`haze-*`）；`LightLayer` 加环境光（`scene__ambient`）与双主光锥（screen 混合）；`scene.css` 加镜头光晕伪元素、星点闪烁、云动效、道具投影；14 个地点预设全部重绘（墙裙、砖缝、灯晕、玻璃反光、透视光斑），道具符号线条约 ×0.62 并加投影；5 套调色板低饱和重调，`SceneTheme` 新增 `glassDeep` / `haze` / `floorLight`。
   - 主角背影保持原样：`PLAYER_PATH` + `PLAYER_HIGHLIGHTS` + `PLAYER_DETAILS`（衣领、脊线、肩褶）。
 - 朝向选择：`CharacterLayer` 按 `actor.speaker` 决定——说话人用正面三层 + `.scene__actor-face`（全场景恰好一条），其余角色用背面三层；角色 `<g>` 输出 `data-facing="front" | "back"` 供测试与样式使用。叙述 / 内心时没有说话人，三名角色全部画背面（无 face 节点），主角背影位于前景。结局卡 / 海报的 `CastRow` 同样使用正面 + 五官版。
 - 颜色取角色 `color`，纸片填充 + 2px 深色描边 + 轻投影；线稿细节 `opacity .52`，五官 `opacity .78`。
@@ -214,9 +214,9 @@ Scene
 - 海报里的剪影、外框、折线都用字面量 SVG 呈现属性着色（`StateChart` 传 `variant="paper" hideLegend`），不依赖 CSS 计算样式，避免 html-to-image 克隆 SVG 子树时丢色。
 - 样例：`docs/assets/d6-poster-sample.png`（种子《夜半琴声》结局「余温」导出，1080×1440，约 1.08 MB）。
 
-## 13. D8 实现备注（10 个地点预设与皮肤）
+## 13. D8 实现备注（14 个地点预设与皮肤）
 
-- 预设全覆盖：`src/render/presets/` 下 10 个地点各有专门组件并在 `presets/index.tsx` 注册，`PRESET_LOCATIONS` 与 `LOCATIONS` 相等；`Generic.tsx` 仅作为未知 / 未来地点的兜底保留。
+- 预设全覆盖：`src/render/presets/` 下 14 个地点各有专门组件并在 `presets/index.tsx` 注册，`PRESET_LOCATIONS` 与 `LOCATIONS` 相等；`Generic.tsx` 仅作为未知 / 未来地点的兜底保留。
   - `Courtyard`（`data-preset="courtyard"`）：教学楼三层窗格、顶部两排树冠、中央小路、雨棚、路灯与长椅。
   - `Library`（`data-preset="library"`）：后墙拱窗、4 列高书架（x=104 / 610 / 900 / 1384，避开五块墙面道具槽）、梯子、长桌与两盏绿罩灯；每架书脊按 4 个色调合并成 4 条 `<path>`，同一测试场景（含主角背影）节点数从 424 降到 232（预算 < 300）。
   - `Gate`（`data-preset="gate"`）：门柱 + 门楣横梁、公告牌、左右滑动栅栏（中间留通道）、保安亭、路灯。
@@ -224,4 +224,10 @@ Scene
 - 种子三幕用到的预设：夜半琴声 rooftop / corridor / rooftop；最后一班校车 busstop / gate / busstop（黎明）；第七个工位 gate / corridor / stairwell。结局奖励场景另用到 library（夜）。
 - 外框皮肤：`Scene` 新增 `skin?: 'theatre' | 'newspaper'`（默认 `theatre`），根节点输出 `data-skin`，`SceneFrame` 按 `skin` 渲染 `TheatreFrame` 或 `NewspaperFrame`（`data-frame` 区分），两者都位于 `data-layer="frame"` 且保持最上层。`NewspaperFrame` 的报头、双线 / 三线、网点底纹、竖排 `INTERLUDE DAILY · 2026` 与裁切线全部是 SVG 字面量颜色 + `<pattern>`（id 带 `uid` 防止同页多 Scene 冲突），不读取 CSS 变量。
 - 皮肤的可视叠加（网点、折痕、泛黄、sepia 滤镜）写在 `scene.css` 的 `.scene[data-skin='newspaper']` 规则里，不改变任何层的布局与 `data-layer` 顺序，也不影响 `html-to-image` 海报导出（海报的 `Scene` 用 `variant="paper"` 的 `StateChart`，场景保持原样）。
-- 测试：`tests/render-scene.test.tsx` 覆盖「10 个地点各有专门预设且节点数 < 300」「缺省纸剧场外框、newspaper 皮肤切到报头外框（仍是最顶层、节点数 < 300）」；D8 时三份种子逐幕节点数 168–209（含报纸外框）；D10 起 `tests/render-scene.test.tsx` 对五部种子全部 15 幕逐幕回归（节点数 < 300、对白 1 正 2 背 1 五官、叙述 3 背 0 五官、无 NaN / undefined）。
+- 测试：`tests/render-scene.test.tsx` 覆盖「14 个地点各有专门预设且节点数 < 300」「缺省纸剧场外框、newspaper 皮肤切到报头外框（仍是最顶层、节点数 < 300）」；D8 时三份种子逐幕节点数 168–209（含报纸外框）；D10 起 `tests/render-scene.test.tsx` 对五部种子全部 15 幕逐幕回归（节点数 < 300、对白 1 正 2 背 1 五官、叙述 3 背 0 五官、无 NaN / undefined）。
+
+## 16. D19 课堂文史场景预设（14 个地点）
+
+- `shared/schema.ts` 的 `LOCATIONS` 由 10 个扩展为 14 个：新增 `pavilion`（岳阳楼：三层重檐、朱柱、匾额、檐角风灯）、`lake`（洞庭湖 / 江畔：远岸、月影水波、孤舟、芦苇）、`frontier`（边塞关山：远山、长城烽燧、战旗、沙丘）、`hall`（古厅堂 / 杏坛：木柱横梁、直棂窗、宫灯、案几竹简）。
+- `src/render/presets/` 新增 `Pavilion.tsx` / `Lake.tsx` / `Frontier.tsx` / `Hall.tsx` 并在 `presets/index.tsx` 注册；`PRESET_LOCATIONS` 与 `LOCATIONS` 一一对应，全部复用现有天空 / 灯光 / 角色 / 特效 / 外框层，不新增道具符号。
+- 测试：`tests/render-scene.test.tsx` 的「14 个地点各有专门预设，且画面非空」逐地点渲染并保持节点数 < 300；`render-layout.test.ts` 的布局穷举自动覆盖新地点。课堂实例《岳阳楼记》三幕依次使用 `pavilion` / `lake` / `pavilion`，《木兰诗》使用 `hall` / `frontier` / `hall`，《论语·侍坐》使用 `hall` / `hall` / `lake`。

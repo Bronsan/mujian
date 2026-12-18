@@ -5,7 +5,7 @@
 ## 1. 目标形态
 
 - **单进程、单端口**：`pnpm start`（`tsx server/index.ts`）创建 Hono 应用，同一个端口同时托管 `dist/` 静态资源（含 SPA 回退到 `index.html`）与 `/api/*`（含 SSE 流式响应），无跨域、不开放 `Access-Control-Allow-Origin: *`。
-- **构建**：`pnpm build`（`tsc --noEmit && vite build`）产出 `dist/`；五部种子剧本打进主 JS，断网 / 兜底不依赖网络请求。
+- **构建**：`pnpm build`（`tsc --noEmit && vite build`）产出 `dist/`；五部种子 + 三部课堂实例剧本打进主 JS，断网 / 兜底不依赖网络请求。
 - **安全响应头**：所有响应带 `X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`、`X-Frame-Options: DENY`、`Permissions-Policy: camera=(), microphone=(), geolocation=()` 与 `Content-Security-Policy`（仅同源脚本 / 连接；样式允许 React 内联 style；图片允许 `data:` / `blob:` 以兼容海报导出；`base-uri 'self'` 兼容 html-to-image；`frame-ancestors 'none'` / `object-src 'none'`）；直接 HTTPS 或反向代理带 `X-Forwarded-Proto: https` 时额外下发 `Strict-Transport-Security: max-age=31536000`。
 - **优雅退出**：`SIGTERM` / `SIGINT` 时停止接收新连接，最多等待 5s 让在途 SSE 结束。
 
@@ -147,7 +147,7 @@ pnpm smoke                                 # 默认 http://127.0.0.1:8787
 
 ## 5. 发布步骤
 
-1. 本地：`pnpm verify`（`typecheck → test → build → check:bundle`，首屏 JS gzip 预算 300KB、导演视图独立懒加载、五部种子已打包）。
+1. 本地：`pnpm verify`（`typecheck → test → build → check:bundle`，首屏 JS gzip 预算 300KB、导演视图独立懒加载、五部种子 + 三部课堂实例已打包）。
 2. 上传 / 拉取代码，`pnpm install --frozen-lockfile && pnpm build`（Docker / PaaS 由平台完成）。
 3. 重启服务（`systemctl restart mujian` / `docker restart mujian` / 平台 Redeploy）。
 4. `pnpm smoke <线上地址>`；需要验证真实模型链路时再跑一次 `--llm`。
