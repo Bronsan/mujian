@@ -411,10 +411,10 @@ export function HomeView() {
       <section className="home__seedsec" id="seeds">
         <div className="home__wrap">
           <div className="home__sec-head" data-reveal="true">
-            <p className="home__kicker">APPENDIX · 附带：五部内置种子（离线兜底）</p>
-            <h2 className="home__h2">五部预置剧目，零网络直接开演</h2>
+            <p className="home__kicker">APPENDIX · 附带：五部经典内置种子（离线兜底）</p>
+            <h2 className="home__h2">五部经典预置剧目，零网络也能开演</h2>
             <p className="home__aside">
-              课堂实例由完整版实时生成；以下五部预置剧目作为附带兜底，用于静态演示与断网环境。共用同一套数值骨架：每部 17 条合法路径、四结局可达 3 / 4 / 3 / 7，点任意一部直接进入第一幕。
+              主展示的三部课堂剧本之外，五部经典预置剧目作为附带兜底；八部剧目共用同一套数值骨架：每部 17 条合法路径、四结局可达 3 / 4 / 3 / 7。点任意一部直接进入第一幕；课堂剧本可回上方「课堂剧场」直接开演。
               <span className="home__collection">
                 {collection.total > 0 ? (
                   <>
