@@ -2,6 +2,10 @@ import { memo } from 'react'
 import type { ComponentType } from 'react'
 import type { Location } from '@shared/schema'
 import { BusstopPreset } from './Busstop'
+import { FrontierPreset } from './Frontier'
+import { HallPreset } from './Hall'
+import { LakePreset } from './Lake'
+import { PavilionPreset } from './Pavilion'
 import { ClassroomPreset } from './Classroom'
 import { CorridorPreset } from './Corridor'
 import { CourtyardPreset } from './Courtyard'
@@ -14,7 +18,7 @@ import { StairwellPreset } from './Stairwell'
 import { StudioPreset } from './Studio'
 import type { PresetProps } from './types'
 
-/** 全部 10 个地点各有专门预设（D4 的 6 个 + D8 补齐的 4 个）。 */
+/** 全部 14 个地点各有专门预设（D4 的 6 个 + D8 补齐的 4 个 + D19 课堂文史 4 个）。 */
 export const PRESET_LOCATIONS: readonly Location[] = [
   'rooftop',
   'classroom',
@@ -26,6 +30,10 @@ export const PRESET_LOCATIONS: readonly Location[] = [
   'library',
   'gate',
   'busstop',
+  'pavilion',
+  'lake',
+  'frontier',
+  'hall',
 ]
 
 const PRESETS: Partial<Record<Location, ComponentType<PresetProps>>> = {
@@ -39,6 +47,10 @@ const PRESETS: Partial<Record<Location, ComponentType<PresetProps>>> = {
   library: LibraryPreset,
   gate: GatePreset,
   busstop: BusstopPreset,
+  pavilion: PavilionPreset,
+  lake: LakePreset,
+  frontier: FrontierPreset,
+  hall: HallPreset,
 }
 
 export interface LocationPresetProps {

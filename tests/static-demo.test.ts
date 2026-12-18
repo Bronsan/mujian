@@ -29,6 +29,24 @@ describe('静态演示站（VITE_STATIC_DEMO=1）', () => {
     expect(state.rehearsal).toBeNull()
   })
 
+  it('D19：点击课堂实例后开演，静态演示直接进入对应课堂剧本（不是无关种子）', async () => {
+    vi.stubEnv('VITE_STATIC_DEMO', '1')
+    for (const [index, expectedId, title] of [
+      [0, 'seed-yueyang', '岳阳楼记'],
+      [1, 'seed-mulan', '木兰诗'],
+      [2, 'seed-shizuo', '论语·侍坐'],
+    ] as const) {
+      useStoryStore.getState().reset()
+      await useStoryStore.getState().start(COPY.classroomExamples[index].premise, '温暖')
+      const state = useStoryStore.getState()
+      expect(state.phase).toBe('stage')
+      expect(state.story.id).toBe(expectedId)
+      expect(state.story.brief.title).toBe(title)
+      expect(state.story.acts).toHaveLength(3)
+      expect(state.notice).toBe(COPY.notices.staticDemo)
+    }
+  })
+
   it('静态演示下仍可用种子设置入口切换其它剧目', () => {
     vi.stubEnv('VITE_STATIC_DEMO', '1')
     useStoryStore.getState().useSeed('seed-overtime')

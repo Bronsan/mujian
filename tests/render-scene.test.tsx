@@ -241,7 +241,7 @@ describe('Scene 渲染：皮肤（D8）', () => {
 })
 
 describe('Scene 渲染：地点、调色板与角色覆盖', () => {
-  it('10 个地点各有专门预设，且画面非空', () => {
+  it('14 个地点各有专门预设，且画面非空', () => {
     expect([...PRESET_LOCATIONS].sort()).toEqual([...LOCATIONS].sort())
     for (const location of LOCATIONS) {
       const spec: SceneSpec = {

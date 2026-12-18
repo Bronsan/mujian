@@ -21,12 +21,18 @@ const SEED_ALIASES: Record<string, SeedId> = {
   'seed-zero': 'seed-zero',
   overtime: 'seed-overtime',
   'seed-overtime': 'seed-overtime',
+  yueyang: 'seed-yueyang',
+  'seed-yueyang': 'seed-yueyang',
+  mulan: 'seed-mulan',
+  'seed-mulan': 'seed-mulan',
+  shizuo: 'seed-shizuo',
+  'seed-shizuo': 'seed-shizuo',
 }
 
 /**
  * 解析启动参数：
  * - `?demo=1` 直接进入种子剧目（演示模式，零网络）；
- * - `?seed=bus|desk|zero|overtime|piano`（或完整种子 id）配合 demo 选择哪一部种子，缺省《夜半琴声》；
+ * - `?seed=bus|desk|zero|overtime|piano|yueyang|mulan|shizuo`（或完整种子 id）配合 demo 选择哪一部剧目，缺省《夜半琴声》；
  * - `?premise=...` 预填前提（≤120 字）；
  * - `?tone=克制|温暖|悬疑` 预选基调（非法值忽略）。
  */

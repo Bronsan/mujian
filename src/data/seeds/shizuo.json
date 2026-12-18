@@ -1,0 +1,732 @@
+{
+  "version": 1,
+  "story": {
+    "id": "seed-shizuo",
+    "createdAt": 1797530400000,
+    "premise": "《论语·侍坐》孔子问志，四个弟子各言其志——把这段对话排成一出三幕幕布剧。",
+    "brief": {
+      "title": "论语·侍坐",
+      "logline": "杏坛之下，孔子问志，四个弟子各言其志，最后轮到你。",
+      "genre": "成长",
+      "tone": "思辨、温润、从容",
+      "setting": "春秋末年，孔子与弟子闲坐的杏坛厅堂，暮春",
+      "protagonist": "你，曾点，坐在杏坛下鼓瑟的孔门弟子",
+      "dramaticQuestion": "当师兄们都说治国立功，你心里真正向往的志向该怎么说出口？",
+      "themeQuestion": "理想一定要宏大才算理想吗？"
+    },
+    "cast": [
+      {
+        "id": "kongzi",
+        "name": "孔子",
+        "role": "引路人",
+        "identity": "杏坛讲学的先生",
+        "desire": "听弟子各言其志，不急于评判",
+        "secret": "他最喜欢你那番暮春之志，却先让每个人把话说完",
+        "voice": "温和、从容，尾音带笑",
+        "silhouette": "soft",
+        "color": "#9a7b4f"
+      },
+      {
+        "id": "zilu",
+        "name": "子路",
+        "role": "对手",
+        "identity": "孔门大弟子，性急率真",
+        "desire": "治千乘之国，三年使民有勇",
+        "secret": "他抢先开口，是怕先生看不见自己的志向",
+        "voice": "洪亮、直率，不藏锋芒",
+        "silhouette": "sturdy",
+        "color": "#8c5a4a"
+      },
+      {
+        "id": "ranyou",
+        "name": "冉有",
+        "role": "见证者",
+        "identity": "孔门弟子，谨慎谦和",
+        "desire": "治理小国，使百姓富足",
+        "secret": "他觉得自己志向太小，不好意思说出口",
+        "voice": "平稳、克制，字斟句酌",
+        "silhouette": "tall",
+        "color": "#6e8268"
+      }
+    ],
+    "outline": {
+      "title": "论语·侍坐",
+      "logline": "杏坛之下，孔子问志，四个弟子各言其志，最后轮到你。",
+      "acts": [
+        {
+          "index": 1,
+          "title": "各言其志",
+          "goal": "在先生问志后，说出自己的志向",
+          "turn": "子路抢答，冉有谦让，先生只笑不语，轮到你时瑟声渐歇。",
+          "scene": {
+            "theme": "theatre",
+            "palette": "warm",
+            "location": "hall",
+            "time": "dusk",
+            "props": [
+              "chair",
+              "books",
+              "lamp",
+              "cup"
+            ],
+            "mood": "calm",
+            "focus": "杏坛厅堂里的师生"
+          }
+        },
+        {
+          "index": 2,
+          "title": "鼓瑟希",
+          "goal": "在议论纷纷里，想清楚自己真正向往的志向",
+          "turn": "孔子唤你：点，尔何如？瑟声忽然一停。",
+          "scene": {
+            "theme": "theatre",
+            "palette": "pastel",
+            "location": "hall",
+            "time": "night",
+            "props": [
+              "chair",
+              "lamp",
+              "books",
+              "cup"
+            ],
+            "mood": "calm",
+            "focus": "瑟声停下的杏坛"
+          }
+        },
+        {
+          "index": 3,
+          "title": "暮春之志",
+          "goal": "把心里那幅画面说给先生听",
+          "turn": "你说出暮春之志，满座安静，孔子叹曰：吾与点也。",
+          "scene": {
+            "theme": "theatre",
+            "palette": "warm",
+            "location": "lake",
+            "time": "dawn",
+            "props": [
+              "plant",
+              "cup",
+              "books",
+              "lamp"
+            ],
+            "mood": "hopeful",
+            "focus": "暮春时节的沂水之畔"
+          }
+        }
+      ],
+      "endings": [
+        {
+          "id": "e_break",
+          "title": "瑟声中断",
+          "archetype": "崩解",
+          "rule": [
+            {
+              "key": "pressure",
+              "gte": 75
+            }
+          ],
+          "oneLine": "你抱着瑟起身退席，满座的话声像潮水一样把你推远。"
+        },
+        {
+          "id": "e_confess",
+          "title": "吾与点也",
+          "archetype": "坦白",
+          "rule": [
+            {
+              "key": "trust",
+              "gte": 65
+            },
+            {
+              "key": "truth",
+              "gte": 60
+            }
+          ],
+          "oneLine": "你说完暮春之志，孔子点头而叹：吾与点也。"
+        },
+        {
+          "id": "e_letter",
+          "title": "未说出口的志",
+          "archetype": "未寄出的信",
+          "rule": [
+            {
+              "key": "truth",
+              "gte": 65
+            }
+          ],
+          "oneLine": "你在心里排演了千百遍，终究只把志向写在竹简上，没有念出声。"
+        },
+        {
+          "id": "e_ember",
+          "title": "杏坛春风",
+          "archetype": "余温",
+          "rule": [],
+          "oneLine": "日影西斜，众人起身散去，杏花落在案几上。"
+        }
+      ]
+    },
+    "acts": [
+      {
+        "id": "act1",
+        "index": 1,
+        "title": "各言其志",
+        "goal": "在先生问志后，说出自己的志向",
+        "scene": {
+          "theme": "theatre",
+          "palette": "warm",
+          "location": "hall",
+          "time": "dusk",
+          "props": [
+            "chair",
+            "books",
+            "lamp",
+            "cup"
+          ],
+          "mood": "calm",
+          "focus": "杏坛厅堂里的师生"
+        },
+        "beats": [
+          {
+            "id": "a1b1",
+            "speaker": null,
+            "kind": "narration",
+            "text": "暮春的日光斜斜落进杏坛。你坐在席末，指尖搭在瑟弦上，听先生与师兄们闲话。"
+          },
+          {
+            "id": "a1b2",
+            "speaker": "kongzi",
+            "kind": "dialogue",
+            "text": "以吾一日长乎尔，毋吾以也。居则曰：“不吾知也。”如或知尔，则何以哉？"
+          },
+          {
+            "id": "a1b3",
+            "speaker": null,
+            "kind": "narration",
+            "text": "子路几乎没等先生说完，便率先站起身来，衣袖带起一阵风。"
+          },
+          {
+            "id": "a1b4",
+            "speaker": "zilu",
+            "kind": "dialogue",
+            "text": "千乘之国，摄乎大国之间。由也为之，比及三年，可使有勇，且知方也。"
+          },
+          {
+            "id": "a1b5",
+            "speaker": null,
+            "kind": "narration",
+            "text": "先生微微一笑。冉有看了看子路，又看了看先生，慢慢起身。"
+          },
+          {
+            "id": "a1b6",
+            "speaker": "ranyou",
+            "kind": "dialogue",
+            "text": "方六七十，如五六十，求也为之，比及三年，可使足民。如其礼乐，以待君子。"
+          },
+          {
+            "id": "a1b7",
+            "speaker": null,
+            "kind": "narration",
+            "text": "公西华也起身拱手。厅堂里一时安静，只剩你的瑟声还低低响着。"
+          },
+          {
+            "id": "a1b8",
+            "speaker": null,
+            "kind": "inner",
+            "text": "轮到你时，弦音忽然慢了半拍。你心里那幅画面，与他们说的都不一样。"
+          }
+        ],
+        "choices": [
+          {
+            "id": "c1a",
+            "text": "顺着子路的话夸口",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": -12
+              },
+              {
+                "key": "pressure",
+                "delta": 12
+              }
+            ]
+          },
+          {
+            "id": "c1b",
+            "text": "等先生笑过再开口",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": 12
+              },
+              {
+                "key": "truth",
+                "delta": 8
+              }
+            ]
+          },
+          {
+            "id": "c1c",
+            "text": "追问子路何以立人",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": -8
+              },
+              {
+                "key": "truth",
+                "delta": 18
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "act2",
+        "index": 2,
+        "title": "鼓瑟希",
+        "goal": "在议论纷纷里，想清楚自己真正向往的志向",
+        "scene": {
+          "theme": "theatre",
+          "palette": "pastel",
+          "location": "hall",
+          "time": "night",
+          "props": [
+            "chair",
+            "lamp",
+            "books",
+            "cup"
+          ],
+          "mood": "calm",
+          "focus": "瑟声停下的杏坛"
+        },
+        "beats": [
+          {
+            "id": "a2b1",
+            "speaker": null,
+            "kind": "narration",
+            "text": "暮色渐深，灯烛亮起。你的瑟声渐渐稀疏，像雨点落在竹简上。"
+          },
+          {
+            "id": "a2b2",
+            "speaker": "kongzi",
+            "kind": "dialogue",
+            "text": "点，尔何如？"
+          },
+          {
+            "id": "a2b3",
+            "speaker": null,
+            "kind": "narration",
+            "text": "瑟声忽然一停。你放下手，发觉满座都在看你，连窗外的杏枝也像屏住了呼吸。"
+          },
+          {
+            "id": "a2b4",
+            "speaker": null,
+            "kind": "inner",
+            "text": "子路说治国，冉有说富民，公西华说礼乐。可你想起的，却是暮春时一群人走在沂水边的样子。"
+          },
+          {
+            "id": "a2b5",
+            "speaker": "zilu",
+            "kind": "dialogue",
+            "text": "点，你平日里话最少，今日可别只说一句“异乎三子者之撰”。"
+          },
+          {
+            "id": "a2b6",
+            "speaker": "ranyou",
+            "kind": "dialogue",
+            "text": "先生问的是志向。你只管照实说，不必与我们相比。"
+          },
+          {
+            "id": "a2b7",
+            "speaker": null,
+            "kind": "narration",
+            "text": "先生没有催促，只把手中的竹简轻轻合上，像是在等一片叶子自己落下来。"
+          },
+          {
+            "id": "a2b8",
+            "speaker": null,
+            "kind": "inner",
+            "text": "你忽然想：志向非要说得轰轰烈烈，才配叫作志向吗？"
+          }
+        ],
+        "choices": [
+          {
+            "id": "c2a",
+            "text": "说一句场面话",
+            "effects": [
+              {
+                "key": "pressure",
+                "delta": -18
+              },
+              {
+                "key": "truth",
+                "delta": -12
+              }
+            ]
+          },
+          {
+            "id": "c2b",
+            "text": "只谈功名治世",
+            "effects": [
+              {
+                "key": "pressure",
+                "delta": 18
+              },
+              {
+                "key": "truth",
+                "delta": 12
+              }
+            ]
+          },
+          {
+            "id": "c2c",
+            "text": "请先生先说何为志",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": 12
+              },
+              {
+                "key": "truth",
+                "delta": 12
+              }
+            ],
+            "requires": [
+              {
+                "key": "trust",
+                "gte": 62
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "act3",
+        "index": 3,
+        "title": "暮春之志",
+        "goal": "把心里那幅画面说给先生听",
+        "scene": {
+          "theme": "theatre",
+          "palette": "warm",
+          "location": "lake",
+          "time": "dawn",
+          "props": [
+            "plant",
+            "cup",
+            "books",
+            "lamp"
+          ],
+          "mood": "hopeful",
+          "focus": "暮春时节的沂水之畔"
+        },
+        "beats": [
+          {
+            "id": "a3b1",
+            "speaker": null,
+            "kind": "narration",
+            "text": "你直起身，向先生一揖。厅堂外的暮色仿佛退开，露出一条明净的溪水。"
+          },
+          {
+            "id": "a3b2",
+            "speaker": "kongzi",
+            "kind": "dialogue",
+            "text": "何伤乎？亦各言其志也。"
+          },
+          {
+            "id": "a3b3",
+            "speaker": null,
+            "kind": "narration",
+            "text": "你想起暮春三月，新做的春服穿在身上，风从沂水面上来，带着青草与湿土的气息。"
+          },
+          {
+            "id": "a3b4",
+            "speaker": null,
+            "kind": "narration",
+            "text": "五六位成年人，六七个少年，在沂水边洗去一身尘意，再登上高台吹吹风，一路唱着歌回家。"
+          },
+          {
+            "id": "a3b5",
+            "speaker": "zilu",
+            "kind": "dialogue",
+            "text": "就……就这样？不算治国，也不算什么功业？"
+          },
+          {
+            "id": "a3b6",
+            "speaker": null,
+            "kind": "narration",
+            "text": "先生却沉默了很久。灯花轻轻爆了一下，满座都听见他长长叹了一声。"
+          },
+          {
+            "id": "a3b7",
+            "speaker": "kongzi",
+            "kind": "dialogue",
+            "text": "吾与点也。"
+          },
+          {
+            "id": "a3b8",
+            "speaker": null,
+            "kind": "inner",
+            "text": "你抬起头，看见先生眼里的笑意。原来那些没有说出口的向往，也能被听见。"
+          }
+        ],
+        "choices": [
+          {
+            "id": "c3a",
+            "text": "补充一句治国教化",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": 12
+              },
+              {
+                "key": "pressure",
+                "delta": -8
+              }
+            ]
+          },
+          {
+            "id": "c3b",
+            "text": "自嘲志向太小",
+            "effects": [
+              {
+                "key": "pressure",
+                "delta": 8
+              },
+              {
+                "key": "truth",
+                "delta": -8
+              }
+            ]
+          },
+          {
+            "id": "c3c",
+            "text": "说出“浴乎沂”",
+            "effects": [
+              {
+                "key": "truth",
+                "delta": 18
+              },
+              {
+                "key": "pressure",
+                "delta": -18
+              }
+            ],
+            "requires": [
+              {
+                "key": "truth",
+                "gte": 68
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fallback": true
+  },
+  "endings": [
+    {
+      "id": "e_break",
+      "title": "瑟声中断",
+      "archetype": "崩解",
+      "scene": {
+        "theme": "theatre",
+        "palette": "cold",
+        "location": "hall",
+        "time": "night",
+        "props": [
+          "chair",
+          "lamp",
+          "books"
+        ],
+        "mood": "tense",
+        "focus": "空下来的杏坛席位"
+      },
+      "beats": [
+        {
+          "id": "ee_break_b1",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你的手停在弦上，终究没有说出那个画面。"
+        },
+        {
+          "id": "ee_break_b2",
+          "speaker": null,
+          "kind": "narration",
+          "text": "“我还有事，先退席了。”你抱起瑟起身，竹帘在身后轻轻一晃。"
+        },
+        {
+          "id": "ee_break_b3",
+          "speaker": "kongzi",
+          "kind": "dialogue",
+          "text": "点……"
+        },
+        {
+          "id": "ee_break_b4",
+          "speaker": null,
+          "kind": "narration",
+          "text": "先生的声音被夜风带走。你沿着回廊一直走，瑟囊在背上沉甸甸的。"
+        },
+        {
+          "id": "ee_break_b5",
+          "speaker": null,
+          "kind": "narration",
+          "text": "后来你听说，那天的座谈一直谈到很晚。只是你再也没有提起，自己原本想说什么。"
+        }
+      ],
+      "quote": "由也为之，比及三年，可使有勇，且知方也。"
+    },
+    {
+      "id": "e_confess",
+      "title": "吾与点也",
+      "archetype": "坦白",
+      "scene": {
+        "theme": "theatre",
+        "palette": "warm",
+        "location": "hall",
+        "time": "day",
+        "props": [
+          "books",
+          "lamp",
+          "cup",
+          "chair"
+        ],
+        "mood": "hopeful",
+        "focus": "孔子点头的杏坛"
+      },
+      "beats": [
+        {
+          "id": "ee_confess_b1",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你说完了。厅堂里静得能听见灯芯燃烧的细响。"
+        },
+        {
+          "id": "ee_confess_b2",
+          "speaker": null,
+          "kind": "narration",
+          "text": "子路皱着眉，冉有却先笑了。公西华轻轻点头，像是想起了什么很远的事。"
+        },
+        {
+          "id": "ee_confess_b3",
+          "speaker": "kongzi",
+          "kind": "dialogue",
+          "text": "吾与点也。"
+        },
+        {
+          "id": "ee_confess_b4",
+          "speaker": null,
+          "kind": "narration",
+          "text": "先生看着你，眼里没有评判，只有一种被说中心事的温和。"
+        },
+        {
+          "id": "ee_confess_b5",
+          "speaker": null,
+          "kind": "narration",
+          "text": "那一刻你明白：理想不必都是一个模样。有人治国，有人富民，也有人愿让人人各得其所。"
+        }
+      ],
+      "quote": "暮春者，春服既成，冠者五六人，童子六七人，浴乎沂，浴乎沂，咏而归。"
+    },
+    {
+      "id": "e_letter",
+      "title": "未说出口的志",
+      "archetype": "未寄出的信",
+      "scene": {
+        "theme": "theatre",
+        "palette": "pastel",
+        "location": "hall",
+        "time": "dusk",
+        "props": [
+          "books",
+          "letter",
+          "lamp"
+        ],
+        "mood": "calm",
+        "focus": "案上未读的竹简"
+      },
+      "beats": [
+        {
+          "id": "ee_letter_b1",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你张了张口，最后只说：“异乎三子者之撰。”先生让你但说无妨，你却笑着摇了摇头。"
+        },
+        {
+          "id": "ee_letter_b2",
+          "speaker": null,
+          "kind": "narration",
+          "text": "散席后，你独自留在杏坛，把暮春的画面一笔一笔写在竹简上。"
+        },
+        {
+          "id": "ee_letter_b3",
+          "speaker": "ranyou",
+          "kind": "dialogue",
+          "text": "写得真好。为何方才不念给先生听？"
+        },
+        {
+          "id": "ee_letter_b4",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你把竹简收进袖中，说还没想好。其实你只是怕，那样平常的愿望配不上“志向”二字。"
+        },
+        {
+          "id": "ee_letter_b5",
+          "speaker": null,
+          "kind": "narration",
+          "text": "夜风吹动帘影。那卷竹简后来被翻过很多次，边角都磨得温润。"
+        }
+      ],
+      "quote": "居则曰：“不吾知也。”如或知尔，则何以哉？"
+    },
+    {
+      "id": "e_ember",
+      "title": "杏坛春风",
+      "archetype": "余温",
+      "scene": {
+        "theme": "theatre",
+        "palette": "warm",
+        "location": "lake",
+        "time": "dusk",
+        "props": [
+          "plant",
+          "cup",
+          "books"
+        ],
+        "mood": "calm",
+        "focus": "杏花飘落的沂水畔"
+      },
+      "beats": [
+        {
+          "id": "ee_ember_b1",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你说了几句平常话，没有惊天动地，也没有满座惊叹。先生听完，只是轻轻点头。"
+        },
+        {
+          "id": "ee_ember_b2",
+          "speaker": "kongzi",
+          "kind": "dialogue",
+          "text": "各言其志，本就不必相同。"
+        },
+        {
+          "id": "ee_ember_b3",
+          "speaker": null,
+          "kind": "narration",
+          "text": "日影西斜，众人起身散去。杏花落在案几上，也落在你未拨完的瑟弦间。"
+        },
+        {
+          "id": "ee_ember_b4",
+          "speaker": "zilu",
+          "kind": "dialogue",
+          "text": "点，改日再弹一曲。今日这半曲，听得我心里都静了。"
+        },
+        {
+          "id": "ee_ember_b5",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你笑着应下。风从沂水那边吹来，带着一点暮春的暖意。"
+        }
+      ],
+      "quote": "莫春者，春服既成。"
+    }
+  ]
+}

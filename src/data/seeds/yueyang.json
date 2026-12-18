@@ -1,0 +1,733 @@
+{
+  "version": 1,
+  "story": {
+    "id": "seed-yueyang",
+    "createdAt": 1797523200000,
+    "premise": "《岳阳楼记》先天下之忧而忧，后天下之乐而乐——把范仲淹的洞庭湖之夜排成一出三幕幕布剧。",
+    "brief": {
+      "title": "岳阳楼记",
+      "logline": "雨夜登岳阳楼，你听见迁客的叹息，也看见洞庭湖上更重的风浪。",
+      "genre": "成长",
+      "tone": "古典、克制、壮阔",
+      "setting": "北宋庆历年间，岳州洞庭湖畔，秋雨初歇",
+      "protagonist": "你，范仲淹，被贬途中登楼远望的读书人",
+      "dramaticQuestion": "登楼之人，究竟该叹自己的得失，还是看见天下人的忧乐？",
+      "themeQuestion": "当个人失意与家国担当撞在一起，你会把哪一句留给这座楼？"
+    },
+    "cast": [
+      {
+        "id": "teng",
+        "name": "岳州知州",
+        "role": "引路人",
+        "identity": "重修岳阳楼的岳州知州",
+        "desire": "让迁客骚人登楼之后，不只看见自己的得失",
+        "secret": "他重刻旧记文，是想替老友留住一句能撑下去的话",
+        "voice": "沉稳、爽朗，带着湘地口音",
+        "silhouette": "sturdy",
+        "color": "#8a6a4a"
+      },
+      {
+        "id": "zhouzi",
+        "name": "老舟子",
+        "role": "见证者",
+        "identity": "洞庭湖上撑了四十年船的船夫",
+        "desire": "风浪起时，把每一个渡客平安送回岸",
+        "secret": "他曾在风浪里丢过一条船，最懂一船人的分量",
+        "voice": "低哑、慢，夹着水声",
+        "silhouette": "soft",
+        "color": "#5f7d86"
+      },
+      {
+        "id": "hanshi",
+        "name": "寒士",
+        "role": "镜像",
+        "identity": "同被被贬、借酒登楼的失意书生",
+        "desire": "在楼上把一腔委屈都叹尽",
+        "secret": "他嘴上说看破，行囊里却带着写给朝廷的万言书",
+        "voice": "清瘦、急切，句句带刺",
+        "silhouette": "tall",
+        "color": "#8f7b62"
+      }
+    ],
+    "outline": {
+      "title": "岳阳楼记",
+      "logline": "雨夜登岳阳楼，你听见迁客的叹息，也看见洞庭湖上更重的风浪。",
+      "acts": [
+        {
+          "index": 1,
+          "title": "洞庭夜雨",
+          "goal": "登楼听雨，弄清自己为何而忧",
+          "turn": "老舟子指着湖上的风浪说：楼里叹气的，不只你一个。",
+          "scene": {
+            "theme": "theatre",
+            "palette": "cold",
+            "location": "pavilion",
+            "time": "rain",
+            "props": [
+              "railing",
+              "rain",
+              "lamp",
+              "letter"
+            ],
+            "mood": "tense",
+            "focus": "雨夜洞庭湖畔的岳阳楼"
+          }
+        },
+        {
+          "index": 2,
+          "title": "阴风浊浪",
+          "goal": "在风雨与旧记文之间，看清“忧”从何而来",
+          "turn": "老舟子说破：他丢过船，才知一船人的安危比自己的委屈重。",
+          "scene": {
+            "theme": "theatre",
+            "palette": "cold",
+            "location": "lake",
+            "time": "rain",
+            "props": [
+              "rain",
+              "umbrella",
+              "lamp",
+              "railing"
+            ],
+            "mood": "tense",
+            "focus": "浊浪排空的洞庭湖面"
+          }
+        },
+        {
+          "index": 3,
+          "title": "春和景明",
+          "goal": "决定把怎样的心事留在岳阳楼上",
+          "turn": "天光破云，寒士问：除了在楼上叹气，我们还能写点什么？",
+          "scene": {
+            "theme": "theatre",
+            "palette": "warm",
+            "location": "pavilion",
+            "time": "dawn",
+            "props": [
+              "railing",
+              "moon",
+              "lamp",
+              "letter"
+            ],
+            "mood": "hopeful",
+            "focus": "春和景明时的岳阳楼"
+          }
+        }
+      ],
+      "endings": [
+        {
+          "id": "e_break",
+          "title": "雨夜下楼",
+          "archetype": "崩解",
+          "rule": [
+            {
+              "key": "pressure",
+              "gte": 75
+            }
+          ],
+          "oneLine": "雨太大，你独自走下岳阳楼，把满腹心事留在了空荡荡的楼梯上。"
+        },
+        {
+          "id": "e_confess",
+          "title": "先忧后乐",
+          "archetype": "坦白",
+          "rule": [
+            {
+              "key": "trust",
+              "gte": 65
+            },
+            {
+              "key": "truth",
+              "gte": 60
+            }
+          ],
+          "oneLine": "你把“先天下之忧而忧，后天下之乐而乐”题在楼上，也写进了自己往后的路。"
+        },
+        {
+          "id": "e_letter",
+          "title": "未寄的记文",
+          "archetype": "未寄出的信",
+          "rule": [
+            {
+              "key": "truth",
+              "gte": 65
+            }
+          ],
+          "oneLine": "你写完了整篇记文，却把它折好压在案头，没有交给刻工。"
+        },
+        {
+          "id": "e_ember",
+          "title": "洞庭依旧",
+          "archetype": "余温",
+          "rule": [],
+          "oneLine": "雨停了，楼修好了，你带着一身湖风回到书斋。"
+        }
+      ]
+    },
+    "acts": [
+      {
+        "id": "act1",
+        "index": 1,
+        "title": "洞庭夜雨",
+        "goal": "登楼听雨，弄清自己为何而忧",
+        "scene": {
+          "theme": "theatre",
+          "palette": "cold",
+          "location": "pavilion",
+          "time": "rain",
+          "props": [
+            "railing",
+            "rain",
+            "lamp",
+            "letter"
+          ],
+          "mood": "tense",
+          "focus": "雨夜洞庭湖畔的岳阳楼"
+        },
+        "beats": [
+          {
+            "id": "a1b1",
+            "speaker": null,
+            "kind": "narration",
+            "text": "秋雨连下了半月。你被贬到岳州，第一次登上重修中的岳阳楼，檐角的风把衣襟吹得猎猎作响。"
+          },
+          {
+            "id": "a1b2",
+            "speaker": null,
+            "kind": "narration",
+            "text": "知州在楼上备了一盏灯。他说楼快修好了，只差一篇能镇得住洞庭水气的记文。"
+          },
+          {
+            "id": "a1b3",
+            "speaker": "teng",
+            "kind": "dialogue",
+            "text": "先别急着叹气。你且听听，这雨里的洞庭湖，今夜有几重浪。"
+          },
+          {
+            "id": "a1b4",
+            "speaker": null,
+            "kind": "inner",
+            "text": "你望着湖面，忽然想起自己一路南来的委屈：这楼若是只为迁客骚人叹气而建，未免太小。"
+          },
+          {
+            "id": "a1b5",
+            "speaker": "zhouzi",
+            "kind": "dialogue",
+            "text": "楼上的客官，雨大浪急，湖上还有没归港的船呢。"
+          },
+          {
+            "id": "a1b6",
+            "speaker": null,
+            "kind": "narration",
+            "text": "你顺着老舟子指的方向看去，雾里果然有一点将熄未熄的渔火，在浪尖上一沉一浮。"
+          },
+          {
+            "id": "a1b7",
+            "speaker": "hanshi",
+            "kind": "dialogue",
+            "text": "修什么楼，写什么记！不过是失意人借个高处，把牢骚说给风听罢了。"
+          },
+          {
+            "id": "a1b8",
+            "speaker": null,
+            "kind": "narration",
+            "text": "寒士把酒盏重重一放。檐下水珠连成线，正落在你摊开的空白纸页上。"
+          }
+        ],
+        "choices": [
+          {
+            "id": "c1a",
+            "text": "叹一句“迁客之悲”",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": -12
+              },
+              {
+                "key": "pressure",
+                "delta": 12
+              }
+            ]
+          },
+          {
+            "id": "c1b",
+            "text": "问老舟子湖上风浪",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": 12
+              },
+              {
+                "key": "truth",
+                "delta": 8
+              }
+            ]
+          },
+          {
+            "id": "c1c",
+            "text": "翻开楼中旧记文",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": -8
+              },
+              {
+                "key": "truth",
+                "delta": 18
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "act2",
+        "index": 2,
+        "title": "阴风浊浪",
+        "goal": "在风雨与旧记文之间，看清“忧”从何而来",
+        "scene": {
+          "theme": "theatre",
+          "palette": "cold",
+          "location": "lake",
+          "time": "rain",
+          "props": [
+            "rain",
+            "umbrella",
+            "lamp",
+            "railing"
+          ],
+          "mood": "tense",
+          "focus": "浊浪排空的洞庭湖面"
+        },
+        "beats": [
+          {
+            "id": "a2b1",
+            "speaker": null,
+            "kind": "narration",
+            "text": "雨势更急。你随老舟子下到湖岸，浊浪拍着石阶，冷风把伞骨吹得直响。"
+          },
+          {
+            "id": "a2b2",
+            "speaker": "zhouzi",
+            "kind": "dialogue",
+            "text": "我在这湖上撑了四十年船，也丢过一条船。那以后我才晓得，愁不是不能有，是不能只装自己。"
+          },
+          {
+            "id": "a2b3",
+            "speaker": null,
+            "kind": "inner",
+            "text": "你想起寒士的牢骚，又想起楼上那盏替晚归人留着的灯。"
+          },
+          {
+            "id": "a2b4",
+            "speaker": "hanshi",
+            "kind": "dialogue",
+            "text": "你倒说说，若不叹自己的苦，谁还替我们这些被贬的人说话？"
+          },
+          {
+            "id": "a2b5",
+            "speaker": null,
+            "kind": "narration",
+            "text": "浪头打湿了你的鞋面。远处楼影沉沉，像一枚压在湖面上的旧印。"
+          },
+          {
+            "id": "a2b6",
+            "speaker": "teng",
+            "kind": "dialogue",
+            "text": "楼里有一卷旧记文，记着前朝迁客的名字。你要看，便随我上楼；不看，也可在岸上等雨停。"
+          },
+          {
+            "id": "a2b7",
+            "speaker": null,
+            "kind": "inner",
+            "text": "你摸了摸怀里的笔。写自己的委屈容易，写别人的风浪却难。"
+          },
+          {
+            "id": "a2b8",
+            "speaker": null,
+            "kind": "narration",
+            "text": "风忽然停了一瞬，湖心那点渔火终于靠了岸。你听见远处有人长长舒了一口气。"
+          }
+        ],
+        "choices": [
+          {
+            "id": "c2a",
+            "text": "下楼避雨，不再追问",
+            "effects": [
+              {
+                "key": "pressure",
+                "delta": -18
+              },
+              {
+                "key": "truth",
+                "delta": -12
+              }
+            ]
+          },
+          {
+            "id": "c2b",
+            "text": "把愁绪写满楼壁",
+            "effects": [
+              {
+                "key": "pressure",
+                "delta": 18
+              },
+              {
+                "key": "truth",
+                "delta": 12
+              }
+            ]
+          },
+          {
+            "id": "c2c",
+            "text": "请知州讲旧事",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": 12
+              },
+              {
+                "key": "truth",
+                "delta": 12
+              }
+            ],
+            "requires": [
+              {
+                "key": "trust",
+                "gte": 62
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "act3",
+        "index": 3,
+        "title": "春和景明",
+        "goal": "决定把怎样的心事留在岳阳楼上",
+        "scene": {
+          "theme": "theatre",
+          "palette": "warm",
+          "location": "pavilion",
+          "time": "dawn",
+          "props": [
+            "railing",
+            "moon",
+            "lamp",
+            "letter"
+          ],
+          "mood": "hopeful",
+          "focus": "春和景明时的岳阳楼"
+        },
+        "beats": [
+          {
+            "id": "a3b1",
+            "speaker": null,
+            "kind": "narration",
+            "text": "天光破云，洞庭湖上浮起一层薄金。楼前的雨痕还没干，檐角已经亮了起来。"
+          },
+          {
+            "id": "a3b2",
+            "speaker": "hanshi",
+            "kind": "dialogue",
+            "text": "天晴了。你说，咱们这些被贬的人，除了在这楼上叹气，还能写点什么？"
+          },
+          {
+            "id": "a3b3",
+            "speaker": "zhouzi",
+            "kind": "dialogue",
+            "text": "客官，湖上今日无风。渡船都出港了，连昨夜那点渔火也亮堂了。"
+          },
+          {
+            "id": "a3b4",
+            "speaker": null,
+            "kind": "inner",
+            "text": "你望着“衔远山，吞长江”的湖面，忽然明白：楼不只是看风景的高处，也是看人心的窗口。"
+          },
+          {
+            "id": "a3b5",
+            "speaker": "teng",
+            "kind": "dialogue",
+            "text": "记文还没落笔。你来写，或只题一句，都由你。"
+          },
+          {
+            "id": "a3b6",
+            "speaker": null,
+            "kind": "narration",
+            "text": "寒士磨好了墨，老舟子把一方晒干的湖石压在纸角。满楼安静，只听见远处桨声。"
+          },
+          {
+            "id": "a3b7",
+            "speaker": null,
+            "kind": "inner",
+            "text": "你想起自己的失意，也想起湖上未归的船、岸上等灯的人。"
+          },
+          {
+            "id": "a3b8",
+            "speaker": null,
+            "kind": "narration",
+            "text": "笔尖悬在纸上，第一滴墨将落未落。"
+          }
+        ],
+        "choices": [
+          {
+            "id": "c3a",
+            "text": "把万言书交给知州",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": 12
+              },
+              {
+                "key": "pressure",
+                "delta": -8
+              }
+            ]
+          },
+          {
+            "id": "c3b",
+            "text": "只留一句个人感慨",
+            "effects": [
+              {
+                "key": "pressure",
+                "delta": 8
+              },
+              {
+                "key": "truth",
+                "delta": -8
+              }
+            ]
+          },
+          {
+            "id": "c3c",
+            "text": "题下“先忧后乐”",
+            "effects": [
+              {
+                "key": "truth",
+                "delta": 18
+              },
+              {
+                "key": "pressure",
+                "delta": -18
+              }
+            ],
+            "requires": [
+              {
+                "key": "truth",
+                "gte": 68
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fallback": true
+  },
+  "endings": [
+    {
+      "id": "e_break",
+      "title": "雨夜下楼",
+      "archetype": "崩解",
+      "scene": {
+        "theme": "theatre",
+        "palette": "cold",
+        "location": "lake",
+        "time": "night",
+        "props": [
+          "rain",
+          "umbrella",
+          "lamp"
+        ],
+        "mood": "tense",
+        "focus": "雨夜离去的湖岸"
+      },
+      "beats": [
+        {
+          "id": "ee_break_b1",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你说不下去。雨声把每一个字都压回了喉咙里。"
+        },
+        {
+          "id": "ee_break_b2",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你转身下楼，木阶在脚下发出空洞的回响。楼上的灯还亮着，却没有一盏为你留。"
+        },
+        {
+          "id": "ee_break_b3",
+          "speaker": "zhouzi",
+          "kind": "dialogue",
+          "text": "客官，雨大——至少把伞带上！"
+        },
+        {
+          "id": "ee_break_b4",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你没有回头。洞庭湖的浪声在身后合拢，像一扇关上的门。"
+        },
+        {
+          "id": "ee_break_b5",
+          "speaker": null,
+          "kind": "narration",
+          "text": "后来楼修好了，记文也刻上了。只是没有人知道，那一夜你曾离一句答案那么近。"
+        }
+      ],
+      "quote": "登斯楼也，则有去国怀乡，忧谗畏讥。"
+    },
+    {
+      "id": "e_confess",
+      "title": "先忧后乐",
+      "archetype": "坦白",
+      "scene": {
+        "theme": "theatre",
+        "palette": "warm",
+        "location": "pavilion",
+        "time": "dawn",
+        "props": [
+          "railing",
+          "lamp",
+          "letter",
+          "moon"
+        ],
+        "mood": "hopeful",
+        "focus": "题字的岳阳楼粉墙"
+      },
+      "beats": [
+        {
+          "id": "ee_confess_b1",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你落下笔，先写洞庭的浪，再写登楼的人。写到“先天下之忧而忧，后天下之乐而乐”时，满楼忽然静了。"
+        },
+        {
+          "id": "ee_confess_b2",
+          "speaker": "teng",
+          "kind": "dialogue",
+          "text": "好一句“先忧后乐”。这楼有了这句话，才算真正修完。"
+        },
+        {
+          "id": "ee_confess_b3",
+          "speaker": "zhouzi",
+          "kind": "dialogue",
+          "text": "客官，往后湖上起风，我撑船经过，也要念一念这句。"
+        },
+        {
+          "id": "ee_confess_b4",
+          "speaker": "hanshi",
+          "kind": "dialogue",
+          "text": "他默默把万言书收进行囊，朝你拱了拱手。"
+        },
+        {
+          "id": "ee_confess_b5",
+          "speaker": null,
+          "kind": "narration",
+          "text": "晨光照在新刻的字上。你放下笔，第一次觉得被贬的路也能通向远处。"
+        }
+      ],
+      "quote": "先天下之忧而忧，后天下之乐而乐。"
+    },
+    {
+      "id": "e_letter",
+      "title": "未寄的记文",
+      "archetype": "未寄出的信",
+      "scene": {
+        "theme": "theatre",
+        "palette": "warm",
+        "location": "pavilion",
+        "time": "dusk",
+        "props": [
+          "lamp",
+          "letter",
+          "chair",
+          "window"
+        ],
+        "mood": "calm",
+        "focus": "案头未交的记文稿"
+      },
+      "beats": [
+        {
+          "id": "ee_letter_b1",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你在灯下写完了最后一字，又从头读了一遍。窗外的洞庭湖水声平稳，像什么都没发生。"
+        },
+        {
+          "id": "ee_letter_b2",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你把稿纸折好，压在砚台下面。知州派人来问过三次，你都说还没有想好。"
+        },
+        {
+          "id": "ee_letter_b3",
+          "speaker": "hanshi",
+          "kind": "dialogue",
+          "text": "写都写了，为何不交？"
+        },
+        {
+          "id": "ee_letter_b4",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你望着纸上未干的墨迹，忽然分不清自己是在等一个更好的句子，还是在等自己真的相信它。"
+        },
+        {
+          "id": "ee_letter_b5",
+          "speaker": null,
+          "kind": "narration",
+          "text": "楼最终刻上了别人的记文。你的那一篇，一直留在行囊深处。"
+        }
+      ],
+      "quote": "不以物喜，不以己悲；居庙堂之高则忧其民。"
+    },
+    {
+      "id": "e_ember",
+      "title": "洞庭依旧",
+      "archetype": "余温",
+      "scene": {
+        "theme": "theatre",
+        "palette": "warm",
+        "location": "lake",
+        "time": "day",
+        "props": [
+          "railing",
+          "moon",
+          "plant"
+        ],
+        "mood": "calm",
+        "focus": "风平浪静的洞庭湖"
+      },
+      "beats": [
+        {
+          "id": "ee_ember_b1",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你没有题字，也没有留下万言书。晨光里，洞庭湖像一面被人轻轻擦亮的铜镜。"
+        },
+        {
+          "id": "ee_ember_b2",
+          "speaker": "zhouzi",
+          "kind": "dialogue",
+          "text": "客官，今日湖上无风，渡船都出港了。"
+        },
+        {
+          "id": "ee_ember_b3",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你朝老舟子点头，又回头望了一眼飞檐。楼上有人凭栏，也有人正往楼上走。"
+        },
+        {
+          "id": "ee_ember_b4",
+          "speaker": "teng",
+          "kind": "dialogue",
+          "text": "记文的事，日后再议。楼先开着，谁来都能登。"
+        },
+        {
+          "id": "ee_ember_b5",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你带着一身湖风回到书斋。那句没说出口的话，在往后的某个黄昏，又轻轻浮上心头。"
+        }
+      ],
+      "quote": "览物之情，得无异乎？"
+    }
+  ]
+}

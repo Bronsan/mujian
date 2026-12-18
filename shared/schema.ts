@@ -11,6 +11,7 @@ export type StateKey = z.infer<typeof StateKey>
 export const LOCATIONS = [
   'classroom', 'rooftop', 'corridor', 'stairwell', 'dorm',
   'courtyard', 'studio', 'library', 'gate', 'busstop',
+  'pavilion', 'lake', 'frontier', 'hall',
 ] as const
 export const Location = z.enum(LOCATIONS)
 export type Location = z.infer<typeof Location>

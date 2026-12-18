@@ -86,14 +86,20 @@ for (const name of allAssets) {
 // 种子剧本内容应打进构建产物（断网 / 兜底不依赖网络请求）
 const allJsFiles = allAssets.filter((name) => name.endsWith('.js'))
 const bundledText = allJsFiles.map((name) => readFileSync(join(assetsDir, name), 'utf8')).join('\n')
-const seedTitles = ['《夜半琴声》', '《最后一班校车》', '《第七个工位》', '《零点协议》', '《加时赛》']
+const builtinTitles = ['《夜半琴声》', '《最后一班校车》', '《第七个工位》', '《零点协议》', '《加时赛》']
+const classroomTitles = ['岳阳楼记', '木兰诗', '论语·侍坐']
+const seedTitles = [...builtinTitles, ...classroomTitles]
 const seedMarkers = [
-  ...seedTitles.map((title) => [title.slice(1, -1), title]),
+  ...builtinTitles.map((title) => [title.slice(1, -1), title]),
+  ...classroomTitles.map((title) => [title, title]),
   ['seed-night-piano', 'seed-night-piano'],
   ['seed-bus', 'seed-bus'],
   ['seed-desk', 'seed-desk'],
   ['seed-zero', 'seed-zero'],
   ['seed-overtime', 'seed-overtime'],
+  ['seed-yueyang', 'seed-yueyang'],
+  ['seed-mulan', 'seed-mulan'],
+  ['seed-shizuo', 'seed-shizuo'],
   ['把话说出口', '结局「把话说出口」'],
 ]
 const missingSeeds = seedMarkers.filter(([marker]) => !bundledText.includes(marker)).map(([, label]) => label)
@@ -119,9 +125,9 @@ for (const chunk of lazyChunks) {
 console.log(`[bundle] 导演视图独立懒加载 chunk：${directorLazy ? '✓' : '✗ 未找到 DirectorOverlay-*.js'}`)
 
 if (missingSeeds.length === 0) {
-  console.log(`[bundle] 五部种子剧本已打包：✓（${seedTitles.join(' / ')}；5 个 seed id 均在产物内）`)
+  console.log(`[bundle] 五部种子 + 三部课堂实例剧本已打包：✓（${seedTitles.join(' / ')}；8 个 seed id 均在产物内）`)
 } else {
-  console.log(`[bundle] 五部种子剧本已打包：✗ 缺少 ${missingSeeds.join('、')}`)
+  console.log(`[bundle] 五部种子 + 三部课堂实例剧本已打包：✗ 缺少 ${missingSeeds.join('、')}`)
 }
 
 const problems = []

@@ -1,0 +1,732 @@
+{
+  "version": 1,
+  "story": {
+    "id": "seed-mulan",
+    "createdAt": 1797526800000,
+    "premise": "《木兰诗》可汗大点兵，木兰替父从军——把这首北朝民歌排成一出三幕幕布剧。",
+    "brief": {
+      "title": "木兰诗",
+      "logline": "军帖连夜送到，木兰放下织机，决定替年迈的父亲走一趟边关。",
+      "genre": "成长",
+      "tone": "刚健、温情、爽利",
+      "setting": "北魏年间，黄河岸边的故园与边关，暮色与霜风",
+      "protagonist": "你，木兰，停下织机、换上战袍的少女",
+      "dramaticQuestion": "十二年边关岁月，你要守住身份，还是守住同袍与家？",
+      "themeQuestion": "当家国需要有人站出来，你会怎样安放自己的名字？"
+    },
+    "cast": [
+      {
+        "id": "kehan",
+        "name": "可汗",
+        "role": "引路人",
+        "identity": "大点兵的君主",
+        "desire": "守住边关，让百姓安睡",
+        "secret": "他早看出你并非男儿，却想看看一个女子能走多远",
+        "voice": "洪亮、简短，不怒自威",
+        "silhouette": "sturdy",
+        "color": "#8a5a3c"
+      },
+      {
+        "id": "fuqin",
+        "name": "老父",
+        "role": "见证者",
+        "identity": "年迈的退伍老兵",
+        "desire": "不让女儿替自己上战场",
+        "secret": "他夜里偷偷磨好了旧弓，还是没拦住女儿",
+        "voice": "苍老、温和，说话很慢",
+        "silhouette": "soft",
+        "color": "#7d7468"
+      },
+      {
+        "id": "tongpao",
+        "name": "同袍",
+        "role": "镜像",
+        "identity": "与木兰并肩十二年的同营士兵",
+        "desire": "活着一起回家",
+        "secret": "他早在黄河边认出木兰，却一直没说破",
+        "voice": "直爽、带笑，嗓门很大",
+        "silhouette": "tall",
+        "color": "#5f7a6a"
+      }
+    ],
+    "outline": {
+      "title": "木兰诗",
+      "logline": "军帖连夜送到，木兰放下织机，决定替年迈的父亲走一趟边关。",
+      "acts": [
+        {
+          "index": 1,
+          "title": "停机叹息",
+          "goal": "瞒过家人，替父应征",
+          "turn": "父亲把军帖收进袖中，你却在夜里牵出了那匹老马。",
+          "scene": {
+            "theme": "theatre",
+            "palette": "warm",
+            "location": "hall",
+            "time": "night",
+            "props": [
+              "lamp",
+              "window",
+              "mirror",
+              "letter"
+            ],
+            "mood": "calm",
+            "focus": "深夜织机旁的厅堂"
+          }
+        },
+        {
+          "index": 2,
+          "title": "关山度若飞",
+          "goal": "在十二年的边关岁月里守住身份与同袍",
+          "turn": "黄河边的夜风里，同袍说他早就认出了你。",
+          "scene": {
+            "theme": "theatre",
+            "palette": "cold",
+            "location": "frontier",
+            "time": "night",
+            "props": [
+              "moon",
+              "lamp",
+              "railing",
+              "rain"
+            ],
+            "mood": "tense",
+            "focus": "寒光照铁衣的边关"
+          }
+        },
+        {
+          "index": 3,
+          "title": "明堂辞官",
+          "goal": "决定战功与高官面前要什么",
+          "turn": "可汗问你想要什么赏赐，满朝都在等你开口。",
+          "scene": {
+            "theme": "theatre",
+            "palette": "warm",
+            "location": "hall",
+            "time": "day",
+            "props": [
+              "chair",
+              "cup",
+              "letter",
+              "lamp"
+            ],
+            "mood": "hopeful",
+            "focus": "天子坐明堂的大殿"
+          }
+        }
+      ],
+      "endings": [
+        {
+          "id": "e_break",
+          "title": "关山孤骑",
+          "archetype": "崩解",
+          "rule": [
+            {
+              "key": "pressure",
+              "gte": 75
+            }
+          ],
+          "oneLine": "你在军帐里撑不住，趁夜独自策马离开营地，把十二年的名字留在雪地上。"
+        },
+        {
+          "id": "e_confess",
+          "title": "还我女儿装",
+          "archetype": "坦白",
+          "rule": [
+            {
+              "key": "trust",
+              "gte": 65
+            },
+            {
+              "key": "truth",
+              "gte": 60
+            }
+          ],
+          "oneLine": "你脱下战袍，换上旧时衣裳，同袍在门口笑着喊出你的名字。"
+        },
+        {
+          "id": "e_letter",
+          "title": "未寄家书",
+          "archetype": "未寄出的信",
+          "rule": [
+            {
+              "key": "truth",
+              "gte": 65
+            }
+          ],
+          "oneLine": "你带着十二年的军功回到故乡，只把一封没寄出的家书压在箱底。"
+        },
+        {
+          "id": "e_ember",
+          "title": "故乡月明",
+          "archetype": "余温",
+          "rule": [],
+          "oneLine": "战事平息，你回到院里，听见织机声又响起来。"
+        }
+      ]
+    },
+    "acts": [
+      {
+        "id": "act1",
+        "index": 1,
+        "title": "停机叹息",
+        "goal": "瞒过家人，替父应征",
+        "scene": {
+          "theme": "theatre",
+          "palette": "warm",
+          "location": "hall",
+          "time": "night",
+          "props": [
+            "lamp",
+            "window",
+            "mirror",
+            "letter"
+          ],
+          "mood": "calm",
+          "focus": "深夜织机旁的厅堂"
+        },
+        "beats": [
+          {
+            "id": "a1b1",
+            "speaker": null,
+            "kind": "narration",
+            "text": "夜漏将尽，织机还在响。你停下梭子，听见门外马蹄声急促地停在院前。"
+          },
+          {
+            "id": "a1b2",
+            "speaker": null,
+            "kind": "narration",
+            "text": "军帖贴在门板上，一行墨字压得人喘不过气：可汗大点兵，卷卷有爷名。"
+          },
+          {
+            "id": "a1b3",
+            "speaker": "fuqin",
+            "kind": "dialogue",
+            "text": "阿爷老了，弓都拉不满。这兵役，我去便是。"
+          },
+          {
+            "id": "a1b4",
+            "speaker": null,
+            "kind": "inner",
+            "text": "你看着父亲微驼的背，又看看墙上那副旧甲，胸口像被什么堵住了。"
+          },
+          {
+            "id": "a1b5",
+            "speaker": "tongpao",
+            "kind": "dialogue",
+            "text": "木兰！明日五更点卯，你在家好好照看阿爷。我先走一步！"
+          },
+          {
+            "id": "a1b6",
+            "speaker": null,
+            "kind": "narration",
+            "text": "同袍的声音隔着院墙传来。你低头，手里还攥着织了一半的布。"
+          },
+          {
+            "id": "a1b7",
+            "speaker": "fuqin",
+            "kind": "dialogue",
+            "text": "东市买骏马，西市买鞍具——这些事，不必你操心。"
+          },
+          {
+            "id": "a1b8",
+            "speaker": null,
+            "kind": "narration",
+            "text": "父亲把军帖折好收进袖中。院里月光清冷，照着你昨夜偷偷量好的战靴尺寸。"
+          }
+        ],
+        "choices": [
+          {
+            "id": "c1a",
+            "text": "劝父亲称病不去",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": -12
+              },
+              {
+                "key": "pressure",
+                "delta": 12
+              }
+            ]
+          },
+          {
+            "id": "c1b",
+            "text": "说出替父从军的决定",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": 12
+              },
+              {
+                "key": "truth",
+                "delta": 8
+              }
+            ]
+          },
+          {
+            "id": "c1c",
+            "text": "夜里翻看军帖旧名",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": -8
+              },
+              {
+                "key": "truth",
+                "delta": 18
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "act2",
+        "index": 2,
+        "title": "关山度若飞",
+        "goal": "在十二年的边关岁月里守住身份与同袍",
+        "scene": {
+          "theme": "theatre",
+          "palette": "cold",
+          "location": "frontier",
+          "time": "night",
+          "props": [
+            "moon",
+            "lamp",
+            "railing",
+            "rain"
+          ],
+          "mood": "tense",
+          "focus": "寒光照铁衣的边关"
+        },
+        "beats": [
+          {
+            "id": "a2b1",
+            "speaker": null,
+            "kind": "narration",
+            "text": "朔风卷着雪粒。你已是军中一名老兵，铁衣上结着薄霜，黄河在远处沉闷地响。"
+          },
+          {
+            "id": "a2b2",
+            "speaker": "tongpao",
+            "kind": "dialogue",
+            "text": "木兰，今夜巡营你别逞强。那年黄河边你替大家挡的那一刀，我到现在还记着。"
+          },
+          {
+            "id": "a2b3",
+            "speaker": null,
+            "kind": "inner",
+            "text": "你在军中十二年，学会了不照镜子，也学会了把声音压低。可每逢月圆，还是会想起织机声。"
+          },
+          {
+            "id": "a2b4",
+            "speaker": "kehan",
+            "kind": "dialogue",
+            "text": "前锋营报捷。领军的那个校尉，可愿说说，这一仗为何非打不可？"
+          },
+          {
+            "id": "a2b5",
+            "speaker": null,
+            "kind": "narration",
+            "text": "你抬头望向帅帐外的月色。关山重重，每一座烽火台下都有人守着不肯退。"
+          },
+          {
+            "id": "a2b6",
+            "speaker": "tongpao",
+            "kind": "dialogue",
+            "text": "我有时候想，等仗打完了，咱们这些没名字的小兵，谁会记得？"
+          },
+          {
+            "id": "a2b7",
+            "speaker": null,
+            "kind": "inner",
+            "text": "你摸了摸怀里的旧军帖，那上面有父亲的名字，如今也有你的。"
+          },
+          {
+            "id": "a2b8",
+            "speaker": null,
+            "kind": "narration",
+            "text": "更鼓响过三声。远处敌营的火光忽明忽暗，像一条伏在夜色里的河。"
+          }
+        ],
+        "choices": [
+          {
+            "id": "c2a",
+            "text": "把战功让给别人",
+            "effects": [
+              {
+                "key": "pressure",
+                "delta": -18
+              },
+              {
+                "key": "truth",
+                "delta": -12
+              }
+            ]
+          },
+          {
+            "id": "c2b",
+            "text": "独自冒进，想早日结束战争",
+            "effects": [
+              {
+                "key": "pressure",
+                "delta": 18
+              },
+              {
+                "key": "truth",
+                "delta": 12
+              }
+            ]
+          },
+          {
+            "id": "c2c",
+            "text": "向同袍坦白身份",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": 12
+              },
+              {
+                "key": "truth",
+                "delta": 12
+              }
+            ],
+            "requires": [
+              {
+                "key": "trust",
+                "gte": 62
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "act3",
+        "index": 3,
+        "title": "明堂辞官",
+        "goal": "决定战功与高官面前要什么",
+        "scene": {
+          "theme": "theatre",
+          "palette": "warm",
+          "location": "hall",
+          "time": "day",
+          "props": [
+            "chair",
+            "cup",
+            "letter",
+            "lamp"
+          ],
+          "mood": "hopeful",
+          "focus": "天子坐明堂的大殿"
+        },
+        "beats": [
+          {
+            "id": "a3b1",
+            "speaker": null,
+            "kind": "narration",
+            "text": "十二年过去，战事平息。你随大军回到朝堂，脱去头盔，束起长发，站在满朝文武之间。"
+          },
+          {
+            "id": "a3b2",
+            "speaker": "kehan",
+            "kind": "dialogue",
+            "text": "木兰，你屡立战功，我要赏你尚书郎之位。你说，你想要什么？"
+          },
+          {
+            "id": "a3b3",
+            "speaker": null,
+            "kind": "inner",
+            "text": "满殿的目光落在你身上。你想起老父的弓、同袍的笑，还有故乡院里那台织机。"
+          },
+          {
+            "id": "a3b4",
+            "speaker": "tongpao",
+            "kind": "dialogue",
+            "text": "去吧，木兰。这是你应得的。"
+          },
+          {
+            "id": "a3b5",
+            "speaker": null,
+            "kind": "narration",
+            "text": "你认出了他。十二年前在院墙外喊你点卯的少年，如今也添了风霜。"
+          },
+          {
+            "id": "a3b6",
+            "speaker": "kehan",
+            "kind": "dialogue",
+            "text": "怎么，嫌官小？还是另有心愿？"
+          },
+          {
+            "id": "a3b7",
+            "speaker": null,
+            "kind": "inner",
+            "text": "你忽然明白，自己从军从来不是为了站在这里。你要守的，早已在来的路上。"
+          },
+          {
+            "id": "a3b8",
+            "speaker": null,
+            "kind": "narration",
+            "text": "殿外春风穿过长廊，吹动你袖口磨旧的针脚。你向前一步，准备开口。"
+          }
+        ],
+        "choices": [
+          {
+            "id": "c3a",
+            "text": "跪谢封赏，愿为朝廷效力",
+            "effects": [
+              {
+                "key": "trust",
+                "delta": 12
+              },
+              {
+                "key": "pressure",
+                "delta": -8
+              }
+            ]
+          },
+          {
+            "id": "c3b",
+            "text": "只求黄金，回乡享乐",
+            "effects": [
+              {
+                "key": "pressure",
+                "delta": 8
+              },
+              {
+                "key": "truth",
+                "delta": -8
+              }
+            ]
+          },
+          {
+            "id": "c3c",
+            "text": "愿驰千里足，送儿还故乡",
+            "effects": [
+              {
+                "key": "truth",
+                "delta": 18
+              },
+              {
+                "key": "pressure",
+                "delta": -18
+              }
+            ],
+            "requires": [
+              {
+                "key": "truth",
+                "gte": 68
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fallback": true
+  },
+  "endings": [
+    {
+      "id": "e_break",
+      "title": "关山孤骑",
+      "archetype": "崩解",
+      "scene": {
+        "theme": "theatre",
+        "palette": "cold",
+        "location": "frontier",
+        "time": "night",
+        "props": [
+          "moon",
+          "railing",
+          "lamp"
+        ],
+        "mood": "tense",
+        "focus": "空荡的边关营帐"
+      },
+      "beats": [
+        {
+          "id": "ee_break_b1",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你再也撑不住了。夜深时，你解下营门的马绳，翻身上了那匹老马。"
+        },
+        {
+          "id": "ee_break_b2",
+          "speaker": null,
+          "kind": "narration",
+          "text": "雪落在铁衣上，很快积成薄薄一层。你没有回头，也不敢回头。"
+        },
+        {
+          "id": "ee_break_b3",
+          "speaker": "tongpao",
+          "kind": "dialogue",
+          "text": "木兰——你到底是谁？"
+        },
+        {
+          "id": "ee_break_b4",
+          "speaker": null,
+          "kind": "narration",
+          "text": "他的声音被风撕碎。你伏在马背上，第一次觉得十二年的路比一生还长。"
+        },
+        {
+          "id": "ee_break_b5",
+          "speaker": null,
+          "kind": "narration",
+          "text": "天亮时，营帐里只剩一副叠好的旧甲。关山依旧，没有人知道那匹马去了哪里。"
+        }
+      ],
+      "quote": "不闻爷娘唤女声，但闻燕山胡骑鸣萧萧。"
+    },
+    {
+      "id": "e_confess",
+      "title": "还我女儿装",
+      "archetype": "坦白",
+      "scene": {
+        "theme": "theatre",
+        "palette": "warm",
+        "location": "hall",
+        "time": "dawn",
+        "props": [
+          "mirror",
+          "lamp",
+          "letter",
+          "chair"
+        ],
+        "mood": "hopeful",
+        "focus": "晨光里的故园厅堂"
+      },
+      "beats": [
+        {
+          "id": "ee_confess_b1",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你说完那句“愿驰千里足，送儿还故乡”，满殿安静了一瞬。可汗大笑，准了。"
+        },
+        {
+          "id": "ee_confess_b2",
+          "speaker": "kehan",
+          "kind": "dialogue",
+          "text": "去吧。边关十二年的风雪，朝廷记着，我也记着。"
+        },
+        {
+          "id": "ee_confess_b3",
+          "speaker": null,
+          "kind": "narration",
+          "text": "回到故园，你推开熟悉的木门。铜镜上落了薄灰，窗外织机还在老地方。"
+        },
+        {
+          "id": "ee_confess_b4",
+          "speaker": "tongpao",
+          "kind": "dialogue",
+          "text": "我就知道。黄河边那夜，你替大家挡刀的时候，我就认出来了。"
+        },
+        {
+          "id": "ee_confess_b5",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你换上旧时衣裳，推门而出。同袍怔了半天，笑着喊出你的名字。"
+        }
+      ],
+      "quote": "雄兔脚扑朔，雌兔眼迷离；双兔傍地走，安能辨我是雄雌？"
+    },
+    {
+      "id": "e_letter",
+      "title": "未寄家书",
+      "archetype": "未寄出的信",
+      "scene": {
+        "theme": "theatre",
+        "palette": "cold",
+        "location": "frontier",
+        "time": "dusk",
+        "props": [
+          "letter",
+          "lamp",
+          "moon"
+        ],
+        "mood": "calm",
+        "focus": "行军箱底的旧家书"
+      },
+      "beats": [
+        {
+          "id": "ee_letter_b1",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你辞了封赏，只带着一只旧木箱回到故乡。箱底压着十二封没寄出的家书。"
+        },
+        {
+          "id": "ee_letter_b2",
+          "speaker": null,
+          "kind": "narration",
+          "text": "每一封都写了一半：第一封说勿念，第二封说边关很冷，后来便只剩一句“儿一切安好”。"
+        },
+        {
+          "id": "ee_letter_b3",
+          "speaker": "fuqin",
+          "kind": "dialogue",
+          "text": "回来了就好。信呢？怎么一封也没收到？"
+        },
+        {
+          "id": "ee_letter_b4",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你笑着摇头，说军中邮路不通。其实你只是不知道，怎样把战场上的事写进那一页纸里。"
+        },
+        {
+          "id": "ee_letter_b5",
+          "speaker": null,
+          "kind": "narration",
+          "text": "灯下，你把十二封信重新叠好。有些话说不出口，但故乡的月光替你收着。"
+        }
+      ],
+      "quote": "将军百战死，壮士十年归。"
+    },
+    {
+      "id": "e_ember",
+      "title": "故乡月明",
+      "archetype": "余温",
+      "scene": {
+        "theme": "theatre",
+        "palette": "warm",
+        "location": "hall",
+        "time": "day",
+        "props": [
+          "mirror",
+          "lamp",
+          "plant"
+        ],
+        "mood": "calm",
+        "focus": "织机又响起的院落"
+      },
+      "beats": [
+        {
+          "id": "ee_ember_b1",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你没有要封赏，也没有多说什么。可汗准你回乡，同袍送你到城门外。"
+        },
+        {
+          "id": "ee_ember_b2",
+          "speaker": "tongpao",
+          "kind": "dialogue",
+          "text": "往后若有人问起，我就说，我有个最厉害的兄弟。"
+        },
+        {
+          "id": "ee_ember_b3",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你笑而不答。回到院里，父亲正坐在檐下修那张旧弓，抬头看见你，眼眶一下红了。"
+        },
+        {
+          "id": "ee_ember_b4",
+          "speaker": "fuqin",
+          "kind": "dialogue",
+          "text": "回来就好。织机还在，明日想织什么？"
+        },
+        {
+          "id": "ee_ember_b5",
+          "speaker": null,
+          "kind": "narration",
+          "text": "你推开窗，春风正暖。远处传来熟悉的织机声，像十二年前那个夜晚一样。"
+        }
+      ],
+      "quote": "双兔傍地走，安能辨我是雄雌？"
+    }
+  ]
+}

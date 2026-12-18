@@ -21,7 +21,7 @@ export const COPY = {
     settings: '设置',
     counter: (n: number, max: number) => `${n} / ${max}`,
     emptyHint: '先写下一句前提，再开演。',
-    staticNote: '静态演示版：开演会直接选用最贴近的内置剧目；实时生成需部署 Node 服务。',
+    staticNote: '静态演示版：开演会直接选用最贴近的内置剧目（含三部课堂实例剧本）；实时生成需部署 Node 服务。',
     resumeLabel: '继续上一场',
     resumeUnfinished: '上一场还没演完 · 继续',
     resumeFinished: '上一场已落幕',

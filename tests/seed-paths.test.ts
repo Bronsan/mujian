@@ -8,6 +8,9 @@ import { findEndingByArchetype, resolveEnding } from '@/engine/endings'
 import { validateEnding, validateStory } from '@/engine/validate'
 import { simulatePaths } from '@/engine/graph'
 import {
+  BUILTIN_SEED_IDS,
+  CLASSROOM_LIBRARY,
+  CLASSROOM_SEED_IDS,
   DEFAULT_SEED_ID,
   SEED_IDS,
   SEED_LIBRARY,
@@ -126,15 +129,22 @@ describe('基准路径 A/B/C/D', () => {
   }
 })
 
-describe('五部内置种子（D8/D10）', () => {
+describe('五部内置种子 + 三部课堂实例（D8/D10/D19）', () => {
   it('种子目录与 id 列表一致，默认种子是《夜半琴声》', () => {
     expect(DEFAULT_SEED_ID).toBe('seed-night-piano')
-    expect(SEED_IDS).toEqual(['seed-night-piano', 'seed-bus', 'seed-desk', 'seed-zero', 'seed-overtime'])
-    expect(SEED_LIBRARY.map((meta) => meta.id)).toEqual([...SEED_IDS])
+    expect(BUILTIN_SEED_IDS).toEqual(['seed-night-piano', 'seed-bus', 'seed-desk', 'seed-zero', 'seed-overtime'])
+    expect(CLASSROOM_SEED_IDS).toEqual(['seed-yueyang', 'seed-mulan', 'seed-shizuo'])
+    expect(SEED_IDS).toEqual([...BUILTIN_SEED_IDS, ...CLASSROOM_SEED_IDS])
+    expect(SEED_LIBRARY.map((meta) => meta.id)).toEqual([...BUILTIN_SEED_IDS])
     expect(SEED_LIBRARY.map((meta) => meta.title)).toEqual(['夜半琴声', '最后一班校车', '第七个工位', '零点协议', '加时赛'])
+    expect(CLASSROOM_LIBRARY.map((meta) => meta.id)).toEqual([...CLASSROOM_SEED_IDS])
+    expect(CLASSROOM_LIBRARY.map((meta) => meta.title)).toEqual(['岳阳楼记', '木兰诗', '论语·侍坐'])
     expect(isSeedId('seed-bus')).toBe(true)
+    expect(isSeedId('seed-yueyang')).toBe(true)
+    expect(isSeedId('seed-mulan')).toBe(true)
+    expect(isSeedId('seed-shizuo')).toBe(true)
     expect(isSeedId('seed-unknown')).toBe(false)
-    for (const meta of SEED_LIBRARY) {
+    for (const meta of [...SEED_LIBRARY, ...CLASSROOM_LIBRARY]) {
       expect(meta.genre.length).toBeGreaterThan(0)
       expect(meta.premise.length).toBeGreaterThan(0)
       expect(meta.logline.length).toBeGreaterThan(0)
@@ -217,6 +227,10 @@ describe('五部内置种子（D8/D10）', () => {
     expect(matchSeedByPremise('入职第一天，我发现工位上坐着另一个我。')).toBe('seed-desk')
     expect(matchSeedByPremise('零点前七分钟，主控室收到一条最高权限指令。')).toBe('seed-zero')
     expect(matchSeedByPremise('总决赛决胜局开始前，战队里有人收了钱。')).toBe('seed-overtime')
+    // 课堂实例：静态演示 / 断网时按篇名与名句命中对应课堂剧本
+    expect(matchSeedByPremise('《岳阳楼记》先天下之忧而忧，后天下之乐而乐——把洞庭湖之夜排成一出三幕幕布剧。')).toBe('seed-yueyang')
+    expect(matchSeedByPremise('《木兰诗》可汗大点兵，木兰替父从军——把这首北朝民歌排成一出三幕幕布剧。')).toBe('seed-mulan')
+    expect(matchSeedByPremise('《论语·侍坐》孔子问志，四个弟子各言其志——把这段对话排成一出三幕幕布剧。')).toBe('seed-shizuo')
     expect(matchSeedByPremise('保研公示前夜，天台传来琴声。')).toBe(DEFAULT_SEED_ID)
     // 通用词不误判：日常题材里的「协议」「指令」「冠军」不该被当成科幻 / 电竞
     expect(matchSeedByPremise('签下离婚协议的那天，她把戒指留在了桌上。')).toBe(DEFAULT_SEED_ID)

@@ -34,6 +34,11 @@ describe('readLaunchParams', () => {
     expect(readLaunchParams('?demo=1&seed=overtime')).toEqual({ demo: true, seed: 'seed-overtime' })
     expect(readLaunchParams('?demo=1&seed=seed-zero')).toEqual({ demo: true, seed: 'seed-zero' })
     expect(readLaunchParams('?seed=seed-overtime')).toEqual({ demo: false, seed: 'seed-overtime' })
+    // D19：课堂实例直达
+    expect(readLaunchParams('?demo=1&seed=yueyang')).toEqual({ demo: true, seed: 'seed-yueyang' })
+    expect(readLaunchParams('?demo=1&seed=mulan')).toEqual({ demo: true, seed: 'seed-mulan' })
+    expect(readLaunchParams('?demo=1&seed=shizuo')).toEqual({ demo: true, seed: 'seed-shizuo' })
+    expect(readLaunchParams('?seed=seed-shizuo')).toEqual({ demo: false, seed: 'seed-shizuo' })
     expect(readLaunchParams('?demo=1&seed=western')).toEqual({ demo: true })
     expect(readLaunchParams('?seed=')).toEqual({ demo: false })
   })
