@@ -75,6 +75,6 @@ pnpm demo                      # 零 Key / 零网络：一键构建并打开课�
 
 ## 4. 事实核对备注
 
-- 行数 31 = `git rev-list --count HEAD`；所有 hash 可在 GitHub `/commit/<hash>` 直接打开。
+- 本表覆盖至 D21 整改提交 `73be7f4`，共 32 个 commit（基线 + 31 次迭代 / 整改）；其后仅本表或文档同步的提交不再逐行展开。所有 hash 可在 GitHub `/commit/<hash>` 直接打开。
 - 本表不补造提交、不把文档提交包装成功能提交；文档 commit 的验收为链接/文案/截图一致性检查与 `pnpm verify`。
 - 当前全量验收：`33` 个测试文件 / `394` 项测试通过；首屏 JS gzip `173.94 kB`（预算 300 kB）；首屏 CSS gzip `27.27 kB`；导演视图独立懒加载 `3.72 kB`。
