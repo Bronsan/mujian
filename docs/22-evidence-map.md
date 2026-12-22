@@ -1,7 +1,7 @@
 # 22 · 演进证据对照表（R1）
 
 > 对应《22 · 国赛提交差距分析与整改清单》R1。用途：让评委从任一 commit 直接落到「功能模块 ↔ 需求 / D 编号 ↔ Prompt 链 ↔ 可运行测试 / 可演示入口」。
-> 生成时间：2026-12-22 · 基线提交：`2abb0ad`（12-15 19:29，D1–D10 一次性导入基线，如实保留，**未改写历史**）· 其后 30 次提交为按模块的真实迭代。
+> 生成时间：2026-12-22 · 基线提交：`2abb0ad`（12-15 19:29，D1–D10 一次性导入基线，如实保留，**未改写历史**）· 其后 31 次提交为按模块的真实迭代。
 
 ## 0. 口径说明（如实声明）
 
@@ -9,7 +9,7 @@
 - 此后每次提交对应一个功能模块或一次真实 AI 协作迭代；同一模块的代码与文档分 commit 提交，便于逐条核验。
 - 提交内测试断言均可在仓库根目录运行：`pnpm test -- --run <测试文件>`；全量 `pnpm verify` 串联 typecheck → 394 项测试 → build → bundle 预算（约 1 分钟）。
 
-## 1. Commit ↔ 模块 ↔ Prompt 链 ↔ 验收证据（31 行）
+## 1. Commit ↔ 模块 ↔ Prompt 链 ↔ 验收证据（32 行）
 
 | # | Commit | 日期 | D / 功能模块 | Prompt 链（docs/18） | 可运行验收 / 证据 | 可演示入口 / 附件 |
 |---|---|---|---|---|---|---|
@@ -44,6 +44,7 @@
 | 29 | [`e2e08c6`](https://github.com/Bronsan/mujian/commit/e2e08c6) | 12-18 21:45 | 修正附带种子区过时文案：八部剧目共用数值骨架、课堂剧本可回上方直接开演 | §4（追加 D19 补充） | SSR 构建文案检查 `rg "五部经典预置剧目" dist/assets/*.js`；首页无「课堂实例由完整版实时生成」 | 首页 `#seeds` 区域 |
 | 30 | [`ec5afa4`](https://github.com/Bronsan/mujian/commit/ec5afa4) | 12-18 21:45 | 附带种子区文案与首屏体积指标同步 | §4（追加 D19 补充） | `pnpm check:bundle`；`pnpm verify` 通过 | `docs/08` D19 补充、`docs/12` 11.16 |
 | 31 | [`e5c54ba`](https://github.com/Bronsan/mujian/commit/e5c54ba) | 12-18 22:47 | D20 古装服饰、情绪表情、室内压暗、站位净空、可读性/触控、manualChunks、dev 预览页 | §4（追加 D20） | `tests/render-scene.test.tsx`「文史地点换古装，其余地点保持时装」「5 套古装剪影正背面齐全…」「五种情绪各有表情…」「场景情绪决定说话人的表情，室内地点夜里压暗布景」 | 截图 01/07/08（《岳阳楼记》古装实机）；`dev/gallery.html` |
+| 32 | [`73be7f4`](https://github.com/Bronsan/mujian/commit/73be7f4) | 12-22 | D21 国赛材料整改 R1/R2/R5/R6/R7：证据表、安全/性能清单+PDF、pnpm demo、可打印课堂包、Prompt 导出索引 | §5（可复现 Prompt 策略）+ docs/22-gap-review | `pnpm verify`（33 文件 / 394 项）；`pnpm demo` 实测 `/?demo=1` 200；`pnpm doc:pdf` 10 页；Edge `--dump-dom` 课堂包六节渲染 | `docs/22-evidence-map.md`、`deliverables/mujian-national-tech-doc.pdf`、`public/classroom-pack.html`、`docs/ai-prompts/README.md` |
 
 ## 2. Prompt 链索引（docs/18-ai-collaboration.md）
 
