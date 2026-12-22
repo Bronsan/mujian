@@ -305,7 +305,7 @@
 ### 11.18 D21 国赛材料整改 R1–R7（2026-12-22）
 
 - 输入：`docs/22-submission-gap-review.md`（对照国赛提交要求与评审权重）。
-- R1：`docs/22-evidence-map.md` 33 行（覆盖全部 31 个 commit），含 Prompt 链 P1–P7 索引与快速自检命令；如实声明首个提交 `2abb0ad` 为 D1–D10 基线快照（197 文件 / 35441 行），未改写 git 历史。
+- R1：`docs/22-evidence-map.md` 34 行（覆盖全部 31 个 commit），含 Prompt 链 P1–P7 索引与快速自检命令；如实声明首个提交 `2abb0ad` 为 D1–D10 基线快照（197 文件 / 35441 行），未改写 git 历史。
 - R7：`docs/19-national-tech-doc.md` 追加 §11 安全与稳定性清单（14 项：密钥不入库 / config 不泄露 / x-llm-key 仅本地 / 日志脱敏 / zod 校验 / 64KB 体限 / 限流 30 次每 10 分钟 / 并发信号量 2 / 超时 30/35/45s / 一次修复 + 重试 / 安全响应头 / 错误脱敏 / 依赖 0 漏洞 / 测试凭据与内容边界）、§12 无性能死循环与预算（396 项测试 30.4s、构建 1.24s、首屏 JS gzip 175.34 kB / CSS 28.30 kB / DirectorOverlay 4.78 kB / index.html 0.93 kB、节点 < 300 等）、§13 证据索引；新增 `scripts/export-tech-pdf.mjs`（无依赖 Markdown→HTML→Edge headless 打印，`pnpm doc:pdf`），导出 `deliverables/mujian-national-tech-doc.pdf`：10 页 A4（≤30 页），pymupdf 校验页数与 §13 内容。
 - R5：新增 `scripts/demo.mjs` 与 `pnpm demo`（以 `VITE_STATIC_DEMO=1` 构建后 `vite preview` 4173 并 `--open /?demo=1`）；README 增「评委快速通道」三步命令并更新 10 分钟复现指南（7 步，零 Key `pnpm demo` 与完整版 `pnpm dev` 分开）；实测 `/?demo=1` 200、`/classroom-pack.html?lesson=yueyang` 200（19543 B）。
 - R6：新增 `public/classroom-pack.html`（自包含、无外链；三课例切换、A4 打印样式、打印 / 另存 PDF 按钮）：教学目标、三幕结构与思政落点、40 分钟流程、课堂讨论、四项评价量规、学习单与课后迁移任务；首页 `ClassroomShowcase` 增「打印课堂包」链接，`public/intro.html` 与 docs/21 同步链接；Edge `--dump-dom ?lesson=mulan` 验证渲染《木兰诗》六节。

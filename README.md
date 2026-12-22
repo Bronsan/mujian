@@ -210,7 +210,7 @@ mujian/
 - 提交表单填写与打包步骤：[docs/17-submission-guide.md](docs/17-submission-guide.md)
 - 在线作品介绍页（表单「作品介绍文档」可直接填）：**<https://mujian.lokumi.cloud/intro.html>**（HTTPS 证书签发前用 HTTP 访问；HTTPS 备用：<https://github.com/Bronsan/mujian/blob/main/docs/20-submission-intro.md>），源稿 `public/intro.html` / [docs/20-submission-intro.md](docs/20-submission-intro.md)
 - 国赛技术文档（≤30 页）：[docs/19-national-tech-doc.md](docs/19-national-tech-doc.md)（PDF：`deliverables/mujian-national-tech-doc.pdf`，含安全 / 稳定 / 性能清单与证据索引 §11–§13）
-- 演进证据对照表（R1，33 行 commit ↔ 模块 ↔ Prompt 链 ↔ 验收）：[docs/22-evidence-map.md](docs/22-evidence-map.md)
+- 演进证据对照表（R1，34 行 commit ↔ 模块 ↔ Prompt 链 ↔ 验收）：[docs/22-evidence-map.md](docs/22-evidence-map.md)
 - 差距分析与整改清单（输入）：[docs/22-submission-gap-review.md](docs/22-submission-gap-review.md)
 - 可打印课堂包（R6）：[public/classroom-pack.html](public/classroom-pack.html)（`/classroom-pack.html?lesson=yueyang|mulan|shizuo`）
 - AI 协同演进记录 / Prompt 快照：[docs/18-ai-collaboration.md](docs/18-ai-collaboration.md)、原始会话导出目录说明 `docs/ai-prompts/README.md`（按 R2 放入截图 / 录屏导出）

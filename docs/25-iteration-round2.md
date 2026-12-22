@@ -1,7 +1,7 @@
 # 25 · 调研驱动迭代（二轮）：舞台朗读、结局「选择回响」、导演视图课堂提示
 
 > 依据：[23-competitive-research.md](23-competitive-research.md) 的差距 G4（课堂阅读辅助 / 教师引导层）与「延迟后果可视化」结论；上一轮 D22 见 [24-iteration-changes.md](24-iteration-changes.md)。
-> 本轮延续「不加大动效、不破坏现有视觉」的原则，只补可访问性与课堂实用闭环。
+> 提交：`c5ee183`（GitHub `main`）。本轮延续「不加大动效、不破坏现有视觉」的原则，只补可访问性与课堂实用闭环。
 
 ---
 

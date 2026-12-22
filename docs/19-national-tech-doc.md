@@ -176,7 +176,7 @@
 
 | 要求 | 对应产出 | 位置 |
 |---|---|---|
-| R1 细粒度演进证据 | 33 行「Commit ↔ 功能模块 ↔ D 编号 ↔ Prompt 链 ↔ 验收断言 ↔ 演示入口」对照表，如实标注首个提交为基线快照 | [22-evidence-map.md](22-evidence-map.md) |
+| R1 细粒度演进证据 | 34 行「Commit ↔ 功能模块 ↔ D 编号 ↔ Prompt 链 ↔ 验收断言 ↔ 演示入口」对照表，如实标注首个提交为基线快照 | [22-evidence-map.md](22-evidence-map.md) |
 | R2 AI 对话 / Prompt 快照 | `docs/18-ai-collaboration.md` P1–P7 记录（含 D17–D20 追加）；原始会话导出目录 `docs/ai-prompts/`（作者从 AI 工具导出截图 / 录屏后放入，索引见 `docs/ai-prompts/README.md`） | [18-ai-collaboration.md](18-ai-collaboration.md)、`docs/ai-prompts/` |
 | R5 评委 10 分钟复现 | `pnpm demo` 零 Key 一键构建静态演示；README 顶部「评委快速通道」三步命令；`pnpm verify` 一键验收 | `README.md`、`scripts/demo.mjs` |
 | R6 课堂实用证据 | 可打印课堂包 `public/classroom-pack.html`（三课例教案 / 思政落点 / 评价量规 / 学习单；浏览器打印为 PDF）；课堂手册 `docs/21-classroom-teaching.md` | `public/classroom-pack.html`、[21-classroom-teaching.md](21-classroom-teaching.md) |

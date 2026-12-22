@@ -9,7 +9,7 @@
 - 此后每次提交对应一个功能模块或一次真实 AI 协作迭代；同一模块的代码与文档分 commit 提交，便于逐条核验。
 - 提交内测试断言均可在仓库根目录运行：`pnpm test -- --run <测试文件>`；全量 `pnpm verify` 串联 typecheck → 396 项测试 → build → bundle 预算（约 1 分钟）。
 
-## 1. Commit ↔ 模块 ↔ Prompt 链 ↔ 验收证据（33 行）
+## 1. Commit ↔ 模块 ↔ Prompt 链 ↔ 验收证据（34 行）
 
 | # | Commit | 日期 | D / 功能模块 | Prompt 链（docs/18） | 可运行验收 / 证据 | 可演示入口 / 附件 |
 |---|---|---|---|---|---|---|
@@ -46,6 +46,7 @@
 | 31 | [`e5c54ba`](https://github.com/Bronsan/mujian/commit/e5c54ba) | 12-18 22:47 | D20 古装服饰、情绪表情、室内压暗、站位净空、可读性/触控、manualChunks、dev 预览页 | §4（追加 D20） | `tests/render-scene.test.tsx`「文史地点换古装，其余地点保持时装」「5 套古装剪影正背面齐全…」「五种情绪各有表情…」「场景情绪决定说话人的表情，室内地点夜里压暗布景」 | 截图 01/07/08（《岳阳楼记》古装实机）；`dev/gallery.html` |
 | 32 | [`73be7f4`](https://github.com/Bronsan/mujian/commit/73be7f4) | 12-22 | D21 国赛材料整改 R1/R2/R5/R6/R7：证据表、安全/性能清单+PDF、pnpm demo、可打印课堂包、Prompt 导出索引 | §5（可复现 Prompt 策略）+ docs/22-gap-review | `pnpm verify`（33 文件 / 396 项）；`pnpm demo` 实测 `/?demo=1` 200；`pnpm doc:pdf` 10 页；Edge `--dump-dom` 课堂包六节渲染 | `docs/22-evidence-map.md`、`deliverables/mujian-national-tech-doc.pdf`、`public/classroom-pack.html`、`docs/ai-prompts/README.md` |
 | 33 | [`88786c1`](https://github.com/Bronsan/mujian/commit/88786c1) | 12-22 | D22 调研驱动迭代：诚实幕间阶段/可读草稿/耗时、选择后果文字胶囊与门控阈值、课堂剧场页签键盘；调研与修改说明 docs/23–24 | §5 + docs/23 | `tests/params-trace.test.ts`（buildDraftLines）；`tests/views.test.tsx`（interlude phase-note / 信任上升 / 信任 ≥ 62）；`pnpm verify` 33 文件 / 396 项 | 临场反馈：幕间阶段说明 + 可读草稿、`↓ 信任` 胶囊、页签方向键切换；`docs/24-iteration-changes.md` |
+| 34 | [`c5ee183`](https://github.com/Bronsan/mujian/commit/c5ee183) | 12-22 | D23 调研二轮迭代：舞台朗读（TTS）、结局「选择回响」、导演视图课堂提示；docs/25 | §5 + docs/23 | `tests/views.test.tsx`（choice-trail 3 项）；`tests/director.test.tsx`（D23 课堂提示）；`pnpm verify` 33 文件 / 396 项 | 浏览器验证：`?demo=1&seed=yueyang` 朗读按钮 aria-pressed 切换、课堂提示区块、结局选择回响；`docs/25-iteration-round2.md` |
 
 ## 2. Prompt 链索引（docs/18-ai-collaboration.md）
 
@@ -76,6 +77,6 @@ pnpm demo                      # 零 Key / 零网络：一键构建并打开课�
 
 ## 4. 事实核对备注
 
-- 本表覆盖至 D22 调研驱动迭代提交 `88786c1`，共 33 个 commit（基线 + 32 次迭代 / 整改）；其后仅本表或文档同步的提交不再逐行展开。所有 hash 可在 GitHub `/commit/<hash>` 直接打开。
+- 本表覆盖至 D23 调研二轮迭代提交 `c5ee183`，共 34 个 commit（基线 + 33 次迭代 / 整改）；其后仅本表或文档同步的提交不再逐行展开。所有 hash 可在 GitHub `/commit/<hash>` 直接打开。
 - 本表不补造提交、不把文档提交包装成功能提交；文档 commit 的验收为链接/文案/截图一致性检查与 `pnpm verify`。
 - 当前全量验收：`33` 个测试文件 / `394` 项测试通过；首屏 JS gzip `175.34 kB`（预算 300 kB）；首屏 CSS gzip `28.30 kB`；导演视图独立懒加载 `4.78 kB`。
