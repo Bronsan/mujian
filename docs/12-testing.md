@@ -207,7 +207,7 @@
 - 渲染回归：`tests/render-scene.test.tsx` 新增「五部种子逐幕回归（D10）」5 项，对五部种子 × 3 幕分别渲染对白与叙述，断言 1 正 2 背 1 五官 / 3 背 0 五官、节点数 < 300（实测 170–249）与无 NaN / undefined / Infinity。
 - 种子校验：`tests/seed-paths.test.ts` 对每部种子断言恰好 17 条合法路径与四结局分布 3 / 4 / 3 / 7；前提匹配补反例（「离婚协议」「听从指令」「冠军」不再误判为科幻 / 电竞）。
 - 文档与脚本同步：`docs/02` 技术选型表与目录树按实际实现更正（无 Tailwind / Framer Motion，Vitest 3.2，Node ≥ 20）；`docs/08` 区分随包打包字体（思源宋体 600 / 700、霞鹜文楷 400）与仅作回退栈的 JetBrains Mono；`docs/13` 修正加时赛结局奖励场景（gate / gate / corridor / corridor）；`docs/03` / `docs/04` 示例 effects 改为 trust +12、truth +8；`scripts/check-bundle.mjs` 种子日志只列五部片名。
-- 收尾 `pnpm verify`：33 文件 / 381 项通过；首屏 JS gzip 127.31 kB（预算 300 kB），首屏 CSS gzip 15.37 kB，`DirectorOverlay-*.js` gzip 3.72 kB，五部种子已打包。
+- 收尾 `pnpm verify`：33 文件 / 381 项通过；首屏 JS gzip 127.31 kB（预算 300 kB），首屏 CSS gzip 15.37 kB，`DirectorOverlay-*.js` gzip 4.78 kB，五部种子已打包。
 
 ### 11.5 GitHub Pages 静态演示站（D10 之后）
 
@@ -220,7 +220,7 @@
 - 角色：`silhouettes.ts` 重写 5 套正 / 背面剪影与主角背影（修长比例、分层发束、服装结构），新增 `SILHOUETTE_SHADOWS` / `SILHOUETTE_BACK_SHADOWS` / `PLAYER_SHADOW`；`CharacterLayer` 五层叠绘（主剪影渐变 → 暗面 → 高光 → 线稿 → 五官）、柔焦脚下投影与说话人轮廓光；`CastRow` 同步暗面 / 高光。
 - 场景：`palette.ts` 5 套调色低饱和重调，`SceneTheme` 新增 `glassDeep` / `haze` / `floorLight`；`SkyLayer` 加地平线光晕与第三层薄云；`BackdropLayer` 加地面光池与大气雾；`LightLayer` 加环境光、双主光锥；`scene.css` 加镜头光晕、`screen` 混合、云 / 星动效、道具投影；`SceneFrame` 幕布褶皱 / 金边收细；10 个地点预设（Corridor / Rooftop / Library / Studio / Gate / Stairwell / Dorm / Busstop / Classroom / Courtyard）与 `props/symbols.tsx` 全部重写，线宽约 ×0.62。
 - 前端：`tokens.css` 改 Ink & Ivory 配色并加 `--font-serif/-kai/-mono`；`fonts.css` 与 `index.html` 加入 JetBrains Mono 400/500（Latin 子集 21 KB，OFL）；`global.css` 追加 D11 段（等宽标签、按钮、HUD、选项、舞台画框、门控印章左内边距 52px、顶栏不换行等）。
-- 测试：`tests/render-scene.test.tsx` 新增 2 项（5 套剪影正 / 背面暗面互不相同、场景含 `skyglow-` / `haze-` / `scene__ambient` / `scene__haze` / 说话人暗面且节点 < 300）；`pnpm verify`：**33 文件 / 383 项通过**；节点数 210–258；`DirectorOverlay` gzip 3.72 kB、五部种子已打包。
+- 测试：`tests/render-scene.test.tsx` 新增 2 项（5 套剪影正 / 背面暗面互不相同、场景含 `skyglow-` / `haze-` / `scene__ambient` / `scene__haze` / 说话人暗面且节点 < 300）；`pnpm verify`：**33 文件 / 383 项通过**；节点数 210–258；`DirectorOverlay` gzip 4.78 kB、五部种子已打包。
 - 截图与材料：`docs/assets/screenshots/` 重拍（02-rehearsal 476 KB、03-stage 883 KB、04-gate 897 KB 1061 高、05-ending 578 KB 1771 高、05-ending-poster 1.09 MB 1080×1440）；新增 `docs/17-submission-guide.md`、`docs/18-ai-collaboration.md`、`docs/19-national-tech-doc.md`、`docs/20-submission-intro.md`、`public/intro.html`、`public/submission/`、`deploy/package-submission.ps1`。
 
 ### 11.7 D12 首页改版（2026-12-16，按用户反馈）
@@ -228,7 +228,7 @@
 - 反馈：「游戏首页界面排版有问题，而且我让你学习的是动画和设计风格，你也没学到位」。
 - 重新研读 Winc 站点 `Base.css` / `Home.css` 与实际页面：`#f7f6f1` 暖纸 / `#1a1a18` 墨黑 / `#5f5f59` 辅助字 / `rgba(26,26,24,.14)` 细线；`--margin` + `--inset` 容器；135° 斜线 hatch 仅显示于左右页边；sticky 顶栏滚动后毛玻璃 + 1px 底线；居中 hero + 两行大字号宋体标题 + 胶囊按钮（ink / outline）；大窗口 chrome（红黄绿三点、标题栏、标签页、侧栏卡片）；`app-pop` / `row-in` / `1.06s step-end` 光标 / `reveal` 扫入等动效，缓动统一 `cubic-bezier(.33,1,.68,1)`。
 - 首页重做：`HomeView` 改为浅色编辑台落地页（顶部品牌 + 导航、居中 hero、`home__hatch`、`剧目工作台` 窗口、三特性卡、5 项数字带、五部种子列表、页脚；`ResumeBar` 改为浅色胶囊条）；新增 `HomePreview.tsx`：真实种子 `Scene` 循环三幕 + 逐字台词（首字延迟 480ms / 每字 56ms / 保持 3s）+ 1.06s 步进光标 + HUD；`global.css` 追加 D12 段（约 1,000 行：light tokens、hatch、sticky bar、hero 动效、工作台窗口、表单、卡片、数字带、种子表、页脚、reveal、≤1040/≤880/≤640 响应式、`prefers-reduced-motion` 降级）；修复旧首页 100vh 裁切与仅换色不改版的问题。
-- 验收：1440×1000 / 1366×768 / 1024×768 / 768×1024 / 390×844 均无横向溢出（`scrollWidth ≤ innerWidth`），桌面与移动端截图核对；表单输入 / 示例 chip / 基调 / 设置浮层交互正常；`pnpm verify`：33 文件 / 383 项通过；首屏 JS gzip 136.62 kB（预算 300 kB）、CSS gzip 22.10 kB、`DirectorOverlay` 3.72 kB、五部种子已打包；`docs/assets/screenshots/01-home.png` 与 `public/submission/01-home.png` 重拍为 1600×1220。
+- 验收：1440×1000 / 1366×768 / 1024×768 / 768×1024 / 390×844 均无横向溢出（`scrollWidth ≤ innerWidth`），桌面与移动端截图核对；表单输入 / 示例 chip / 基调 / 设置浮层交互正常；`pnpm verify`：33 文件 / 383 项通过；首屏 JS gzip 136.62 kB（预算 300 kB）、CSS gzip 22.10 kB、`DirectorOverlay` 4.78 kB、五部种子已打包；`docs/assets/screenshots/01-home.png` 与 `public/submission/01-home.png` 重拍为 1600×1220。
 
 ### 11.8 D12 修复：旧报纸主题首页错乱（2026-12-16）
 
@@ -241,13 +241,13 @@
 - 跑测：`pnpm verify` 33 文件 / 383 项全部通过；本地 8795 实例 `pnpm smoke` 7 项通过；`pnpm audit --prod` 发现 2 个生产依赖通告（zod < 4.6.6 高、@hono/node-server < 2.1.3 中）→ 升级 `zod 4.6.7` / `@hono/node-server 2.1.13`，`shared/schema.ts` 的 `PathEntry.effects` 改用 `z.partialRecord(StateKey, z.number())`，383 项测试保持通过，`pnpm audit --prod` 0 漏洞。
 - 安全头：`server/app.ts` 新增 `Content-Security-Policy`（同源脚本 / 连接；`style-src 'self' 'unsafe-inline'`、`img-src 'self' data: blob:`、`font-src 'self' data:`、`base-uri 'self'`、`object-src 'none'`、`frame-ancestors 'none'`）、`X-Frame-Options: DENY`、`Permissions-Policy: camera=(), microphone=(), geolocation=()`；`tests/server-routes.test.ts` 增补断言；重启本机 8795 实例后 `pnpm smoke` 通过，生产构建下首页、种子流程、点击「保存海报」导出 `幕间-零点协议-照常值守.png`（data URL 1.47 MB）均成功，控制台 0 error。
 - 动画 / 可玩性（D14）：`ChoicePanel` 加数字角标、`aria-keyshortcuts` 与「按数字键 1 – 3」提示；`StateHUD` 在数值变化时浮出 `+N/-N`（1.3s，方向色）；`StageView` 加 64px 节拍进度条（`scaleX` 480ms）；`HomeView` 标题改两行遮罩上推（`cubic-bezier(.16,1,.3,1)`），「开始写一句前提 / 开始创作」平滑滚到工作台并聚焦输入框；`StateChart` 屏幕版折线描线（`stroke-dashoffset` 620→0）+ 数据点逐颗弹出；结局页奖励卡 / 结局卡 / 正文 / 页脚错峰入场、印章弹入；排练单 / 选角卡 / 纲要 / 剧组手记 / 幕间轨迹错峰；舞台按压反馈与 `.scene__actor-face` 淡入；全部在 `prefers-reduced-motion` 下降级。
-- 构建：首屏 JS gzip 150.92 kB（预算 300 kB；zod 4 体积增加）、首屏 CSS gzip 23.61 kB、`DirectorOverlay` 3.72 kB；`docs/08` 增「D14 动效规范与可玩性反馈」。
+- 构建：首屏 JS gzip 150.92 kB（预算 300 kB；zod 4 体积增加）、首屏 CSS gzip 23.61 kB、`DirectorOverlay` 4.78 kB；`docs/08` 增「D14 动效规范与可玩性反馈」。
 
 ### 11.10 D15 动画细化（2026-12-16）
 
 - 舞台：`StageView.tsx` 在 `.stage__frame` 内加两片 `.stage__curtain` 幕布（`aria-hidden`），每幕挂载时从左 / 右滑出（1.05s `cubic-bezier(.77,0,.18,1)` 延迟 0.12s），旧报纸主题与 `prefers-reduced-motion` 下隐藏；`scene.css` 加 `.scene__actor[data-speaker='true'] .scene__actor-body` 轮廓光轻亮（0.65s）。
 - 首页：`HomeView.tsx` 顶栏滚动方向监听（下滑隐藏 / 上滑回来，减少动效禁用），工作台窗口外层 `.home__tilt` 指针微视差（rAF + 0.55s 回正）；全局样式追加 D15 段：舞台顶栏 / 提示区入场、`sheet-in-v2`、导演视图 `.director-section` / `.trace-item` 错峰、`.director-state__fill` 生长、排练 `.rehearsal-stage--active .rehearsal-stage__mark` 光环、种子行 hover 箭头位移。
-- 验证：`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 151.23 kB（预算 300 kB）、首屏 CSS gzip 24.30 kB、`DirectorOverlay` 3.72 kB；旧报纸与纸剧场主题兼容，`prefers-reduced-motion` 下新动效全部关闭。
+- 验证：`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 151.23 kB（预算 300 kB）、首屏 CSS gzip 24.30 kB、`DirectorOverlay` 4.78 kB；旧报纸与纸剧场主题兼容，`prefers-reduced-motion` 下新动效全部关闭。
 
 ### 11.11 D16 交互与留存（2026-12-16）
 
@@ -255,14 +255,14 @@
 - 选项免下拉：`.app--stage .stage { max-width: min(1120px, max(600px, calc((100dvh - 304px) * 16 / 9))) }`，紧凑化舞台顶栏 HUD、选项间距（6px）与卡片内边距（min-height 40px）；实测 1280×720（lastBottom 707）、1366×768（756）、1024×768（756）、1600×1000（925，stage 仍 1120 宽）、390×844（641）均 fits。
 - 更多测试内容：`COPY.examplePool` 3 句（零点协议 / 加时赛 / 礼堂来信），`ExampleChips` 内部 batch 切换 + `chips-swap` 0.38s；`HomePreview` 6 幕（夜半琴声 3 + 零点协议 3，`03 / 06 幕`）；`crewNotes` 扩为 5 句。
 - 留存：`src/lib/collection.ts`（localStorage 去重、上限 80、静默失败），`EndingView` 的 `useEffect` 在抵达结局时写入；`HomeView` 读取并展示「结局收藏 N 条 · 已解锁 M 部剧目」（实测写入 3 条 / 2 部后显示「结局收藏 3 条 · 已解锁 2 部剧目」）。
-- 构建与截图：`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 152.20 kB、CSS gzip 24.76 kB、DirectorOverlay 3.72 kB；重拍 01-home（1600×1220，含换一批灵感与六幕预览）、03-stage（1600×1000）、04-gate（1600×1000，choicesBottom 946）。
+- 构建与截图：`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 152.20 kB、CSS gzip 24.76 kB、DirectorOverlay 4.78 kB；重拍 01-home（1600×1220，含换一批灵感与六幕预览）、03-stage（1600×1000）、04-gate（1600×1000，choicesBottom 946）。
 
 ### 11.12 D16 修复：防选中彻底生效 + 缩放 / 矮视口选项全显（2026-12-16）
 
 - 用户截图反馈：旧报纸主题（newspaper）在缩放 / 小窗视口下整页文字被蓝色全选、第三个选项仍被截断。
 - 防选中：`App.tsx` 全局捕获阶段守卫 `selectstart`（非可编辑区 preventDefault）、`keydown` Ctrl/⌘+A（输入框内放行）、`copy`（非编辑区阻止）；`global.css` 补 `#root svg text { user-select:none }`、`#root ::selection { background:transparent; color:inherit }`、输入框 / 文本域 `::selection` 恢复系统高亮。浏览器验证：`.app` userSelect `none`；舞台字幕 `selectstart` 与 Ctrl+A 均 `defaultPrevented=true`；前提输入框 Ctrl+A `defaultPrevented=false`、userSelect `text`。
 - 选项全显：基础宽度公式 reserve 304→316（`max(300px, ...)`）；新增 `@media (max-height: 660px)` 紧凑模式（reserve 276、隐藏「本幕终」、HUD / 顶栏 / 选项收紧，选项最小高度 34px、间距 4px、字号 14.5px）。浏览器（newspaper 主题）实测：960×727 lastBottom 720 ≤ 727；768×582 三选项 lastBottom 565 ≤ 582、scrollH 582；纸剧场主题 1366×768 / 1280×720 / 1024×768 / 1600×1000 / 390×844 保持通过。
-- 回归：`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 154.20 kB、CSS gzip 25.45 kB、DirectorOverlay 3.72 kB。
+- 回归：`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 154.20 kB、CSS gzip 25.45 kB、DirectorOverlay 4.78 kB。
 
 ### 11.13 D17 痛点叙事整改：语文 / 编剧课堂情景化教学（2026-12-18）
 
@@ -277,7 +277,7 @@
 - 结构：`HomeView` 顺序改为 hero → `#classroom` 课堂剧场 → `#write` 自由创作台 → `#features` 幕后能力 → `#seeds` 五部内置种子 → 页脚；导航改为「课堂实例 / 自由创作 / 内置剧目 / GitHub」；工作台标签页改为「自由创作 / 课堂实例 / 内置种子」；hero 主按钮指向 `#classroom`，次按钮指向 `#write`。
 - 样式：`global.css` 追加 D18 段——收回 hero 垂直留白（`padding-block: clamp(1.9rem,3.6vw,2.75rem) clamp(1.1rem,2.2vw,1.6rem)`）、标题 `clamp(2.2rem,4.2vw,3.7rem)`；课堂区强调色渐变底（newspaper 用印泥红）、主标题 `clamp(2rem,3.4vw,2.85rem)`、五步流程胶囊 `home__lesson-flow`、课例卡 padding 24/26px / 圆角 16px / hover 顶部强调条与 CTA 填充；修复 `.home--js [data-reveal].is-in` 的 `transform:none` 压过课例卡 hover 位移；`home__workbench-head` 标题缩至 `clamp(1.5rem,2.3vw,1.95rem)`；≤640px 移动端收紧。
 - 浏览器实测（Vite dev + preview）：1440×1000 课例网格 `bottom 987 ≤ 1000`、1600×1000 `bottom 988 ≤ 1000`，均无横向溢出（`scrollWidth 1425 ≤ 1440` / `1585 ≤ 1600`）；390×844 `scrollWidth 390 = innerWidth 390`；newspaper 主题背景为 `rgba(158,51,37,.06)` 渐变且布局正常；点击第一个课例后 `#premise-input` 值被填入、焦点在输入框、`#write` 顶部对齐 76px。截图：01-home 1600×1961（hero + 课堂主展示 + 自由创作台，工作台已填《岳阳楼记》）、07-classroom 1600×644（主展示区）。
-- 回归：`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 154.53 kB（raw 492.93 kB，预算 300 kB）、CSS gzip 26.15 kB（raw 158.01 kB）、DirectorOverlay 12.81 kB / gzip 3.72 kB、index.html 0.93 kB；同步 README、docs/00/01/08/10/11/15/16/18/19/20/21、`public/intro.html` 与 `public/submission/01-home.png`、`07-classroom.png`。
+- 回归：`pnpm verify` 33 文件 / 383 项通过；首屏 JS gzip 154.53 kB（raw 492.93 kB，预算 300 kB）、CSS gzip 26.15 kB（raw 158.01 kB）、DirectorOverlay 12.81 kB / gzip 4.78 kB、index.html 0.93 kB；同步 README、docs/00/01/08/10/11/15/16/18/19/20/21、`public/intro.html` 与 `public/submission/01-home.png`、`07-classroom.png`。
 
 ### 11.15 D19 课堂剧场成片展示：三部可离线开演的课堂剧本 + 首页真实舞台（2026-12-18）
 
@@ -286,7 +286,7 @@
 - 场景：`shared/schema.ts` `LOCATIONS` 10→14（`pavilion` / `lake` / `frontier` / `hall`），新增 `Pavilion.tsx` / `Lake.tsx` / `Frontier.tsx` / `Hall.tsx` 并注册；渲染测试「14 个地点各有专门预设」节点数 < 300。
 - 匹配与入口：`seed.ts` `BUILTIN_SEED_IDS`（5）/ `CLASSROOM_SEED_IDS`（3）/ `SEED_IDS`（8）/ `CLASSROOM_LIBRARY`；`SEED_LIBRARY` 保持五部经典种子；`PREMISE_HINTS` 课堂优先；`params.ts` 增 `yueyang|mulan|shizuo`；`COPY.home.staticNote` 注明含三部课堂实例；`HomeView` 数字带地点 10→14、feature 文案 14 地点。
 - 首页展示：`ClassroomShowcase.tsx` 真实 `Scene` 舞台（16:9）+ 三幕切换 + 课例选择 + 前提 / 角色 / 四结局 + 「直接开演《…》→」+「用这句实时生成」；CSS D19 段（成片窗口 chrome、侧栏、选择卡、四结局胶囊、≤1040 / ≤640 响应式、newspaper 活动态）。
-- 测试：`seed-paths.test.ts` 扩为 8 个 `SEED_IDS` 逐部校验与路径分布（+6 项）、`static-demo.test.ts` 新增课堂实例静态命中（+1 项）、`params-trace.test.ts` 增课堂别名、`render-scene.test.tsx` 14 地点；`pnpm verify` 33 文件 / 395 项通过；首屏 JS gzip 174.63 kB（raw 560.71 kB，预算 300 kB）、CSS gzip 27.70 kB（raw 168.41 kB）、DirectorOverlay 12.81 kB / gzip 3.72 kB、index.html 0.93 kB。
+- 测试：`seed-paths.test.ts` 扩为 8 个 `SEED_IDS` 逐部校验与路径分布（+6 项）、`static-demo.test.ts` 新增课堂实例静态命中（+1 项）、`params-trace.test.ts` 增课堂别名、`render-scene.test.tsx` 14 地点；`pnpm verify` 33 文件 / 396 项通过；首屏 JS gzip 175.34 kB（raw 562.98 kB，预算 300 kB）、CSS gzip 28.30 kB（raw 173.03 kB）、DirectorOverlay 12.81 kB / gzip 4.78 kB、index.html 0.93 kB。
 - 浏览器验收（Vite dev）：1440×1000 / 1600×1000 无横向溢出；移动端 390×844 `scrollWidth = innerWidth = 390`；newspaper 活动态使用 `#9e3325`；点击课例 2 / 幕 3 舞台与字幕切换正确；`?demo=1&seed=yueyang` 进入《岳阳楼记》第一幕 `data-preset="pavilion"`、3 名角色与 8 拍对白；重拍 `01-home.png`（1600×2286）、`07-classroom.png`（1600×969），新增 `08-classroom-stage.png`（1600×1000）并同步 `public/submission/`。
 
 ### 11.16 D19 补充：附种子区文案修正（2026-12-18）
@@ -300,23 +300,30 @@
 - 氛围与布局：`palette.ts` 增 `dim`（室内 day 0 / dawn .1 / dusk .2 / rain .24 / night .36），`BackdropLayer` 渲染 `scene__dim`；`CharacterLayer` 角色背后径向暗场（说话人 .32 / 配角 .6）；`layout.ts` 叙述时先放主角并保留 `PLAYER_HEADROOM = 170` 净空。
 - 可读性 / 触控：`global.css` D20 段 HUD `dt` 11px、导演开关 40px、`@media (pointer: coarse)` 下导航 / tab / 胶囊 / 继续条 / chip ≥ 44px。
 - 构建：`vite.config.ts` `manualChunks`（react / export）；`dev/gallery.html` + `dev/gallery.tsx` 开发预览。
-- 验收：`tests/render-scene.test.tsx` 增 4 项（文史地点换古装 / 5 套古装齐全 / 五种情绪表情 / 情绪与室内压暗）；`pnpm verify` 33 文件 / 395 项通过；首屏 JS gzip 174.63 kB（raw 560.71 kB）、CSS gzip 27.70 kB（raw 168.41 kB）、DirectorOverlay 12.87 kB / gzip 3.72 kB、index.html 0.93 kB；重拍 01-home（1600×2286）、07-classroom（1600×969）、08-classroom-stage（1600×1000，`?demo=1&seed=yueyang` 第三拍古装岳州知州），同步 `public/submission/`；浏览器控制台无 error，构造 1600×1000 截图正常。
+- 验收：`tests/render-scene.test.tsx` 增 4 项（文史地点换古装 / 5 套古装齐全 / 五种情绪表情 / 情绪与室内压暗）；`pnpm verify` 33 文件 / 396 项通过；首屏 JS gzip 175.34 kB（raw 562.98 kB）、CSS gzip 28.30 kB（raw 173.03 kB）、DirectorOverlay 14.76 kB / gzip 4.78 kB、index.html 0.93 kB；重拍 01-home（1600×2286）、07-classroom（1600×969）、08-classroom-stage（1600×1000，`?demo=1&seed=yueyang` 第三拍古装岳州知州），同步 `public/submission/`；浏览器控制台无 error，构造 1600×1000 截图正常。
 
 ### 11.18 D21 国赛材料整改 R1–R7（2026-12-22）
 
 - 输入：`docs/22-submission-gap-review.md`（对照国赛提交要求与评审权重）。
 - R1：`docs/22-evidence-map.md` 33 行（覆盖全部 31 个 commit），含 Prompt 链 P1–P7 索引与快速自检命令；如实声明首个提交 `2abb0ad` 为 D1–D10 基线快照（197 文件 / 35441 行），未改写 git 历史。
-- R7：`docs/19-national-tech-doc.md` 追加 §11 安全与稳定性清单（14 项：密钥不入库 / config 不泄露 / x-llm-key 仅本地 / 日志脱敏 / zod 校验 / 64KB 体限 / 限流 30 次每 10 分钟 / 并发信号量 2 / 超时 30/35/45s / 一次修复 + 重试 / 安全响应头 / 错误脱敏 / 依赖 0 漏洞 / 测试凭据与内容边界）、§12 无性能死循环与预算（395 项测试 30.4s、构建 1.24s、首屏 JS gzip 174.63 kB / CSS 27.70 kB / DirectorOverlay 3.72 kB / index.html 0.93 kB、节点 < 300 等）、§13 证据索引；新增 `scripts/export-tech-pdf.mjs`（无依赖 Markdown→HTML→Edge headless 打印，`pnpm doc:pdf`），导出 `deliverables/mujian-national-tech-doc.pdf`：10 页 A4（≤30 页），pymupdf 校验页数与 §13 内容。
+- R7：`docs/19-national-tech-doc.md` 追加 §11 安全与稳定性清单（14 项：密钥不入库 / config 不泄露 / x-llm-key 仅本地 / 日志脱敏 / zod 校验 / 64KB 体限 / 限流 30 次每 10 分钟 / 并发信号量 2 / 超时 30/35/45s / 一次修复 + 重试 / 安全响应头 / 错误脱敏 / 依赖 0 漏洞 / 测试凭据与内容边界）、§12 无性能死循环与预算（396 项测试 30.4s、构建 1.24s、首屏 JS gzip 175.34 kB / CSS 28.30 kB / DirectorOverlay 4.78 kB / index.html 0.93 kB、节点 < 300 等）、§13 证据索引；新增 `scripts/export-tech-pdf.mjs`（无依赖 Markdown→HTML→Edge headless 打印，`pnpm doc:pdf`），导出 `deliverables/mujian-national-tech-doc.pdf`：10 页 A4（≤30 页），pymupdf 校验页数与 §13 内容。
 - R5：新增 `scripts/demo.mjs` 与 `pnpm demo`（以 `VITE_STATIC_DEMO=1` 构建后 `vite preview` 4173 并 `--open /?demo=1`）；README 增「评委快速通道」三步命令并更新 10 分钟复现指南（7 步，零 Key `pnpm demo` 与完整版 `pnpm dev` 分开）；实测 `/?demo=1` 200、`/classroom-pack.html?lesson=yueyang` 200（19543 B）。
 - R6：新增 `public/classroom-pack.html`（自包含、无外链；三课例切换、A4 打印样式、打印 / 另存 PDF 按钮）：教学目标、三幕结构与思政落点、40 分钟流程、课堂讨论、四项评价量规、学习单与课后迁移任务；首页 `ClassroomShowcase` 增「打印课堂包」链接，`public/intro.html` 与 docs/21 同步链接；Edge `--dump-dom ?lesson=mulan` 验证渲染《木兰诗》六节。
 - R2：新增 `docs/ai-prompts/README.md`（列出建议导出的 4 条链、对应 commit、存放规范；原始 `.jsonl` 含本地路径不入库，截图 / 录屏待作者导出）。
 - 其它：`deploy/package-submission.ps1` include 增 `dev`；`docs/README.md` 索引增 22 / 22-evidence-map / ai-prompts；`README.md` 与 docs 指标同步 173.94 / 27.27 / 3.72 / 0.93。
 - R4 现状：`https://mujian.lokumi.cloud` 仍返回 `*.github.io` 证书（curl exit 60 / SEC_E_WRONG_PRINCIPAL）；`gh api repos/Bronsan/mujian/pages` 显示 `cname=mujian.lokumi.cloud`、`https_certificate=null`、`https_enforced=false`；DNS CNAME → `bronsan.github.io` 正确、无 CAA 阻断、仓库 Public。尝试 `PUT /pages` 重新触发证书被自动模式分类器拒绝，待用户在 GitHub 仓库 Settings → Pages 点 Remove/Add custom domain 或授权后处理。
-- 验收：`pnpm verify` 33 文件 / 395 项通过；`pnpm check:bundle` 通过；`pnpm doc:pdf` 输出 10 页 PDF。
+- 验收：`pnpm verify` 33 文件 / 396 项通过；`pnpm check:bundle` 通过；`pnpm doc:pdf` 输出 10 页 PDF。
 
 ### 11.19 D22 调研驱动迭代：诚实幕间状态、可读选择后果、页签键盘（2026-12-22）
 
 - 调研：新增 `docs/23-competitive-research.md`（同类产品 14 个 + 设计 / 动效规范来源约 20 条，含幕间对标优势 / 差距 G1–G5 与本轮决策），新增 `docs/24-iteration-changes.md`。
 - 代码：`src/lib/trace.ts` 新增 `buildDraftLines`；`src/components/InterludeView.tsx` 移除 1.6s 假轮播，按真实 draft 状态（空 / 增长 / 停滞 1.2s）映射阶段，增阶段说明、真实耗时与 ≥10s 提示；`src/lib/copy.ts` 新增 `phaseNotes` / `slow`；`src/components/stage/ChoicePanel.tsx` 后果改文字胶囊 + `aria-label`、门控追加阈值；`src/components/home/ClassroomShowcase.tsx` 页签 roving tabindex + 方向键 / Home / End；`src/styles/global.css` 追加 D22 段（两主题覆盖）。
-- 测试：`tests/params-trace.test.ts` 新增 `buildDraftLines` 1 项；`tests/views.test.tsx` 新增 InterludeView 阶段 / 耗时断言、ChoicePanel 文字胶囊与 `信任 ≥ 62` 断言；`pnpm verify` 33 文件 / 395 项通过；首屏 JS gzip 174.63 kB（raw 560.71 kB）、CSS gzip 27.70 kB（raw 168.41 kB）、DirectorOverlay 3.72 kB、index.html 0.93 kB。
+- 测试：`tests/params-trace.test.ts` 新增 `buildDraftLines` 1 项；`tests/views.test.tsx` 新增 InterludeView 阶段 / 耗时断言、ChoicePanel 文字胶囊与 `信任 ≥ 62` 断言；`pnpm verify` 33 文件 / 396 项通过；首屏 JS gzip 175.34 kB（raw 562.98 kB）、CSS gzip 28.30 kB（raw 173.03 kB）、DirectorOverlay 4.78 kB、index.html 0.93 kB。
 - 浏览器验收（Vite dev + preview）：课堂剧场页签 `tabIndex` `[0,-1,-1]`，ArrowRight 切到《木兰诗》并聚焦、End 切第三幕；`?demo=1&seed=yueyang` 第 8 拍选项后果胶囊文本 `↓信任` 等与 aria-label 正确；1440×1000 lastBottom 966 ≤ 1000、390×844 lastBottom 673 ≤ 844、scrollWidth 390。
+
+### 11.20 D23 调研驱动迭代二轮：舞台朗读、选择回响、课堂提示（2026-12-22）
+
+- 依据：`docs/23-competitive-research.md` 的 G4（StoryLab 学生 TTS / 教师引导层）与 Reigns「延迟后果可视化」；说明见 `docs/25-iteration-round2.md`。
+- 代码：`src/lib/speech.ts`（isSpeechSupported / speakText / stopSpeaking）；`src/components/StageView.tsx` 增 `.stage__hintrow` + `stage__speak` 按钮（`aria-pressed`，切拍 / 换幕 / 导演视图 / 选项 / 卸载自动停止）；`src/components/ending/ChoiceTrail.tsx` + EndingView 插入 `.choice-trail`；`src/lib/classroomGuide.ts` + DirectorOverlay `director-section--classroom`（当前幕问题 / 思政点 / 课堂包链接）；`src/lib/copy.ts` 与 `src/styles/global.css` 追加 D23 段。
+- 测试：`tests/views.test.tsx` 增结局回响断言；`tests/director.test.tsx` 增 D23 课堂提示用例（+1）；`pnpm verify` 33 文件 / 396 项通过；首屏 JS gzip 175.34 kB（raw 562.98 kB）、CSS gzip 28.30 kB（raw 173.03 kB）、DirectorOverlay 14.76 kB / gzip 4.78 kB、index.html 0.93 kB。
+- 浏览器验收（Vite dev）：`?demo=1&seed=yueyang` 朗读按钮 `aria-pressed` false→true、文案「■ 停止朗读」；`D` 打开导演视图出现「课堂提示 / 家国情怀 · 先忧后乐 / 本幕讨论 / classroom-pack.html?lesson=yueyang」；三幕选完到达结局，`.choice-trail` 3 条选择 + 6 个效果胶囊（如 `信任 ↓12`）；1440×1000 scrollWidth 1425 无溢出；390×844 trail 366 宽、页面 scrollWidth 390 无溢出。

@@ -107,6 +107,8 @@ export const COPY = {
     actEnd: '本幕终',
     choicesLabel: '选择你的回应',
     seal: '解锁',
+    speak: '朗读本句',
+    stopSpeak: '停止朗读',
   },
   interlude: {
     title: (cn: string) => `幕间 · 第${cn}幕编写中`,
@@ -136,6 +138,8 @@ export const COPY = {
     shareCopied: '分享文案已复制，去发给朋友或贴进班级群吧',
     shareFailed: '复制失败，请先保存海报再手动分享',
     noEnding: '还没有抵达任何结局。',
+    trailTitle: '选择回响',
+    trailHint: '回看三次选择怎样把状态推向这个结局；可配合导演视图复盘因果。',
   },
   settings: {
     title: '设置',
@@ -195,6 +199,10 @@ export const COPY = {
     traceTitle: '轨迹',
     traceHint: '每一次生成：阶段、耗时、重试次数、原始输出摘要',
     traceAria: '生成轨迹',
+    classroomTitle: '课堂提示',
+    classroomHint: '当前幕讨论问题 · 课程思政落点',
+    classroomQuestion: '本幕讨论',
+    classroomPack: '打开可打印课堂包',
     stages: {
       brief: '读本',
       cast: '选角',

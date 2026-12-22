@@ -71,10 +71,10 @@
 
 | 项目 | 结果 |
 |---|---|
-| `pnpm verify` | 通过：typecheck → **33 个测试文件 / 395 项测试** → build → check:bundle |
-| 首屏 JS | raw 560.71 kB / **gzip 174.63 kB**（预算 300 kB；`index` 123.61 + `react` 45.97 + `export` 5.06） |
-| 首屏 CSS | raw 168.41 kB / gzip 27.70 kB（仅报告） |
-| 导演视图懒加载 | raw 12.87 kB / gzip 3.72 kB；index.html 0.93 kB |
+| `pnpm verify` | 通过：typecheck → **33 个测试文件 / 396 项测试** → build → check:bundle |
+| 首屏 JS | raw 562.98 kB / **gzip 175.34 kB**（预算 300 kB；`index` 123.61 + `react` 45.97 + `export` 5.06） |
+| 首屏 CSS | raw 173.03 kB / gzip 28.30 kB（仅报告） |
+| 导演视图懒加载 | raw 14.76 kB / gzip 4.78 kB；index.html 0.93 kB |
 | 首页页签键盘 | Playwright 预览实测：课例 `ArrowRight` 由《岳阳楼记》切到《木兰诗》并聚焦；分幕 `End` 切到第三幕「明堂辞官」；`tabIndex` 为 `[0,-1,-1]`；无横向溢出（1440：scrollWidth 1425） |
 | 选择后果胶囊 | 1440×1000：三张选项 `lastBottom = 966 ≤ 1000`，`↓信任` / `↑压力` 胶囊 42.6×18.7，无内部溢出；390×844：`lastBottom = 673 ≤ 844`，`scrollWidth = 390`，meta 自然换行 |
 | 未重拍截图 | 本轮未改首页 / 舞台主视觉；`04-gate.png` 仍为旧版三角提示，下次统一重拍（可选） |

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from 'react'
 import { useStoryStore } from '@/store/useStoryStore'
 import { COPY } from '@/lib/copy'
 import { formatTraceMs, summarizeTrace } from '@/lib/trace'
+import { classroomGuideFor } from '@/lib/classroomGuide'
 import { CastPanel } from './CastPanel'
 import { StateBars } from './StateBars'
 import { StructureGraph } from './StructureGraph'
@@ -72,6 +73,10 @@ export function DirectorOverlay() {
     pending = { stage: 'ending' }
   }
 
+  const classroomGuide = inRehearsal ? null : classroomGuideFor(story.id)
+  const classroomQuestion = classroomGuide
+    ? classroomGuide.questions[Math.max(0, Math.min(2, actIndex - 1))]
+    : null
   const currentAct: 1 | 2 | 3 | null = phase === 'stage' || phase === 'interlude' ? actIndex : null
   const currentMode: 'playing' | 'writing' | null =
     phase === 'interlude' ? 'writing' : phase === 'stage' ? 'playing' : null
@@ -169,6 +174,30 @@ export function DirectorOverlay() {
             </header>
             <StateBars state={state} />
           </section>
+
+          {classroomGuide && (
+            <section className="director-section director-section--classroom" aria-label={COPY.director.classroomTitle}>
+              <header className="director-section__head">
+                <h3 className="director-section__title">{COPY.director.classroomTitle}</h3>
+                <p className="director-section__hint">{COPY.director.classroomHint}</p>
+              </header>
+              <div className="director-classroom">
+                <p className="director-classroom__civic">{classroomGuide.civic}</p>
+                <p className="director-classroom__question">
+                  <span>{COPY.director.classroomQuestion}</span>
+                  {classroomQuestion}
+                </p>
+                <a
+                  className="director-classroom__pack"
+                  href={`/classroom-pack.html?lesson=${classroomGuide.lesson}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {COPY.director.classroomPack} ↗
+                </a>
+              </div>
+            </section>
+          )}
 
           <section className="director-section director-section--trace" aria-label={COPY.director.traceTitle}>
             <header className="director-section__head">

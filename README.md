@@ -16,7 +16,7 @@ pnpm install --frozen-lockfile
 pnpm demo   # 一键构建静态演示并打开 http://127.0.0.1:4173/?demo=1（可玩 8 部预置剧目）
 ```
 
-- 自动验收：`pnpm verify`（typecheck → **395 项测试** → build → bundle 预算，约 40 秒）；完整版需要 Key 的路径单列在下方「10 分钟极速复现指南」。
+- 自动验收：`pnpm verify`（typecheck → **396 项测试** → build → bundle 预算，约 40 秒）；完整版需要 Key 的路径单列在下方「10 分钟极速复现指南」。
 - 可打印课堂包：`public/classroom-pack.html`（三课例教案 / 思政落点 / 评价量规 / 学习单，浏览器打印为 PDF）；演进证据对照：[docs/22-evidence-map.md](docs/22-evidence-map.md)。
 
 > 在线域名由 GitHub Pages 托管前端静态站（构建时注入 `VITE_STATIC_DEMO=1`）：可直接玩**三部课堂实例剧本**（《岳阳楼记》《木兰诗》《论语·侍坐》，`?demo=1&seed=yueyang|mulan|shizuo`）与五部内置种子、导出海报；「一句话生成」的实时接口需要 Node 单进程服务，见 [部署](#部署) 与 [docs/14-deployment.md](docs/14-deployment.md)。
@@ -118,7 +118,7 @@ pnpm start              # tsx server/index.ts：同源托管 dist/ + /api（默�
 | `pnpm build` | 类型检查 + 构建 `dist/` |
 | `pnpm start` | 生产单进程（静态托管 + `/api`） |
 | `pnpm typecheck` | `tsc --noEmit`（TS strict） |
-| `pnpm test` | Vitest：33 个文件 / 395 项（单元 + 组件 SSR + 真实 HTTP/SSE E2E） |
+| `pnpm test` | Vitest：33 个文件 / 396 项（单元 + 组件 SSR + 真实 HTTP/SSE E2E） |
 | `pnpm check:bundle` | 首屏 JS gzip 预算 300 kB、导演视图独立懒加载、五部种子 + 三部课堂实例已打包 |
 | `pnpm smoke [baseUrl] [--llm]` | 只读健康检查 7 项；加 `--llm` 再按顺序调用五个生成端点（消耗模型额度） |
 | `pnpm verify` | `typecheck → test → build → check:bundle` |
@@ -183,7 +183,7 @@ mujian/
 
 ## 测试与质量
 
-- `pnpm verify` 全绿：**33 个测试文件 / 395 项测试**；`pnpm build` 产出首屏 JS gzip **174.63 kB**（预算 300 kB；`manualChunks` 将 React + Zustand 拆为 `react-*.js`、`html-to-image` 拆为 `export-*.js`，应用改动不失效缓存），首屏 CSS gzip 27.70 kB，`DirectorOverlay-*.js` 为独立懒加载 chunk（gzip 3.72 kB），五部种子 + 三部课堂实例全部打包。
+- `pnpm verify` 全绿：**33 个测试文件 / 396 项测试**；`pnpm build` 产出首屏 JS gzip **175.34 kB**（预算 300 kB；`manualChunks` 将 React + Zustand 拆为 `react-*.js`、`html-to-image` 拆为 `export-*.js`，应用改动不失效缓存），首屏 CSS gzip 28.30 kB，`DirectorOverlay-*.js` 为独立懒加载 chunk（gzip 4.78 kB），五部种子 + 三部课堂实例全部打包。
 - 测试覆盖：状态 / 门控 / 结局判定、`simulatePaths` 穷举（17 条路径、四结局 3 / 4 / 3 / 7）、zod 校验与修复、SSE 解析、真实 HTTP/SSE 四条路径 E2E、慢网限速、幕间断网降级、刷新恢复、导演视图、两套皮肤、375px 移动端断点渲染、五部种子校验、角色正 / 背面剪影与 `data-facing`、剪影正 / 背面暗面与高光、场景节点数 < 300（实测 210–258）、海报导出逻辑、静态演示模式（`VITE_STATIC_DEMO=1` 直接切种子）等。
 - 浏览器验收（D10，Edge headless + 本地假 LLM + 真实 Hono 托管 `dist/`）：从首页开演一路玩到《把话说出口》结局并真实点击「保存海报」导出 1080×1440 PNG；《零点协议》《加时赛》第一幕对白逐拍校验「说话人 1 个正面 + 配角 2 个背面 + 仅 1 个五官路径」；全程控制台 0 error / 0 exception。
 - 安全与依赖：`pnpm audit --prod` 0 漏洞（`zod 4.6.7`、`@hono/node-server 2.1.13`）；所有响应带 `nosniff` / `no-referrer` / `X-Frame-Options: DENY` / `Permissions-Policy` / 同源 `Content-Security-Policy`（HTTPS 时 HSTS）；生产构建下首页、种子流程与「保存海报」实测控制台 0 error。
@@ -200,7 +200,7 @@ mujian/
 | 3 | `cp .env.example .env`，按需填 `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL` | 不配置也能跑：`.env.example` 为占位符，`.env` 不入库 |
 | 4 | **零 Key 一键演示**：`pnpm demo` → <http://127.0.0.1:4173/?demo=1>（`?demo=1&seed=yueyang` 直达《岳阳楼记》） | 构建静态演示（`VITE_STATIC_DEMO=1`）并在本机预览；可玩 8 部剧目、导出海报 |
 | 5 | **完整生成版**：`pnpm dev` → <http://localhost:5173> | Vite 5173 + Hono 8787；需要 `.env` 中的模型 Key 才能实时生成 |
-| 6 | `pnpm verify` | typecheck → 395 项测试 → build → check:bundle，约 40 秒 |
+| 6 | `pnpm verify` | typecheck → 396 项测试 → build → check:bundle，约 40 秒 |
 | 7 | `pnpm build && pnpm start` → `pnpm smoke http://127.0.0.1:8787` | 单进程同源托管 `dist/` + `/api`，7 项只读健康检查 |
 
 > 在线静态演示 <https://mujian.lokumi.cloud> 已部署（`VITE_STATIC_DEMO=1`，无需环境变量）；本机完整版实例 `http://127.0.0.1:8795` 由 `deploy/start-online.ps1` 启动。

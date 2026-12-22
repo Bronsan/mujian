@@ -11,6 +11,7 @@ import { CastPanel } from '@/components/director/CastPanel'
 import { StateBars } from '@/components/director/StateBars'
 import { TraceTimeline } from '@/components/director/TraceTimeline'
 import { COPY } from '@/lib/copy'
+import { loadSeed } from '@/lib/seed'
 import { seed } from './helpers/server-fixtures'
 
 /** zustand 在 SSR 时读取 getInitialState()，测试里把它原地同步为当前状态。 */
@@ -85,6 +86,27 @@ describe('DirectorOverlay：预置剧目（种子舞台第一幕）', () => {
     expect(html).toContain(COPY.director.castTitle)
     expect(html).toContain(COPY.director.stateTitle)
     expect(html).toContain(COPY.director.traceTitle)
+    // 非课堂剧目不显示课堂提示
+    expect(html).not.toContain('director-section--classroom')
+  })
+
+  it('D23：课堂实例显示当前幕讨论问题、思政落点与课堂包链接', () => {
+    const lesson = loadSeed('seed-yueyang')
+    arrange({
+      phase: 'stage',
+      actIndex: 2,
+      beatIndex: 0,
+      story: lesson.story,
+      state: { ...INITIAL_STATE },
+      path: [],
+      trace: [],
+      directorOpen: true,
+    })
+    const html = renderToStaticMarkup(<DirectorOverlay />)
+    expect(html).toContain(COPY.director.classroomTitle)
+    expect(html).toContain('家国情怀 · 先忧后乐')
+    expect(html).toContain('老舟子丢过一条船')
+    expect(html).toContain('/classroom-pack.html?lesson=yueyang')
   })
 
   it('结构：三列三幕、第一幕高亮「正在演」、第二三幕已完成；节拍数与选项齐全', () => {

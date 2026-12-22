@@ -356,6 +356,10 @@ describe('EndingView', () => {
     expect((html.match(/class="trend-legend__item"/g) ?? []).length).toBe(3)
     expect(html).toContain('ending__resource')
     expect(html).toContain(COPY.ending.resourceNote)
+    // D23：选择回响（三次选择 + 状态增减）
+    expect(html).toContain(COPY.ending.trailTitle)
+    expect((html.match(/class="choice-trail__item"/g) ?? []).length).toBe(path.length)
+    expect(html).toContain('choice-trail__effect')
     // 三个出口：保存海报 / 再演一次 / 换个故事
     expect(html).toMatch(/<button[^>]*class="btn btn--primary ending__save"[^>]*>保存海报<\/button>/)
     expect(html).toContain(COPY.ending.replay)

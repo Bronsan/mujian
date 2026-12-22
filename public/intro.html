@@ -108,7 +108,7 @@
   <h1>幕间<span>INTERLUDE</span></h1>
   <p class="lead">一句话，把课文排成一出能玩的戏。面向中小学语文与编剧课堂的情景化教学互动教具（结合课程思政）：首页以「课堂剧场」为主展示——真实 SVG 舞台预览《岳阳楼记》《木兰诗》《论语·侍坐》三部可离线完整演出的三幕课堂剧本（点「直接开演」即玩），也可写下自己的前提 / 课文 / 日记笔记，模型变成一个小剧组——读本、选角、分幕、写戏；学生每做一个选择，下一幕就按此前的选择与状态现场生成。舞台用分层 SVG 纸剧场实时布景，落幕带走 1080×1440 结局海报与分享文案。</p>
   <div class="hero__meta">
-    <span><b>03</b> 个语文课例（可直接开演）</span><span><b>08</b> 部离线可演剧目</span><span><b>33</b> 个测试文件 / <b>395</b> 项测试</span><span><b>0</b> 张 AI 生成图（全 SVG）</span>
+    <span><b>03</b> 个语文课例（可直接开演）</span><span><b>08</b> 部离线可演剧目</span><span><b>33</b> 个测试文件 / <b>396</b> 项测试</span><span><b>0</b> 张 AI 生成图（全 SVG）</span>
   </div>
   <div class="hero__links">
     <a class="btn btn--primary" href="https://mujian.lokumi.cloud" target="_blank" rel="noopener">在线试玩 →</a>
@@ -166,15 +166,15 @@ pnpm verify            # typecheck → test → build → check:bundle</code></p
   <div class="sec-head"><span class="sec-no">03</span><h2>AI 测试技术落地使用情况概述</h2></div>
   <div class="stats">
     <div class="stat"><b>33</b><span>测试文件</span></div>
-    <div class="stat"><b>395</b><span>项测试全绿（pnpm verify）</span></div>
-    <div class="stat"><b>174.63 kB</b><span>首屏 JS gzip（预算 300 kB）</span></div>
+    <div class="stat"><b>396</b><span>项测试全绿（pnpm verify）</span></div>
+    <div class="stat"><b>175.34 kB</b><span>首屏 JS gzip（预算 300 kB）</span></div>
     <div class="stat"><b>210–258</b><span>场景 SVG 节点数（预算 &lt; 300）</span></div>
   </div>
   <ul class="clean">
     <li><b>本地假 LLM + 真实 HTTP/SSE E2E</b>：假 OpenAI 服务 + 真实 Hono 应用，不 mock 网络层；四条典型路径（坦白 / 余温 / 崩解 / 未寄出的信）各自验证 7 次上游调用、终值与 <code>validateStory</code> 通过。</li>
     <li><b>异常链路</b>：坏 JSON 修复一次、持续 500 降级种子、慢网分片心跳、幕间断网、刷新恢复、请求中断、限流 429、端点空体 400。</li>
     <li><b>渲染回归</b>：五部种子 + 三部课堂实例逐幕渲染（对白 1 正 2 背 1 五官 / 叙述 3 背 0 五官）、14 个地点 × 3 道具、5 × 5 极端调色、剪影暗面与高光、节点数 &lt; 300、无 NaN / undefined / Infinity；静态演示命中课堂剧本与 17 条路径 / 四结局分布均有断言。</li>
-    <li><b>体积与健康门禁</b>：<code>pnpm check:bundle</code> 校验首屏 JS 预算、导演视图独立懒加载（3.72 kB gzip）与五部种子 + 三部课堂实例打包；<code>pnpm smoke</code> 7 项只读健康检查。</li>
+    <li><b>体积与健康门禁</b>：<code>pnpm check:bundle</code> 校验首屏 JS 预算、导演视图独立懒加载（4.78 kB gzip）与五部种子 + 三部课堂实例打包；<code>pnpm smoke</code> 7 项只读健康检查。</li>
     <li><b>安全与质量</b>：<code>pnpm audit --prod</code> 0 漏洞（zod 4.6.7 / @hono/node-server 2.1.13）；同源 CSP、X-Frame-Options、Permissions-Policy、nosniff、no-referrer、HSTS（HTTPS）齐全；生产构建实测首页 / 种子流程 / 海报导出控制台 0 error。</li>
     <li><b>AI 辅助流程</b>：测试用例与夹具由 AI 在明确验收标准下生成，作者以 <code>pnpm verify</code> 与浏览器走查复核；发现的问题（如降级提示缺失、海报日期、门控印章遮字）反向补成修复与断言。Prompt 快照见仓库 <code>docs/18-ai-collaboration.md</code>。</li>
   </ul>

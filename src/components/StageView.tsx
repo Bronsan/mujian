@@ -12,6 +12,7 @@ import { hashString } from '@/lib/hash'
 import { ACT_CN, COPY } from '@/lib/copy'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 import { useTypewriter } from '@/hooks/useTypewriter'
+import { isSpeechSupported, speakText, stopSpeaking } from '@/lib/speech'
 
 export function StageView() {
   const story = useStoryStore((s) => s.story)
@@ -30,7 +31,13 @@ export function StageView() {
   const actId = act?.id ?? null
   const [titleActId, setTitleActId] = useState<string | null>(actId)
   const [lockedId, setLockedId] = useState<string | null>(null)
+  const [speaking, setSpeaking] = useState(false)
+  const [speechReady, setSpeechReady] = useState(false)
   const reducedMotion = usePrefersReducedMotion()
+
+  useEffect(() => {
+    setSpeechReady(isSpeechSupported())
+  }, [])
 
   // 换幕：重新显示幕标题卡，并清掉上一幕的点击锁
   useEffect(() => {
@@ -77,6 +84,32 @@ export function StageView() {
   const typing = typingEnabled && !done
   const showChoices = act !== undefined && isLastBeat && !typing && !titleVisible
   const choices = showChoices && act ? visibleChoices(act.choices, state) : []
+
+  // 朗读：切拍 / 换幕 / 打开导演视图 / 进入选择时立即停止，不留后台声音
+  useEffect(() => {
+    stopSpeaking()
+    setSpeaking(false)
+  }, [actId, beat?.id])
+
+  useEffect(() => {
+    if (directorOpen || showChoices) {
+      stopSpeaking()
+      setSpeaking(false)
+    }
+  }, [directorOpen, showChoices])
+
+  useEffect(() => () => stopSpeaking(), [])
+
+  const handleSpeak = useCallback(() => {
+    if (!beat) return
+    if (speaking) {
+      stopSpeaking()
+      setSpeaking(false)
+      return
+    }
+    const ok = speakText(beat.text, () => setSpeaking(false))
+    setSpeaking(ok)
+  }, [beat, speaking])
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -179,7 +212,22 @@ export function StageView() {
             onChoose={handleChoose}
           />
         ) : (
-          <p className="stage__hint">{typing ? COPY.stage.hintTyping : COPY.stage.hintContinue}</p>
+          <div className="stage__hintrow">
+            <p className="stage__hint">{typing ? COPY.stage.hintTyping : COPY.stage.hintContinue}</p>
+            {speechReady && (
+              <button
+                type="button"
+                className="stage__speak"
+                aria-pressed={speaking}
+                onClick={handleSpeak}
+              >
+                <span aria-hidden="true" className="stage__speak-icon">
+                  {speaking ? '■' : '▶'}
+                </span>
+                {speaking ? COPY.stage.stopSpeak : COPY.stage.speak}
+              </button>
+            )}
+          </div>
         )}
       </div>
     </section>

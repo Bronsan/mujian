@@ -387,11 +387,11 @@ useTypewriter(text, {
 
 - `HomeView`：hero → `#classroom` 课堂剧场（主展示）→ `#write` 自由创作台（附带）→ `#features` 幕后能力（附带）→ `#seeds` 五部内置种子（附带离线兜底）→ 页脚；点击课例 `applyLesson` 写入 `premise` 并 `scrollToComposer` 聚焦 `#premise-input`；导航与工作台 tab 同步指向课堂 / 自由创作 / 内置种子。
 - 样式：`global.css` D18 段——hero 收紧使 1440×1000 / 1600×1000 首屏内完整显示三个课例卡；`.home__lesson-flow` 五步流程胶囊；课例卡放大、强调色顶条、思政标签与 CTA 胶囊；`.home__workbench-head` 降权；newspaper 主题强调色渐变；≤640px 移动端与 `prefers-reduced-motion` 降级。
-- 测试与验收：`pnpm typecheck`、`pnpm verify`（33 文件 / 383 项）通过；首屏 JS gzip 154.53 kB（raw 492.93 kB）、CSS gzip 26.15 kB（raw 158.01 kB）、DirectorOverlay 3.72 kB、index.html 0.93 kB；截图 `01-home.png`（1600×1961）与 `07-classroom.png`（1600×644）。
+- 测试与验收：`pnpm typecheck`、`pnpm verify`（33 文件 / 383 项）通过；首屏 JS gzip 154.53 kB（raw 492.93 kB）、CSS gzip 26.15 kB（raw 158.01 kB）、DirectorOverlay 4.78 kB、index.html 0.93 kB；截图 `01-home.png`（1600×1961）与 `07-classroom.png`（1600×644）。
 
 ## 20. D19 课堂剧场成片展示（2026-12-18，续）
 
 - 新增 `src/components/home/ClassroomShowcase.tsx`：用真实 `Scene` 组件渲染三部课堂剧本（`seed-yueyang` / `seed-mulan` / `seed-shizuo`）的当前幕，左侧舞台 16:9 + 幕标签 + 台词字幕 + 三幕切换（含本幕目标 / 转折），右侧课例切换（role=tab）、前提、登场角色、四结局一览、「直接开演《…》→」（`?demo=1&seed=yueyang|mulan|shizuo`）与「用这句实时生成」（回填 `#premise-input` 并滚到工作台）。
 - `HomeView` 用 `ClassroomShowcase` 替换原纯文字课例卡；数字带「10 个地点预设」→「14 个地点预设」；`COPY.home.staticNote` 注明静态演示含三部课堂实例剧本。
 - `src/lib/seed.ts`：`BUILTIN_SEED_IDS`（5 部经典种子，`SEED_LIBRARY` 与设置页 / 附带种子区保持 5 部）与 `CLASSROOM_SEED_IDS`（3 部课堂实例，`CLASSROOM_LIBRARY`）分开；`SEED_IDS` 合并 8 个可加载 id；`PREMISE_HINTS` 优先匹配课堂篇名 / 名句（岳阳楼 / 先天下之忧 / 洞庭湖 → `seed-yueyang`；木兰诗 / 替父从军 / 可汗大点兵 → `seed-mulan`；论语 / 侍坐 / 孔子问志 → `seed-shizuo`）；`params.ts` 增加 `yueyang` / `mulan` / `shizuo` 别名。
-- 测试：33 文件 / 395 项通过（新增课堂种子逐部 17 路径 / 四结局分布回归、静态演示命中课堂剧本、课堂 seed 参数别名、14 地点预设渲染）；首屏 JS gzip 174.63 kB（预算 300 kB）、CSS gzip 27.70 kB。
+- 测试：33 文件 / 396 项通过（新增课堂种子逐部 17 路径 / 四结局分布回归、静态演示命中课堂剧本、课堂 seed 参数别名、14 地点预设渲染）；首屏 JS gzip 175.34 kB（预算 300 kB）、CSS gzip 28.30 kB。

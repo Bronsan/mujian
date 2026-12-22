@@ -8,6 +8,7 @@ import { Scene } from '@/render/Scene'
 import { EndingCard } from '@/components/ending/EndingCard'
 import { PosterFrame } from '@/components/ending/PosterFrame'
 import { StateChart } from '@/components/ending/StateChart'
+import { ChoiceTrail } from '@/components/ending/ChoiceTrail'
 import { COPY } from '@/lib/copy'
 import { downloadDataUrl, nextPaint, posterFileName, renderPosterPng } from '@/lib/poster'
 import { hashString } from '@/lib/hash'
@@ -139,6 +140,8 @@ export function EndingView() {
             <StateChart path={path} state={state} variant={skin === 'newspaper' ? 'paper' : 'screen'} />
           </aside>
         </div>
+
+        <ChoiceTrail path={path} />
 
         <div className="ending__beats">
           {ending.beats.map((beat) => (
