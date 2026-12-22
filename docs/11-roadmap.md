@@ -46,6 +46,8 @@
 
 > 进度（2026-12-22，D22 调研驱动迭代）：调研同类 AI 互动叙事 / 课堂故事产品（Hidden Door、AI Dungeon、Reigns、80 Days、NovelAI、Sudowrite、猫箱 / 星野 / 筑梦岛、StoryLab / Scribblo / LexStory / StoryBee）与动画 / UI 规范（Material motion、Nielsen 响应阈值、流式 UX、WCAG、Ember Tavern），新增 `docs/23-competitive-research.md` 与 `docs/24-iteration-changes.md`；落地三项迭代——① `InterludeView` 去掉 1.6s 假轮播，按真实 `draft` 状态推导 布景中 / 对词中 / 走位中，新增阶段说明、真实耗时与 ≥10s 诚实提示，`trace.ts` 增 `buildDraftLines` 抽取可读草稿；② `ChoicePanel` 后果改为「状态名 + ↑/↓」胶囊并补 `aria-label`，门控说明追加阈值（`信任 ≥ 62`）；③ `ClassroomShowcase` 课例 / 分幕页签加 roving tabindex 与方向键 / Home / End。`pnpm verify` 33 文件 / 396 项通过；首屏 JS gzip 175.34 kB、CSS gzip 28.30 kB、DirectorOverlay 4.78 kB、index.html 0.93 kB；预览实测键盘切页签与 1440×1000 / 390×844 选择胶囊无溢出。
 
+> 进度（2026-12-22，D24 国赛演示视频）：按赛题 R3 制作 `deliverables/mujian-demo-1080p.mp4`——05:30.0 · 1920×1080 · 25fps · H.264 High + AAC 48k，集成响度 −17.6 LUFS / 无削波；13 章（首页课堂剧场 → 舞台 / 选项门控 / 结局回响 / 海报 → 导演课堂提示 / 课堂包 → **AI 协同复现 02:08.4–04:47.8 = 2:39.3** → 工程与收尾）。画面来自 headless Edge CDP 对 `dist/` 的真实 1920×1080 流程截取 + 基于 docs/18/22/23/24/25 的证据化 AI 协同分镜；配音全部使用本地 GSV（GPT-SoVITS v2Pro Roxy，`H:\GPT-SoVITS\venv`，`roxy_tts_server.py` 127.0.0.1:39530，voice xinwei，speed 1.6，逐句合成 + 9 句重合成），背景音乐为 numpy 原创合成，字幕逐句烧录；新增 `docs/26-demo-video.md`、封面 `deliverables/mujian-demo-cover.jpg`、分镜 `docs/assets/screenshots/demo-video-storyboard.jpg`。待作者：上传 B 站 / 抖音公开链接并填入表单。
+
 ## 1. 总览
 
 | 天 | 日期 | 目标 | 交付 | 验收 |

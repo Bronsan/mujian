@@ -327,3 +327,11 @@
 - 代码：`src/lib/speech.ts`（isSpeechSupported / speakText / stopSpeaking）；`src/components/StageView.tsx` 增 `.stage__hintrow` + `stage__speak` 按钮（`aria-pressed`，切拍 / 换幕 / 导演视图 / 选项 / 卸载自动停止）；`src/components/ending/ChoiceTrail.tsx` + EndingView 插入 `.choice-trail`；`src/lib/classroomGuide.ts` + DirectorOverlay `director-section--classroom`（当前幕问题 / 思政点 / 课堂包链接）；`src/lib/copy.ts` 与 `src/styles/global.css` 追加 D23 段。
 - 测试：`tests/views.test.tsx` 增结局回响断言；`tests/director.test.tsx` 增 D23 课堂提示用例（+1）；`pnpm verify` 33 文件 / 396 项通过；首屏 JS gzip 175.34 kB（raw 562.98 kB）、CSS gzip 28.30 kB（raw 173.03 kB）、DirectorOverlay 14.76 kB / gzip 4.78 kB、index.html 0.93 kB。
 - 浏览器验收（Vite dev）：`?demo=1&seed=yueyang` 朗读按钮 `aria-pressed` false→true、文案「■ 停止朗读」；`D` 打开导演视图出现「课堂提示 / 家国情怀 · 先忧后乐 / 本幕讨论 / classroom-pack.html?lesson=yueyang」；三幕选完到达结局，`.choice-trail` 3 条选择 + 6 个效果胶囊（如 `信任 ↓12`）；1440×1000 scrollWidth 1425 无溢出；390×844 trail 366 宽、页面 scrollWidth 390 无溢出。
+
+### 11.21 D24 国赛演示视频（2026-12-22）
+
+- 成片：`deliverables/mujian-demo-1080p.mp4`（05:30.0 / 330.0s；1920×1080 H.264 High 25fps yuv420p + AAC 48k 192kbps；约 70.1MB；sha256 `5271b8eb…88120d0`；集成响度 −17.6 LUFS / max −1.4 dB）。封面 `deliverables/mujian-demo-cover.jpg`；分镜 `docs/assets/screenshots/demo-video-storyboard.jpg`；说明 `docs/26-demo-video.md`。
+- 画面：`deliverables/video_assets/capture.py` 用 headless Edge + CDP 走真实静态构建流程，截取 1920×1080 首页 / 课堂剧场 / 三幕舞台 / 选项与门控（信任 ≥ 62 / 真相 ≥ 68）/ 结局选择回响 / 导演课堂提示 / 课堂包 / 朗读；`make_video.py` 逐帧合成 13 章（标题、实机画面 + 高亮标注、AI 协同分镜、架构图、收尾），Pillow 渲染 25fps → ffmpeg 分段 libx264 → concat → 混音 → faststart。
+- 配音：本地 GSV（GPT-SoVITS v2Pro Roxy，`roxypro.ckpt` / `roxypro.pth`，127.0.0.1:39530，`voice=xinwei`、`speed=1.6`），35 句逐句合成（总合成约 10 分钟），对静音 / 过快 / 过慢的 9 句（s07_1 静音、s04_3、s05_1、s09_2、s11_3、s12_1、s12_3、s03_3、s08_1）用 `redo_gsv.py` 调整文案 / 语速重合成；`timing_final.json` 按静音裁剪对齐字幕；`build_audio` 逐句归一化 + numpy 原创 C–Am–F–G 轻音乐；最终 `loudnorm I=-17`。
+- 章节：0:00 开场 / 0:19 课堂剧场 / 0:39 舞台 / 1:00 选项门控 / 1:29 结局海报 / 1:48 导演+课堂包 / **2:08–4:48 AI 协同（4 条 Prompt 链：骨架与纸剧场、真实修 Bug、课堂成片、调研迭代；2:39.3 ≥ 2:00）** / 4:48 工程 / 5:12 收尾。
+- 验证：ffprobe 1920×1080 25fps H.264/AAC 330.0s；`ffmpeg -af volumedetect` 无 0dB 削波；抽 13 帧检查各章画面与字幕对齐；`docs/26-demo-video.md` 含上传与表单提示。

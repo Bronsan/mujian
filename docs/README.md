@@ -36,6 +36,7 @@
 | [23-competitive-research.md](23-competitive-research.md) | 同类 AI 互动叙事 / 课堂故事项目调研与幕间对标分析（2026-12-22） | 产品 / 设计 / 评审 |
 | [24-iteration-changes.md](24-iteration-changes.md) | D22 调研驱动迭代修改说明（诚实幕间状态、可读选择后果、页签键盘） | 产品 / 评审 |
 | [25-iteration-round2.md](25-iteration-round2.md) | D23 调研驱动迭代（二轮）：舞台朗读、结局选择回响、导演视图课堂提示 | 产品 / 评审 |
+| [26-demo-video.md](26-demo-video.md) | 国赛演示视频说明（5:30 · 1080p · 本地 GSV 配音 · AI 协同 2:39） | 评审 / 提交 |
 
 ## 建议阅读顺序
 
@@ -79,4 +80,5 @@ D20 服饰、表情与可读性（2026-12-18）：文史地点自动换 5 套古
 D21 国赛材料整改（2026-12-22）：按 docs/22-submission-gap-review.md 新增 docs/22-evidence-map.md（34 行演进证据）、docs/19 §11–§13 并导出 10 页 PDF（deliverables/mujian-national-tech-doc.pdf）、pnpm demo 评委快速通道、public/classroom-pack.html 可打印课堂包、docs/ai-prompts/README.md 导出索引；测试 33 文件 / 396 项，首屏 JS gzip 175.34 kB / CSS gzip 28.30 kB。
 D22 调研驱动迭代（2026-12-22）：新增 docs/23-competitive-research.md（AI Dungeon / Hidden Door / Reigns / 80 Days / NovelAI / Sudowrite / 猫箱·星野·筑梦岛 / StoryLab·Scribblo·LexStory·StoryBee + Material / Nielsen / WCAG 设计规范）与 docs/24-iteration-changes.md；落地幕间真实状态阶段 + 可读草稿 + 耗时提示、选项后果文字胶囊与门控阈值、课堂剧场页签键盘导航；测试 33 文件 / 396 项，首屏 JS gzip 175.34 kB / CSS gzip 28.30 kB。
 D23 调研驱动迭代二轮（2026-12-22）：按 docs/23 差距 G4 与延迟后果可视化，新增 Web Speech 舞台「朗读本句」、结局页「选择回响」（三幕选择 + 状态增减胶囊）、导演视图课堂实例「课堂提示」（当前幕讨论问题 / 思政点 / 课堂包链接）；测试 33 文件 / 396 项，首屏 JS gzip 175.34 kB / CSS gzip 28.30 kB，DirectorOverlay 4.78 kB。
+D24 国赛演示视频（2026-12-22）：制作 `deliverables/mujian-demo-1080p.mp4`——05:30 · 1920×1080 · 25fps · H.264/AAC，本地 GSV（GPT-SoVITS v2Pro Roxy · xinwei · speed 1.6）逐句配音 + 原创轻音乐 + 烧录字幕；AI 协同复现 02:08.4–04:47.8（2:39.3）覆盖 4 条真实 Prompt 链与终端 `pnpm verify`；素材含 1920×1080 实机截图与真实证据；说明见 docs/26-demo-video.md，封面 deliverables/mujian-demo-cover.jpg，分镜 docs/assets/screenshots/demo-video-storyboard.jpg。
 线上演示：**https://mujian.lokumi.cloud**（GitHub Pages 静态演示站，方式 F；完整 Node 版见方式 E / 自部署；仓库 <https://github.com/Bronsan/mujian>）。

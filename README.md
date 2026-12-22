@@ -214,7 +214,7 @@ mujian/
 - 差距分析与整改清单（输入）：[docs/22-submission-gap-review.md](docs/22-submission-gap-review.md)
 - 可打印课堂包（R6）：[public/classroom-pack.html](public/classroom-pack.html)（`/classroom-pack.html?lesson=yueyang|mulan|shizuo`）
 - AI 协同演进记录 / Prompt 快照：[docs/18-ai-collaboration.md](docs/18-ai-collaboration.md)、原始会话导出目录说明 `docs/ai-prompts/README.md`（按 R2 放入截图 / 录屏导出）
-- 演示视频（5–8 分钟，含 ≥2 分钟 AI 协同复现）：脚本 [docs/10-demo-pitch.md](docs/10-demo-pitch.md) §7、提词卡 [docs/16-teleprompter.md](docs/16-teleprompter.md)
+- 演示视频（5–8 分钟，含 ≥2 分钟 AI 协同复现）：`deliverables/mujian-demo-1080p.mp4`（**05:30 · 1920×1080 · 本地 GSV 配音 · AI 协同 02:08–04:48 共 2:39**；说明见 [docs/26-demo-video.md](docs/26-demo-video.md)，封面 `deliverables/mujian-demo-cover.jpg`）；脚本 [docs/10-demo-pitch.md](docs/10-demo-pitch.md) §7、提词卡 [docs/16-teleprompter.md](docs/16-teleprompter.md)
 - 源码与文档打包：`deploy/package-submission.ps1` → `deliverables/mujian-submission-YYYYMMDD.zip`（不含 `.env` / `node_modules` / `holo_work` / `holo_cards`）
 
 ## 渲染：角色正面 / 背面与美术升级（D10 → D11）
