@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { Choice } from '@shared/schema'
-import { UNLOCK_LABEL } from '@shared/constants'
+import { STATE_LABELS, UNLOCK_LABEL } from '@shared/constants'
 import { isGatedChoice } from '@/engine/state'
 import { COPY } from '@/lib/copy'
 
@@ -26,6 +26,7 @@ export function ChoicePanel({ choices, locked, lockedId, onChoose }: ChoicePanel
       {choices.map((choice, index) => {
         const gated = isGatedChoice(choice)
         const pressed = lockedId === choice.id
+        const gate = choice.requires?.[0]
         return (
           <button
             key={choice.id}
@@ -44,14 +45,18 @@ export function ChoicePanel({ choices, locked, lockedId, onChoose }: ChoicePanel
               <span className="choice__key" aria-hidden="true">
                 {index + 1}
               </span>
-              <span className="choice__cues" aria-hidden="true">
+              <span className="choice__cues">
                 {choice.effects.map((effect, effectIndex) => (
                   <span
                     key={`${effect.key}-${effectIndex}`}
                     className="choice__cue"
                     data-key={effect.key}
                     data-dir={effect.delta > 0 ? 'up' : 'down'}
-                  />
+                    aria-label={`${STATE_LABELS[effect.key]}${effect.delta > 0 ? '上升' : '下降'}`}
+                  >
+                    <span aria-hidden="true">{effect.delta > 0 ? '↑' : '↓'}</span>
+                    {STATE_LABELS[effect.key]}
+                  </span>
                 ))}
               </span>
               {gated && (
@@ -59,7 +64,10 @@ export function ChoicePanel({ choices, locked, lockedId, onChoose }: ChoicePanel
                   <span className="choice__seal" aria-hidden="true">
                     {COPY.stage.seal}
                   </span>
-                  <span className="choice__gate-text">{UNLOCK_LABEL}</span>
+                  <span className="choice__gate-text">
+                    {UNLOCK_LABEL}
+                    {gate ? ` · ${STATE_LABELS[gate.key]} ≥ ${gate.gte}` : ''}
+                  </span>
                 </span>
               )}
             </span>

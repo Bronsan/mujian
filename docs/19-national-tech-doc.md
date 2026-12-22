@@ -73,7 +73,7 @@
 | 角色美术 | 5 套纸雕剪影 × 正 / 背面两版 | 主剪影 + 暗面 + 高光 + 线稿 + 五官（仅正面说话人）；`data-facing` 可测；所有路径为预生成常量 |
 | 结局海报 | `html-to-image` | 1080×1440 设计稿在 540×720 离屏宿主中排版，2x 导出；日期、字体预加载、失焦兜底均处理 |
 | 持久化 | localStorage | `interlude.session.v1` / `interlude.settings.v1`；500ms 防抖写盘；损坏存档自动丢弃并提示 |
-| 质量保障 | Vitest 3 + tsx + 冒烟脚本 | 33 个测试文件 / 394 项：单元、组件 SSR、真实 HTTP/SSE E2E（假 OpenAI）、静态演示模式、课堂剧本路径回归、渲染回归 |
+| 质量保障 | Vitest 3 + tsx + 冒烟脚本 | 33 个测试文件 / 395 项：单元、组件 SSR、真实 HTTP/SSE E2E（假 OpenAI）、静态演示模式、课堂剧本路径回归、渲染回归 |
 
 **部署形态**
 
@@ -88,7 +88,7 @@
 | 2. 依赖 | `pnpm install --frozen-lockfile` | 锁文件安装通过 |
 | 3. 配置 | `cp .env.example .env`，按需填 `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL`（不提交 `.env`） | `.env` 已在 `.gitignore` |
 | 4. 离线可玩 | `pnpm demo`（一键构建静态演示并打开）或 `pnpm dev` → <http://localhost:5173/?demo=1&seed=zero> | 零 Key / 零网络：可玩 8 部预置剧目并导出海报 |
-| 5. 自动化验收 | `pnpm verify` | typecheck → 394 项测试 → build → bundle 预算全部通过 |
+| 5. 自动化验收 | `pnpm verify` | typecheck → 395 项测试 → build → bundle 预算全部通过 |
 | 6. 线上完整版 | `pnpm build && pnpm start`（或 `deploy/start-online.ps1`）→ `pnpm smoke http://127.0.0.1:8787` | 7 项只读健康检查通过 |
 
 **为什么是「确定性」的**：种子剧本为预写 JSON（Zod 严格校验）；画面由 `SceneSpec` 纯函数映射为 SVG，无随机生图；布局用确定性 PRNG（`mulberry32`）按种子打散；测试用假 OpenAI 服务复现全部五阶段与失败路径；`docs/11-roadmap.md`、`docs/12` 记录每日验收与实测数据。
@@ -99,7 +99,7 @@
 - **异常路径测试**：坏 JSON 修复一次、持续 500 降级种子、慢网分片心跳、幕间断网、刷新恢复、请求中断、限流 429、端点空体 400 等。
 - **渲染回归**：五部种子 + 三部课堂实例逐幕渲染（对白 1 正面 2 背面 1 五官 / 叙述 3 背面 0 五官）、14 个地点预设与地点 × 3 道具组合、5 套 palette × 5 个 time 极端组合、SVG 节点数 < 300（实测 210–258）、无 `NaN|undefined|Infinity`。
 - **视觉回归截图**：`docs/assets/screenshots/` 八张截图由 `html-to-image` 捕获（见 README）。
-- **冒烟与体积门禁**：`pnpm smoke` 7 项只读健康检查；`pnpm check:bundle` 校验首屏 JS gzip ≤ 300 kB（实测 173.94 kB）、首屏 CSS gzip 27.27 kB、导演视图独立懒加载（3.72 kB）、五部种子 + 三部课堂实例已打包。
+- **冒烟与体积门禁**：`pnpm smoke` 7 项只读健康检查；`pnpm check:bundle` 校验首屏 JS gzip ≤ 300 kB（实测 174.63 kB）、首屏 CSS gzip 27.70 kB、导演视图独立懒加载（3.72 kB）、五部种子 + 三部课堂实例已打包。
 - **AI 辅助测试**：测试用例、夹具与假服务由 AI 在明确验收标准下生成，作者用 `pnpm verify` 与人工浏览器走查复核；发现的问题（如 `useSeedFallback` 缺提示、海报日期、门控印章遮字）均反向补成修复与断言。
 
 ## 7. 用户体验与产品精细度
@@ -160,10 +160,10 @@
 
 | 指标 | 实测 / 预算 | 证据 |
 |---|---|---|
-| 自动化验收 | 33 个测试文件 / **394 项测试**全部通过；`pnpm test` 实测 30.4 s；`pnpm verify` 约 40 s（< 1 分钟） | `pnpm verify`；`docs/12` 11.17 |
+| 自动化验收 | 33 个测试文件 / **395 项测试**全部通过；`pnpm test` 实测 30.2 s；`pnpm verify` 约 40 s（< 1 分钟） | `pnpm verify`；`docs/12` 11.17 |
 | 构建耗时 | `vite build` 实测 1.24 s（244 modules，最近一次 `pnpm verify`） | 最近一次 `pnpm verify` 输出 |
-| 首屏 JS | raw 558.79 kB / **gzip 173.94 kB**（预算 300 kB）；`manualChunks` 拆为 `index` + `react` + `export` 三块，应用改动不失效基础库缓存 | `pnpm check:bundle` |
-| 首屏 CSS | raw 166.37 kB / gzip 27.27 kB（仅报告） | `pnpm check:bundle` |
+| 首屏 JS | raw 560.71 kB / **gzip 174.63 kB**（预算 300 kB）；`manualChunks` 拆为 `index` + `react` + `export` 三块，应用改动不失效基础库缓存 | `pnpm check:bundle` |
+| 首屏 CSS | raw 168.41 kB / gzip 27.70 kB（仅报告） | `pnpm check:bundle` |
 | 导演视图 | `DirectorOverlay` 独立懒加载：raw 12.87 kB / gzip 3.72 kB，不进首屏 | `pnpm check:bundle` |
 | index.html | 0.93 kB | `pnpm check:bundle` |
 | 单场景 SVG | 节点数 210–258（五部种子 15 幕实测）；14 个地点预设、D20 古装/表情回归均断言 < 300 | `tests/render-scene.test.tsx`「…节点数 < 300」「14 个地点…」 |
@@ -183,4 +183,4 @@
 | R7 技术文档 | 本文件（安全、稳定、性能、证据索引），导出 PDF ≤30 页 | `deliverables/mujian-national-tech-doc.pdf` |
 | 输入清单 | 差距分析与整改清单（2026-12-22） | [22-submission-gap-review.md](22-submission-gap-review.md) |
 
-> 复现路径（评委快速通道）：`git clone https://github.com/Bronsan/mujian && cd mujian && pnpm install --frozen-lockfile && pnpm demo`（零 Key、零网络可玩 8 部剧目）；完整生成版：`cp .env.example .env` 填入自己的 Key → `pnpm dev`。验收：`pnpm verify`（typecheck → 394 项测试 → build → check:bundle）。
+> 复现路径（评委快速通道）：`git clone https://github.com/Bronsan/mujian && cd mujian && pnpm install --frozen-lockfile && pnpm demo`（零 Key、零网络可玩 8 部剧目）；完整生成版：`cp .env.example .env` 填入自己的 Key → `pnpm dev`。验收：`pnpm verify`（typecheck → 395 项测试 → build → check:bundle）。

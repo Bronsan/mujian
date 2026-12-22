@@ -19,6 +19,36 @@ export function buildTraceLines(raw: string): TraceLines {
   return [lines[0] ?? '', lines[1] ?? '', lines[2] ?? '']
 }
 
+/**
+ * 幕间「可读草稿」：从流式 JSON 片段中抽取叙事字段（title / goal / text / quote / oneLine / logline），
+ * 不把原始 JSON 括号与键名直接展示给学生。没有可识别字段时回退到 buildTraceLines。
+ */
+export function buildDraftLines(raw: string): TraceLines {
+  const clean = raw.replace(/[\u0000-\u001f\s]+/g, ' ').trim()
+  if (!clean) return [COPY.interlude.waitingLine, '', '']
+  const values: string[] = []
+  const re = /"(?:title|goal|text|quote|oneLine|logline)"\s*:\s*"((?:[^"\\]|\\.)*)/g
+  let match: RegExpExecArray | null
+  while ((match = re.exec(clean)) !== null) {
+    const value = match[1]
+      .replace(/\\n/g, ' ')
+      .replace(/\\t/g, ' ')
+      .replace(/\\"/g, '"')
+      .replace(/\\\\/g, '\\')
+      .replace(/\s+/g, ' ')
+      .trim()
+    if (value) values.push(value)
+  }
+  if (values.length === 0) return buildTraceLines(raw)
+  const preview = values.slice(-2).join(' · ').replace(/\s+/g, ' ').trim()
+  const tail = preview.slice(-TRACE_LINE_WIDTH * TRACE_LINE_COUNT)
+  const lines: string[] = []
+  for (let i = 0; i < TRACE_LINE_COUNT; i += 1) {
+    lines.push(tail.slice(i * TRACE_LINE_WIDTH, (i + 1) * TRACE_LINE_WIDTH))
+  }
+  return [lines[0] ?? '', lines[1] ?? '', lines[2] ?? '']
+}
+
 /* ------------------------------------------------------------------ */
 /* 导演轨迹（D7）                                                      */
 /* ------------------------------------------------------------------ */

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useStoryStore } from '@/store/useStoryStore'
 import { ACT_CN, COPY } from '@/lib/copy'
-import { buildTraceLines } from '@/lib/trace'
+import { buildDraftLines } from '@/lib/trace'
 import { ErrorSheet } from '@/components/ErrorSheet'
 import { DirectorToggle } from '@/components/director/DirectorToggle'
 
@@ -13,16 +13,30 @@ export function InterludeView() {
   const useSeedFallback = useStoryStore((s) => s.useSeedFallback)
   const failed = interlude?.status === 'error'
   const actCn = ACT_CN[actIndex - 1]
-  const lines = buildTraceLines(interlude?.draft ?? '')
+  const draft = interlude?.draft ?? ''
+  const lines = buildDraftLines(draft)
   const lastLine = lines.reduce((acc, line, index) => (line ? index : acc), -1)
   const [phaseIndex, setPhaseIndex] = useState(0)
+  const [elapsed, setElapsed] = useState(0)
 
-  // 拟剧场化的分阶段提示：布景中 → 对词中 → 走位中（让等待期也有节奏与状态）
+  // 诚实的状态提示：空草稿 = 布景中（等首 token）；草稿增长 = 对词中（流式写入）；停止增长 1.2s = 走位中（收尾等待）
   useEffect(() => {
     if (failed) return
-    const timer = window.setInterval(() => {
-      setPhaseIndex((index) => (index + 1) % COPY.interlude.phases.length)
-    }, 1600)
+    if (!draft) {
+      setPhaseIndex(0)
+      return
+    }
+    setPhaseIndex(1)
+    const timer = window.setTimeout(() => setPhaseIndex(2), 1200)
+    return () => window.clearTimeout(timer)
+  }, [draft, failed])
+
+  // 真实耗时（只做展示，不伪造进度条）
+  useEffect(() => {
+    if (failed) return
+    const startedAt = Date.now()
+    setElapsed(0)
+    const timer = window.setInterval(() => setElapsed((Date.now() - startedAt) / 1000), 200)
     return () => window.clearInterval(timer)
   }, [failed])
 
@@ -59,6 +73,13 @@ export function InterludeView() {
               </li>
             ))}
           </ol>
+          <div className="interlude__meta">
+            <p className="interlude__phase-note">{COPY.interlude.phaseNotes[phaseIndex]}</p>
+            <span className="interlude__elapsed" aria-hidden="true">
+              {elapsed.toFixed(1)} s
+            </span>
+          </div>
+          {elapsed >= 10 && <p className="interlude__slow">{COPY.interlude.slow}</p>}
           <div className="interlude__trace" aria-hidden="true">
             {lines.map((line, index) => (
               <span className="interlude__trace-line" key={index}>

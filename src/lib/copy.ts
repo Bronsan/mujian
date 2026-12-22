@@ -115,6 +115,8 @@ export const COPY = {
     useSeed: '用预置剧目继续',
     waitingLine: '等待落笔…',
     phases: ['布景中', '对词中', '走位中'],
+    phaseNotes: ['等待第一段草稿落笔…', '正在逐字写这一幕…', '草稿收尾，准备拉开幕布…'],
+    slow: '这一幕比平时写得久一些，仍在继续；可打开导演视图查看实时记录。',
   },
   ending: {
     pending: '落幕中…',

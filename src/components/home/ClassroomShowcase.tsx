@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { ACT_CN, COPY } from '@/lib/copy'
 import { CLASSROOM_SEED_IDS, loadSeed } from '@/lib/seed'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
@@ -38,6 +39,27 @@ export function ClassroomShowcase({ onUseLesson }: ClassroomShowcaseProps) {
     setLessonIndex(index)
     setActIndex(0)
   }, [])
+
+  const handleTabKeys = useCallback(
+    (
+      event: ReactKeyboardEvent<HTMLButtonElement>,
+      count: number,
+      current: number,
+      onSelect: (index: number) => void,
+    ) => {
+      let next = current
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (current + 1) % count
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (current - 1 + count) % count
+      else if (event.key === 'Home') next = 0
+      else if (event.key === 'End') next = count - 1
+      else return
+      event.preventDefault()
+      onSelect(next)
+      const tabs = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+      tabs?.[next]?.focus()
+    },
+    [],
+  )
 
   return (
     <div className="home__showcase-home" data-reveal="true">
@@ -80,8 +102,10 @@ export function ClassroomShowcase({ onUseLesson }: ClassroomShowcaseProps) {
                     type="button"
                     role="tab"
                     aria-selected={index === actIndex}
+                    tabIndex={index === actIndex ? 0 : -1}
                     className={`home__showcase-act${index === actIndex ? ' is-on' : ''}`}
                     onClick={() => setActIndex(index)}
+                    onKeyDown={(event) => handleTabKeys(event, story.acts.length, actIndex, setActIndex)}
                   >
                     <b>0{index + 1}</b>
                     第{ACT_CN[index]}幕 · {item.title}
@@ -105,8 +129,10 @@ export function ClassroomShowcase({ onUseLesson }: ClassroomShowcaseProps) {
                   type="button"
                   role="tab"
                   aria-selected={index === lessonIndex}
+                  tabIndex={index === lessonIndex ? 0 : -1}
                   className={`home__lesson home__lesson--pick${index === lessonIndex ? ' is-on' : ''}`}
                   onClick={() => selectLesson(index)}
+                  onKeyDown={(event) => handleTabKeys(event, COPY.classroomExamples.length, lessonIndex, selectLesson)}
                 >
                   <span className="home__lesson-top">
                     <span className="home__lesson-no">{String(index + 1).padStart(2, '0')}</span>

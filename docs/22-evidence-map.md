@@ -7,13 +7,13 @@
 
 - 本仓库在 2026-12-15 D10 收尾后首次上传 GitHub；`2abb0ad` 是当时工作区的**基线快照**（D1–D10 成果一次性导入，197 文件 / 35441 行），这一事实不粉饰、不通过重写历史伪装成逐日提交。
 - 此后每次提交对应一个功能模块或一次真实 AI 协作迭代；同一模块的代码与文档分 commit 提交，便于逐条核验。
-- 提交内测试断言均可在仓库根目录运行：`pnpm test -- --run <测试文件>`；全量 `pnpm verify` 串联 typecheck → 394 项测试 → build → bundle 预算（约 1 分钟）。
+- 提交内测试断言均可在仓库根目录运行：`pnpm test -- --run <测试文件>`；全量 `pnpm verify` 串联 typecheck → 395 项测试 → build → bundle 预算（约 1 分钟）。
 
 ## 1. Commit ↔ 模块 ↔ Prompt 链 ↔ 验收证据（32 行）
 
 | # | Commit | 日期 | D / 功能模块 | Prompt 链（docs/18） | 可运行验收 / 证据 | 可演示入口 / 附件 |
 |---|---|---|---|---|---|---|
-| 1 | [`2abb0ad`](https://github.com/Bronsan/mujian/commit/2abb0ad) | 12-15 19:29 | D1–D10 基线：五阶段生成、纸剧场、门控结局、导演视图、五部种子、海报、模板页 | §1–§3 | `tests/store-e2e.test.ts`（从首页开演到第三幕末，真实 HTTP/SSE）；`pnpm verify` 394 项 | `?demo=1&seed=piano`；截图 01–05 |
+| 1 | [`2abb0ad`](https://github.com/Bronsan/mujian/commit/2abb0ad) | 12-15 19:29 | D1–D10 基线：五阶段生成、纸剧场、门控结局、导演视图、五部种子、海报、模板页 | §1–§3 | `tests/store-e2e.test.ts`（从首页开演到第三幕末，真实 HTTP/SSE）；`pnpm verify` 395 项 | `?demo=1&seed=piano`；截图 01–05 |
 | 2 | [`06d4db0`](https://github.com/Bronsan/mujian/commit/06d4db0) | 12-15 19:38 | GitHub Pages 静态演示站、自定义域与双部署说明 | §3 | `tests/static-demo.test.ts`（开演不请求模型，按前提命中内置剧目） | 线上 <https://mujian.lokumi.cloud>（HTTP） |
 | 3 | [`bd7d562`](https://github.com/Bronsan/mujian/commit/bd7d562) | 12-16 14:01 | D11 角色美术：5 套剪影重绘、正/背面、层次；主角背影 | §4 | `tests/render-scene.test.tsx`「5 套剪影都有正面 / 背面暗面…」「5 套剪影作为说话人画正面…」 | `?demo=1&seed=zero`；`dev/gallery.html` |
 | 4 | [`4357fed`](https://github.com/Bronsan/mujian/commit/4357fed) | 12-16 14:01 | D11 场景美术：天空光晕/大气雾/环境光/光锥、10 地点重绘、道具投影 | §4 | `tests/render-scene.test.tsx`「场景包含天空光晕、大气雾、环境光与说话人暗面层，节点数仍 < 300」「14 个地点各有专门预设」 | 截图 03-stage / 05-ending；`dev/gallery.html` |
@@ -27,10 +27,10 @@
 | 12 | [`850b9bb`](https://github.com/Bronsan/mujian/commit/850b9bb) | 12-16 14:42 | 修复 newspaper 主题下首页布局错乱 | §4（追加 D12） | `tests/d8-theme-fallback.test.tsx`「store.setTheme 持久化并同步到 <html>…」；浏览器 1440 / 390 检查 | 旧报纸主题首页 |
 | 13 | [`93f2944`](https://github.com/Bronsan/mujian/commit/93f2944) | 12-16 15:16 | D14 安全与依赖：zod 4.6.7 / @hono/node-server 2.1.13、CSP 等安全响应头 | §4（追加 D14） | `tests/server-routes.test.ts`「未知 /api 路由返回 404 JSON 与安全响应头」；`pnpm audit --prod` 0 漏洞 | `pnpm smoke` 安全响应头 |
 | 14 | [`96c6c37`](https://github.com/Bronsan/mujian/commit/96c6c37) | 12-16 15:16 | D14 动效与可玩性：HUD 浮字、热键角标、节拍条、火漆印、结局编舞、首页遮罩 | §4（追加 D14） | `tests/views.test.tsx` ChoicePanel / StageView / EndingView 断言；`tests/store.test.ts` 四条路径 | 截图 03-stage / 04-gate / 05-ending |
-| 15 | [`b127f96`](https://github.com/Bronsan/mujian/commit/b127f96) | 12-16 15:16 | D14 动效/安全升级文档、指标与最新舞台截图 | §4（追加 D14） | `pnpm verify`（394 项）；截图尺寸检查（PIL 1600×1000） | `docs/08` D14、`docs/11` D14 |
+| 15 | [`b127f96`](https://github.com/Bronsan/mujian/commit/b127f96) | 12-16 15:16 | D14 动效/安全升级文档、指标与最新舞台截图 | §4（追加 D14） | `pnpm verify`（395 项）；截图尺寸检查（PIL 1600×1000） | `docs/08` D14、`docs/11` D14 |
 | 16 | [`3a40820`](https://github.com/Bronsan/mujian/commit/3a40820) | 12-16 16:55 | D15 动画细化：幕布开场、顶栏隐性、窗口微视差、导演/弹层入场、说话人交接 | §4（追加 D15） | `tests/director.test.tsx`（导演抽屉 / 门控 / 角色秘密）；`tests/views.test.tsx`（幕间/排练 SSR） | 浏览器预览（首页 / 舞台） |
 | 17 | [`eca6029`](https://github.com/Bronsan/mujian/commit/eca6029) | 12-16 16:55 | D15 动画细化说明与体积指标同步 | §4（追加 D15） | `pnpm check:bundle`；`pnpm verify` | `docs/08` D15、`docs/11` D15 |
-| 18 | [`cbe17e7`](https://github.com/Bronsan/mujian/commit/cbe17e7) | 12-16 17:11 | D16 留存与可玩：换一批灵感、六幕预览、结局收藏、文字防选、选项免下拉 | §4（追加 D16） | `tests/views.test.tsx` HomeView / ResumeBar；`tests/d8-theme-fallback.test.tsx`；测试 394 项 | `?demo=1&seed=zero`；首页收藏胶囊 |
+| 18 | [`cbe17e7`](https://github.com/Bronsan/mujian/commit/cbe17e7) | 12-16 17:11 | D16 留存与可玩：换一批灵感、六幕预览、结局收藏、文字防选、选项免下拉 | §4（追加 D16） | `tests/views.test.tsx` HomeView / ResumeBar；`tests/d8-theme-fallback.test.tsx`；测试 395 项 | `?demo=1&seed=zero`；首页收藏胶囊 |
 | 19 | [`902ec65`](https://github.com/Bronsan/mujian/commit/902ec65) | 12-16 17:11 | D16 布局 / 留存 / 动效说明与最新截图 | §4（追加 D16） | `pnpm verify`；截图 01/03/04 同步 `public/submission/` | `docs/11` D16、`docs/12` 11.11 |
 | 20 | [`682681f`](https://github.com/Bronsan/mujian/commit/682681f) | 12-16 17:22 | D16 修复：全局防选中守卫（selectstart / Ctrl+A / copy）+ 矮视口三选项全显 | §4（追加 D16 修复） | 浏览器实测：`.app` userSelect none；字幕 Ctrl+A 阻止、输入框放行；960×727 / 768×582 三选项在视口内 | 截图 04-gate（1600×1000，choicesBottom 946） |
 | 21 | [`4d90da1`](https://github.com/Bronsan/mujian/commit/4d90da1) | 12-16 17:22 | D16 修复说明同步 | §4（追加 D16 修复） | `rg -n "D16 修复" docs/08-visual-system.md docs/11-roadmap.md` | `docs/11` D16 修复）、`docs/08` D16 补记 |
@@ -40,11 +40,11 @@
 | 25 | [`46bf4de`](https://github.com/Bronsan/mujian/commit/46bf4de) | 12-18 20:49 | D18 首页主次说明、在线介绍页与 01/07 截图同步 | §4（追加 D18） | `pnpm verify`；`git diff --stat` 核对截图 | `docs/11` D18、`public/intro.html` |
 | 26 | [`f8c1333`](https://github.com/Bronsan/mujian/commit/f8c1333) | 12-18 21:16 | D19 三部可离线课堂剧本（岳阳楼记 / 木兰诗 / 论语·侍坐）+ 4 个文史地点预设 + 关键词命中 | §4（追加 D19） | `tests/seed-paths.test.ts`「五部内置种子 + 三部课堂实例」「每部四结局全部可达」；`tests/render-scene.test.tsx`「14 个地点各有专门预设」；`tests/static-demo.test.ts` D19 项 | `?demo=1&seed=yueyang` / `mulan` / `shizuo`；截图 08-classroom-stage |
 | 27 | [`f4ecbcc`](https://github.com/Bronsan/mujian/commit/f4ecbcc) | 12-18 21:16 | D19 首页课堂剧场真实舞台成片展示 ClassroomShowcase（课例/三幕切换、四结局、直接开演/实时生成） | §4（追加 D19） | `tests/views.test.tsx` HomeView；浏览器交互实测（切换课例/幕次 / `?demo=1&seed=yueyang` 第一幕） | 截图 01-home / 07-classroom；首页课堂剧场 |
-| 28 | [`9c5d409`](https://github.com/Bronsan/mujian/commit/9c5d409) | 12-18 21:16 | D19 课堂剧本、展示、文档与 08 实机截图同步 | §4（追加 D19） | `pnpm verify`（33 文件 / 394 项）；`pnpm check:bundle`（8 个 seed id 均在产物内） | `docs/13` §5.3、`docs/21` §3 |
+| 28 | [`9c5d409`](https://github.com/Bronsan/mujian/commit/9c5d409) | 12-18 21:16 | D19 课堂剧本、展示、文档与 08 实机截图同步 | §4（追加 D19） | `pnpm verify`（33 文件 / 395 项）；`pnpm check:bundle`（8 个 seed id 均在产物内） | `docs/13` §5.3、`docs/21` §3 |
 | 29 | [`e2e08c6`](https://github.com/Bronsan/mujian/commit/e2e08c6) | 12-18 21:45 | 修正附带种子区过时文案：八部剧目共用数值骨架、课堂剧本可回上方直接开演 | §4（追加 D19 补充） | SSR 构建文案检查 `rg "五部经典预置剧目" dist/assets/*.js`；首页无「课堂实例由完整版实时生成」 | 首页 `#seeds` 区域 |
 | 30 | [`ec5afa4`](https://github.com/Bronsan/mujian/commit/ec5afa4) | 12-18 21:45 | 附带种子区文案与首屏体积指标同步 | §4（追加 D19 补充） | `pnpm check:bundle`；`pnpm verify` 通过 | `docs/08` D19 补充、`docs/12` 11.16 |
 | 31 | [`e5c54ba`](https://github.com/Bronsan/mujian/commit/e5c54ba) | 12-18 22:47 | D20 古装服饰、情绪表情、室内压暗、站位净空、可读性/触控、manualChunks、dev 预览页 | §4（追加 D20） | `tests/render-scene.test.tsx`「文史地点换古装，其余地点保持时装」「5 套古装剪影正背面齐全…」「五种情绪各有表情…」「场景情绪决定说话人的表情，室内地点夜里压暗布景」 | 截图 01/07/08（《岳阳楼记》古装实机）；`dev/gallery.html` |
-| 32 | [`73be7f4`](https://github.com/Bronsan/mujian/commit/73be7f4) | 12-22 | D21 国赛材料整改 R1/R2/R5/R6/R7：证据表、安全/性能清单+PDF、pnpm demo、可打印课堂包、Prompt 导出索引 | §5（可复现 Prompt 策略）+ docs/22-gap-review | `pnpm verify`（33 文件 / 394 项）；`pnpm demo` 实测 `/?demo=1` 200；`pnpm doc:pdf` 10 页；Edge `--dump-dom` 课堂包六节渲染 | `docs/22-evidence-map.md`、`deliverables/mujian-national-tech-doc.pdf`、`public/classroom-pack.html`、`docs/ai-prompts/README.md` |
+| 32 | [`73be7f4`](https://github.com/Bronsan/mujian/commit/73be7f4) | 12-22 | D21 国赛材料整改 R1/R2/R5/R6/R7：证据表、安全/性能清单+PDF、pnpm demo、可打印课堂包、Prompt 导出索引 | §5（可复现 Prompt 策略）+ docs/22-gap-review | `pnpm verify`（33 文件 / 395 项）；`pnpm demo` 实测 `/?demo=1` 200；`pnpm doc:pdf` 10 页；Edge `--dump-dom` 课堂包六节渲染 | `docs/22-evidence-map.md`、`deliverables/mujian-national-tech-doc.pdf`、`public/classroom-pack.html`、`docs/ai-prompts/README.md` |
 
 ## 2. Prompt 链索引（docs/18-ai-collaboration.md）
 
@@ -63,7 +63,7 @@
 ```bash
 git clone https://github.com/Bronsan/mujian && cd mujian
 pnpm install --frozen-lockfile
-pnpm verify                    # typecheck → 394 项测试 → build → bundle 预算
+pnpm verify                    # typecheck → 395 项测试 → build → bundle 预算
 pnpm demo                      # 零 Key / 零网络：一键构建并打开课堂与种子演示（见 README「评委快速通道」）
 ```
 
@@ -77,4 +77,4 @@ pnpm demo                      # 零 Key / 零网络：一键构建并打开课�
 
 - 本表覆盖至 D21 整改提交 `73be7f4`，共 32 个 commit（基线 + 31 次迭代 / 整改）；其后仅本表或文档同步的提交不再逐行展开。所有 hash 可在 GitHub `/commit/<hash>` 直接打开。
 - 本表不补造提交、不把文档提交包装成功能提交；文档 commit 的验收为链接/文案/截图一致性检查与 `pnpm verify`。
-- 当前全量验收：`33` 个测试文件 / `394` 项测试通过；首屏 JS gzip `173.94 kB`（预算 300 kB）；首屏 CSS gzip `27.27 kB`；导演视图独立懒加载 `3.72 kB`。
+- 当前全量验收：`33` 个测试文件 / `394` 项测试通过；首屏 JS gzip `174.63 kB`（预算 300 kB）；首屏 CSS gzip `27.70 kB`；导演视图独立懒加载 `3.72 kB`。

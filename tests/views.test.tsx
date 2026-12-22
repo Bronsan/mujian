@@ -183,6 +183,9 @@ describe('InterludeView', () => {
     expect((html.match(/class="interlude__trace-line"/g) ?? []).length).toBe(3)
     expect(html).toContain('interlude__cursor')
     expect(html).toContain('灯下的信')
+    expect(html).toContain('interlude__phase-note')
+    expect(html).toContain(COPY.interlude.phaseNotes[0])
+    expect(html).toContain('interlude__elapsed')
   })
 
   it('空闲态（尚无 draft）显示等待落笔', () => {
@@ -287,6 +290,10 @@ describe('ChoicePanel', () => {
     expect((html.match(/class="choice__cue"/g) ?? []).length).toBe(effectCount)
     expect(html).toContain('data-key="trust" data-dir="down"')
     expect(html).toContain('data-key="pressure" data-dir="up"')
+    // D22：后果不再只靠颜色三角，带可见状态名与升降方向
+    expect(html).toContain('信任上升')
+    expect(html).toContain('压力上升')
+    expect(html).toMatch(/>[↑↓]<\/span>信任</)
     expect(html).not.toContain('choice--gated')
     expect(html).not.toContain('disabled=""')
   })
@@ -304,6 +311,7 @@ describe('ChoicePanel', () => {
     expect(html).toContain(COPY.stage.seal)
     expect(html).toContain('choice__gate-text')
     expect(html).toContain(UNLOCK_LABEL)
+    expect(html).toContain('信任 ≥ 62')
     expect((html.match(/disabled=""/g) ?? []).length).toBe(choices.length)
     expect(html).toContain('choice--pressed')
   })

@@ -9952,3 +9952,127 @@ body {
 :root[data-theme] .home__showcase-pack:hover {
   border-bottom-color: var(--h-accent);
 }
+
+/* ------------------------------------------------------------------ */
+/* D22：调研驱动迭代——诚实幕间状态、可读选择后果、页签键盘可访问          */
+/* ------------------------------------------------------------------ */
+
+/* 幕间：当前阶段说明 + 真实耗时；草稿区改为可读文本（不再直接露出 JSON） */
+:root[data-theme] .interlude__meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:root[data-theme] .interlude__phase-note {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: rgba(242, 231, 213, 0.76);
+}
+
+:root[data-theme] .interlude__elapsed {
+  padding: 2px 8px;
+  font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(242, 231, 213, 0.6);
+  border: 1px solid rgba(242, 231, 213, 0.18);
+  border-radius: 999px;
+}
+
+:root[data-theme] .interlude__slow {
+  margin: 0;
+  padding: 4px 10px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #f0b429;
+  background: rgba(240, 180, 41, 0.08);
+  border: 1px solid rgba(240, 180, 41, 0.22);
+  border-radius: 8px;
+}
+
+:root[data-theme] .interlude__trace {
+  width: min(100%, 24em);
+  font-family: "LXGW WenKai", "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  font-size: 15px;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  color: rgba(242, 231, 213, 0.86);
+}
+
+:root[data-theme='newspaper'] .interlude__phase-note {
+  color: var(--ink-soft);
+}
+
+:root[data-theme='newspaper'] .interlude__elapsed {
+  color: var(--ink-soft);
+  border-color: rgba(23, 21, 18, 0.3);
+}
+
+:root[data-theme='newspaper'] .interlude__slow {
+  color: var(--accent);
+  background: rgba(158, 51, 37, 0.07);
+  border-color: rgba(158, 51, 37, 0.28);
+}
+
+:root[data-theme='newspaper'] .interlude__trace {
+  color: var(--ink);
+}
+
+/* 选择后果：从纯色三角升级为「状态名 + 方向」胶囊，颜色之外也有文字与 ARIA */
+:root[data-theme] .choice__cues {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+:root[data-theme] .choice__cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  width: auto;
+  height: auto;
+  padding: 1px 6px;
+  font-family: "JetBrains Mono", "Cascadia Mono", Consolas, "Noto Serif SC", monospace;
+  font-size: 9.5px;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  opacity: 0.92;
+}
+
+:root[data-theme] .choice__cue[data-dir='up'],
+:root[data-theme] .choice__cue[data-dir='down'] {
+  border: 1px solid currentColor;
+}
+
+:root[data-theme] .choice__cue > span[aria-hidden='true'] {
+  font-size: 10px;
+  line-height: 1;
+}
+
+:root[data-theme] .choice__gate-text {
+  max-width: 14em;
+  text-align: right;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  :root[data-theme] .interlude__trace {
+    font-size: 13px;
+  }
+
+  :root[data-theme] .choice__cue {
+    font-size: 9px;
+    padding: 0 5px;
+  }
+}

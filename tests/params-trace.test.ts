@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { readLaunchParams } from '@/lib/params'
-import { buildTraceLines, TRACE_LINE_COUNT, TRACE_LINE_WIDTH } from '@/lib/trace'
+import { buildDraftLines, buildTraceLines, TRACE_LINE_COUNT, TRACE_LINE_WIDTH } from '@/lib/trace'
 import { COPY } from '@/lib/copy'
 
 describe('readLaunchParams', () => {
@@ -65,5 +65,21 @@ describe('buildTraceLines', () => {
 
   it('不足一行时放在第一行', () => {
     expect(buildTraceLines('短句')).toEqual(['短句', '', ''])
+  })
+})
+
+describe('buildDraftLines（幕间可读草稿）', () => {
+  it('从流式 JSON 片段抽取叙事字段，不暴露 JSON 括号与键名', () => {
+    expect(buildDraftLines('')).toEqual([COPY.interlude.waitingLine, '', ''])
+    expect(buildDraftLines('{"id":"act-2","title":"灯下的信').join('')).toContain('灯下的信')
+    const streamed = '{"title":"白天的表格","goal":"找到原件","beats":[{"text":"原件找不到了？","kind":"dialogue"},{"text":"流程里总有补救的办法'
+    const lines = buildDraftLines(streamed)
+    expect(lines).toHaveLength(3)
+    const text = lines.join('')
+    expect(text).toContain('流程里总有补救的办法')
+    expect(text).not.toContain('{')
+    expect(text).not.toContain('"kind"')
+    // 非 JSON 文本回退到原轨迹
+    expect(buildDraftLines('短句')).toEqual(buildTraceLines('短句'))
   })
 })

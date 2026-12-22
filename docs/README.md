@@ -33,6 +33,8 @@
 | [22-submission-gap-review.md](22-submission-gap-review.md) | 国赛提交差距分析与整改清单（R1–R7 · 2026-12-22） | 作者 / 评审 |
 | [22-evidence-map.md](22-evidence-map.md) | 演进证据对照表（32 行 commit ↔ 模块 ↔ Prompt 链 ↔ 验收断言） | 评审 |
 | [ai-prompts/README.md](ai-prompts/README.md) | AI 对话 / Prompt 历史快照导出目录说明（R2） | 评审 |
+| [23-competitive-research.md](23-competitive-research.md) | 同类 AI 互动叙事 / 课堂故事项目调研与幕间对标分析（2026-12-22） | 产品 / 设计 / 评审 |
+| [24-iteration-changes.md](24-iteration-changes.md) | D22 调研驱动迭代修改说明（诚实幕间状态、可读选择后果、页签键盘） | 产品 / 评审 |
 
 ## 建议阅读顺序
 
@@ -71,7 +73,8 @@ v0.1 初稿 · 2026-12-14 · 对应 10 天冲刺。D10 更新（2026-12-15）：
 D11 国赛优化（2026-12-16）：Ink & Ivory 视觉、角色剪影与场景美术重绘、国赛提交材料（[17](17-submission-guide.md)–[20](20-submission-intro.md)、在线介绍页 `public/intro.html`）、六张截图重拍，测试 33 文件 / 383 项。
 D17 痛点叙事整改（2026-12-18）：按评审意见「四（一）补痛点叙事」将主场景指向**中小学语文 / 编剧课堂的情景化教学（课程思政）**，新增 [21-classroom-teaching.md](21-classroom-teaching.md)、首页「课堂剧场」三个课例（《岳阳楼记》《木兰诗》《论语·侍坐》）、幕间 AI 阶段提示与结局分享文案，技术文档第一章补齐场景落地论证。
 D18 首页主次重排（2026-12-18）：按「把课堂实例作为主要展示，其他为其余附带」重排首页——hero 之后主展示课堂剧场（五步流程 + 三个语文课例大卡），自由创作台 / 幕后能力 / 五部内置种子降为附带；重拍 01-home（1600×1961）与 07-classroom（1600×644）；同步 README、docs/00/01/07/08/10/11/15/16/18/19/20/21、docs/12 与 `public/intro.html`，首屏 JS gzip 154.53 kB / CSS gzip 26.15 kB。
-D19 课堂剧场成片展示（2026-12-18）：补齐三部可离线完整演出的课堂剧本（《岳阳楼记》《木兰诗》《论语·侍坐》，各三幕四结局）、四个文史场景预设（岳阳楼 / 洞庭湖 / 边关 / 古厅堂，地点 10→14）与首页真实舞台成片展示 `ClassroomShowcase`（三幕切换 / 课例切换 / 四结局 / 直接开演 `?demo=1&seed=yueyang|mulan|shizuo`）；重拍 01/07 并新增 `08-classroom-stage.png`；`pnpm verify` 33 文件 / 394 项通过，首屏 JS gzip 173.94 kB / CSS gzip 27.27 kB。
-D20 服饰、表情与可读性（2026-12-18）：文史地点自动换 5 套古装（正背面 + 点睛层），五官随情绪微调并眨眼，室内夜间 / 雨天压暗布景，舞台 HUD / 触控目标可读性提升，`manualChunks` 拆分 react / export 缓存块；新增开发预览页 `dev/gallery.html`；测试 33 文件 / 394 项，首屏 JS gzip 173.94 kB / CSS gzip 27.27 kB；重拍 01/07/08 截图。
-D21 国赛材料整改（2026-12-22）：按 docs/22-submission-gap-review.md 新增 docs/22-evidence-map.md（32 行演进证据）、docs/19 §11–§13 并导出 10 页 PDF（deliverables/mujian-national-tech-doc.pdf）、pnpm demo 评委快速通道、public/classroom-pack.html 可打印课堂包、docs/ai-prompts/README.md 导出索引；测试 33 文件 / 394 项，首屏 JS gzip 173.94 kB / CSS gzip 27.27 kB。
+D19 课堂剧场成片展示（2026-12-18）：补齐三部可离线完整演出的课堂剧本（《岳阳楼记》《木兰诗》《论语·侍坐》，各三幕四结局）、四个文史场景预设（岳阳楼 / 洞庭湖 / 边关 / 古厅堂，地点 10→14）与首页真实舞台成片展示 `ClassroomShowcase`（三幕切换 / 课例切换 / 四结局 / 直接开演 `?demo=1&seed=yueyang|mulan|shizuo`）；重拍 01/07 并新增 `08-classroom-stage.png`；`pnpm verify` 33 文件 / 395 项通过，首屏 JS gzip 174.63 kB / CSS gzip 27.70 kB。
+D20 服饰、表情与可读性（2026-12-18）：文史地点自动换 5 套古装（正背面 + 点睛层），五官随情绪微调并眨眼，室内夜间 / 雨天压暗布景，舞台 HUD / 触控目标可读性提升，`manualChunks` 拆分 react / export 缓存块；新增开发预览页 `dev/gallery.html`；测试 33 文件 / 395 项，首屏 JS gzip 174.63 kB / CSS gzip 27.70 kB；重拍 01/07/08 截图。
+D21 国赛材料整改（2026-12-22）：按 docs/22-submission-gap-review.md 新增 docs/22-evidence-map.md（32 行演进证据）、docs/19 §11–§13 并导出 10 页 PDF（deliverables/mujian-national-tech-doc.pdf）、pnpm demo 评委快速通道、public/classroom-pack.html 可打印课堂包、docs/ai-prompts/README.md 导出索引；测试 33 文件 / 395 项，首屏 JS gzip 174.63 kB / CSS gzip 27.70 kB。
+D22 调研驱动迭代（2026-12-22）：新增 docs/23-competitive-research.md（AI Dungeon / Hidden Door / Reigns / 80 Days / NovelAI / Sudowrite / 猫箱·星野·筑梦岛 / StoryLab·Scribblo·LexStory·StoryBee + Material / Nielsen / WCAG 设计规范）与 docs/24-iteration-changes.md；落地幕间真实状态阶段 + 可读草稿 + 耗时提示、选项后果文字胶囊与门控阈值、课堂剧场页签键盘导航；测试 33 文件 / 395 项，首屏 JS gzip 174.63 kB / CSS gzip 27.70 kB。
 线上演示：**https://mujian.lokumi.cloud**（GitHub Pages 静态演示站，方式 F；完整 Node 版见方式 E / 自部署；仓库 <https://github.com/Bronsan/mujian>）。
