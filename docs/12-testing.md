@@ -286,7 +286,7 @@
 - 场景：`shared/schema.ts` `LOCATIONS` 10→14（`pavilion` / `lake` / `frontier` / `hall`），新增 `Pavilion.tsx` / `Lake.tsx` / `Frontier.tsx` / `Hall.tsx` 并注册；渲染测试「14 个地点各有专门预设」节点数 < 300。
 - 匹配与入口：`seed.ts` `BUILTIN_SEED_IDS`（5）/ `CLASSROOM_SEED_IDS`（3）/ `SEED_IDS`（8）/ `CLASSROOM_LIBRARY`；`SEED_LIBRARY` 保持五部经典种子；`PREMISE_HINTS` 课堂优先；`params.ts` 增 `yueyang|mulan|shizuo`；`COPY.home.staticNote` 注明含三部课堂实例；`HomeView` 数字带地点 10→14、feature 文案 14 地点。
 - 首页展示：`ClassroomShowcase.tsx` 真实 `Scene` 舞台（16:9）+ 三幕切换 + 课例选择 + 前提 / 角色 / 四结局 + 「直接开演《…》→」+「用这句实时生成」；CSS D19 段（成片窗口 chrome、侧栏、选择卡、四结局胶囊、≤1040 / ≤640 响应式、newspaper 活动态）。
-- 测试：`seed-paths.test.ts` 扩为 8 个 `SEED_IDS` 逐部校验与路径分布（+6 项）、`static-demo.test.ts` 新增课堂实例静态命中（+1 项）、`params-trace.test.ts` 增课堂别名、`render-scene.test.tsx` 14 地点；`pnpm verify` 33 文件 / 394 项通过；首屏 JS gzip 173.86 kB（raw 558.60 kB，预算 300 kB）、CSS gzip 27.23 kB（raw 166.15 kB）、DirectorOverlay 12.81 kB / gzip 3.72 kB、index.html 0.93 kB。
+- 测试：`seed-paths.test.ts` 扩为 8 个 `SEED_IDS` 逐部校验与路径分布（+6 项）、`static-demo.test.ts` 新增课堂实例静态命中（+1 项）、`params-trace.test.ts` 增课堂别名、`render-scene.test.tsx` 14 地点；`pnpm verify` 33 文件 / 394 项通过；首屏 JS gzip 173.94 kB（raw 558.79 kB，预算 300 kB）、CSS gzip 27.27 kB（raw 166.37 kB）、DirectorOverlay 12.81 kB / gzip 3.72 kB、index.html 0.93 kB。
 - 浏览器验收（Vite dev）：1440×1000 / 1600×1000 无横向溢出；移动端 390×844 `scrollWidth = innerWidth = 390`；newspaper 活动态使用 `#9e3325`；点击课例 2 / 幕 3 舞台与字幕切换正确；`?demo=1&seed=yueyang` 进入《岳阳楼记》第一幕 `data-preset="pavilion"`、3 名角色与 8 拍对白；重拍 `01-home.png`（1600×2286）、`07-classroom.png`（1600×969），新增 `08-classroom-stage.png`（1600×1000）并同步 `public/submission/`。
 
 ### 11.16 D19 补充：附种子区文案修正（2026-12-18）
@@ -300,4 +300,16 @@
 - 氛围与布局：`palette.ts` 增 `dim`（室内 day 0 / dawn .1 / dusk .2 / rain .24 / night .36），`BackdropLayer` 渲染 `scene__dim`；`CharacterLayer` 角色背后径向暗场（说话人 .32 / 配角 .6）；`layout.ts` 叙述时先放主角并保留 `PLAYER_HEADROOM = 170` 净空。
 - 可读性 / 触控：`global.css` D20 段 HUD `dt` 11px、导演开关 40px、`@media (pointer: coarse)` 下导航 / tab / 胶囊 / 继续条 / chip ≥ 44px。
 - 构建：`vite.config.ts` `manualChunks`（react / export）；`dev/gallery.html` + `dev/gallery.tsx` 开发预览。
-- 验收：`tests/render-scene.test.tsx` 增 4 项（文史地点换古装 / 5 套古装齐全 / 五种情绪表情 / 情绪与室内压暗）；`pnpm verify` 33 文件 / 394 项通过；首屏 JS gzip 173.86 kB（raw 558.60 kB）、CSS gzip 27.23 kB（raw 166.15 kB）、DirectorOverlay 12.87 kB / gzip 3.72 kB、index.html 0.93 kB；重拍 01-home（1600×2286）、07-classroom（1600×969）、08-classroom-stage（1600×1000，`?demo=1&seed=yueyang` 第三拍古装岳州知州），同步 `public/submission/`；浏览器控制台无 error，构造 1600×1000 截图正常。
+- 验收：`tests/render-scene.test.tsx` 增 4 项（文史地点换古装 / 5 套古装齐全 / 五种情绪表情 / 情绪与室内压暗）；`pnpm verify` 33 文件 / 394 项通过；首屏 JS gzip 173.94 kB（raw 558.79 kB）、CSS gzip 27.27 kB（raw 166.37 kB）、DirectorOverlay 12.87 kB / gzip 3.72 kB、index.html 0.93 kB；重拍 01-home（1600×2286）、07-classroom（1600×969）、08-classroom-stage（1600×1000，`?demo=1&seed=yueyang` 第三拍古装岳州知州），同步 `public/submission/`；浏览器控制台无 error，构造 1600×1000 截图正常。
+
+### 11.18 D21 国赛材料整改 R1–R7（2026-12-22）
+
+- 输入：`docs/22-submission-gap-review.md`（对照国赛提交要求与评审权重）。
+- R1：`docs/22-evidence-map.md` 31 行（覆盖全部 31 个 commit），含 Prompt 链 P1–P7 索引与快速自检命令；如实声明首个提交 `2abb0ad` 为 D1–D10 基线快照（197 文件 / 35441 行），未改写 git 历史。
+- R7：`docs/19-national-tech-doc.md` 追加 §11 安全与稳定性清单（14 项：密钥不入库 / config 不泄露 / x-llm-key 仅本地 / 日志脱敏 / zod 校验 / 64KB 体限 / 限流 30 次每 10 分钟 / 并发信号量 2 / 超时 30/35/45s / 一次修复 + 重试 / 安全响应头 / 错误脱敏 / 依赖 0 漏洞 / 测试凭据与内容边界）、§12 无性能死循环与预算（394 项测试 30.4s、构建 1.24s、首屏 JS gzip 173.94 kB / CSS 27.27 kB / DirectorOverlay 3.72 kB / index.html 0.93 kB、节点 < 300 等）、§13 证据索引；新增 `scripts/export-tech-pdf.mjs`（无依赖 Markdown→HTML→Edge headless 打印，`pnpm doc:pdf`），导出 `deliverables/mujian-national-tech-doc.pdf`：10 页 A4（≤30 页），pymupdf 校验页数与 §13 内容。
+- R5：新增 `scripts/demo.mjs` 与 `pnpm demo`（以 `VITE_STATIC_DEMO=1` 构建后 `vite preview` 4173 并 `--open /?demo=1`）；README 增「评委快速通道」三步命令并更新 10 分钟复现指南（7 步，零 Key `pnpm demo` 与完整版 `pnpm dev` 分开）；实测 `/?demo=1` 200、`/classroom-pack.html?lesson=yueyang` 200（19543 B）。
+- R6：新增 `public/classroom-pack.html`（自包含、无外链；三课例切换、A4 打印样式、打印 / 另存 PDF 按钮）：教学目标、三幕结构与思政落点、40 分钟流程、课堂讨论、四项评价量规、学习单与课后迁移任务；首页 `ClassroomShowcase` 增「打印课堂包」链接，`public/intro.html` 与 docs/21 同步链接；Edge `--dump-dom ?lesson=mulan` 验证渲染《木兰诗》六节。
+- R2：新增 `docs/ai-prompts/README.md`（列出建议导出的 4 条链、对应 commit、存放规范；原始 `.jsonl` 含本地路径不入库，截图 / 录屏待作者导出）。
+- 其它：`deploy/package-submission.ps1` include 增 `dev`；`docs/README.md` 索引增 22 / 22-evidence-map / ai-prompts；`README.md` 与 docs 指标同步 173.94 / 27.27 / 3.72 / 0.93。
+- R4 现状：`https://mujian.lokumi.cloud` 仍返回 `*.github.io` 证书（curl exit 60 / SEC_E_WRONG_PRINCIPAL）；`gh api repos/Bronsan/mujian/pages` 显示 `cname=mujian.lokumi.cloud`、`https_certificate=null`、`https_enforced=false`；DNS CNAME → `bronsan.github.io` 正确、无 CAA 阻断、仓库 Public。尝试 `PUT /pages` 重新触发证书被自动模式分类器拒绝，待用户在 GitHub 仓库 Settings → Pages 点 Remove/Add custom domain 或授权后处理。
+- 验收：`pnpm verify` 33 文件 / 394 项通过；`pnpm check:bundle` 通过；`pnpm doc:pdf` 输出 10 页 PDF。

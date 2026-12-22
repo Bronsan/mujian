@@ -149,6 +149,9 @@ export function ClassroomShowcase({ onUseLesson }: ClassroomShowcaseProps) {
             </div>
             <p className="home__showcase-hint">
               静态演示版直接进入本课例的三幕课堂剧；完整版可实时生成任意古诗文 / 课文。
+              <a className="home__showcase-pack" href={`/classroom-pack.html?lesson=${seedAlias}`} target="_blank" rel="noopener noreferrer">
+                打印课堂包（教案 / 量规 / 学习单）↗
+              </a>
             </p>
           </aside>
         </div>

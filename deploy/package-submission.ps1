@@ -17,7 +17,7 @@ New-Item -ItemType Directory -Path $stage | Out-Null
 $include = @(
   'README.md', 'package.json', 'pnpm-lock.yaml', '.env.example', '.gitignore',
   'index.html', 'vite.config.ts', 'tsconfig.json', 'Dockerfile', '.dockerignore',
-  'docs', 'public', 'shared', 'server', 'src', 'scripts', 'tests', 'deploy', '.github'
+  'docs', 'public', 'shared', 'server', 'src', 'scripts', 'tests', 'dev', 'deploy', '.github'
 )
 foreach ($item in $include) {
   $src = Join-Path $root $item

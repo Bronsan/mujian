@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n web,api -c cyan,magenta \"vite\" \"tsx watch server/index.ts\"",
+    "demo": "node scripts/demo.mjs",
     "dev:web": "vite",
     "dev:server": "tsx watch server/index.ts",
     "start": "tsx server/index.ts",
@@ -15,6 +16,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check:bundle": "node scripts/check-bundle.mjs",
+    "doc:pdf": "node scripts/export-tech-pdf.mjs",
     "smoke": "tsx scripts/smoke.ts",
     "verify": "pnpm typecheck && pnpm test && pnpm build && pnpm check:bundle"
   },

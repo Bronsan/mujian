@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幕间 Interlude · 课堂包（可打印）</title>
+<style>
+  :root { --paper:#f7f6f1; --card:#fffdf8; --ink:#1a1a18; --soft:#55534c; --quiet:#7b796f; --line:rgba(26,26,24,.16); --accent:#c86a2b; --serif:"Noto Serif SC","Songti SC","SimSun",Georgia,serif; --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:14.5px; line-height:1.7; }
+  a { color:var(--accent); }
+  .toolbar { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:10px 18px; background:rgba(247,246,241,.94); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); }
+  .toolbar__brand { font-family:var(--serif); font-weight:700; letter-spacing:.1em; margin-right:auto; }
+  .toolbar__brand em { font-family:var(--mono); font-style:normal; font-size:10px; letter-spacing:.18em; color:var(--quiet); margin-left:8px; }
+  .btn { appearance:none; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-size:13px; padding:7px 14px; border-radius:999px; cursor:pointer; text-decoration:none; }
+  .btn--primary { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .btn:hover { border-color:var(--ink); }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+  .tab { appearance:none; border:1px solid var(--line); background:transparent; color:var(--soft); font:inherit; font-size:13px; padding:6px 12px; border-radius:999px; cursor:pointer; }
+  .tab[aria-selected="true"] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .page { max-width:960px; margin:26px auto 50px; padding:38px 46px 44px; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:0 26px 60px -42px rgba(30,30,20,.35); }
+  .kicker { font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--accent); margin:0 0 8px; }
+  h1 { font-family:var(--serif); font-size:30px; line-height:1.25; margin:0 0 6px; letter-spacing:.02em; }
+  h2 { font-family:var(--serif); font-size:18px; margin:26px 0 10px; padding-top:10px; border-top:1px solid var(--line); letter-spacing:.02em; }
+  h2:first-of-type { border-top:0; }
+  h3 { font-family:var(--serif); font-size:15px; margin:14px 0 6px; }
+  p { margin:0 0 10px; }
+  .meta { display:flex; flex-wrap:wrap; gap:8px 10px; margin:14px 0 4px; }
+  .pill { display:inline-flex; gap:6px; align-items:baseline; padding:4px 10px; border:1px solid var(--line); border-radius:999px; font-size:12px; color:var(--soft); }
+  .pill b { color:var(--ink); font-weight:600; }
+  .lead { font-family:var(--serif); font-size:15.5px; color:var(--soft); margin:14px 0 0; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:8px 0 14px; }
+  th,td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { font-family:var(--mono); font-size:10.5px; font-weight:500; letter-spacing:.08em; color:var(--quiet); }
+  ul,ol { margin:0 0 12px; padding-left:1.35em; }
+  li { margin:4px 0; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .box { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:rgba(247,246,241,.55); }
+  .box h3 { margin-top:0; }
+  .quiz { list-style:none; padding:0; }
+  .quiz li { display:flex; gap:8px; margin:8px 0; }
+  .quiz i { flex:none; width:16px; height:16px; margin-top:4px; border:1px solid var(--ink); border-radius:3px; }
+  .lines { margin:6px 0 12px; }
+  .lines span { display:block; border-bottom:1px solid var(--line); height:26px; }
+  .quote { font-family:var(--serif); font-size:16px; padding:10px 14px; border-left:3px solid var(--accent); background:rgba(200,106,43,.06); margin:10px 0 14px; }
+  .footer { margin-top:24px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--mono); font-size:10.5px; color:var(--quiet); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  @media (max-width:700px) { .page { margin:12px; padding:22px 18px 28px; } .grid2 { grid-template-columns:1fr; } h1 { font-size:24px; } }
+  @page { size:A4; margin:14mm 13mm; }
+  @media print {
+    body { background:#fff; color:#000; font-size:11.5pt; line-height:1.55; }
+    .no-print { display:none !important; }
+    .page { max-width:none; margin:0; padding:0; border:0; border-radius:0; box-shadow:none; background:#fff; }
+    h1 { font-size:22pt; } h2 { font-size:13pt; margin:16px 0 7px; break-after:avoid; } h3 { font-size:11.5pt; }
+    table { font-size:9.5pt; } th,td { padding:5px 7px; }
+    tr, .box, .quiz li, .quote { break-inside:avoid; }
+    .meta { margin:8px 0 2px; } .pill { font-size:9pt; padding:2px 7px; }
+    a { color:inherit; text-decoration:none; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <span class="toolbar__brand">幕间 Interlude <em>课堂包</em></span>
+  <div class="tabs" role="tablist" aria-label="选择课例">
+    <button class="tab" role="tab" type="button" data-id="yueyang">《岳阳楼记》</button>
+    <button class="tab" role="tab" type="button" data-id="mulan">《木兰诗》</button>
+    <button class="tab" role="tab" type="button" data-id="shizuo">《论语·侍坐》</button>
+  </div>
+  <a class="btn" href="/">返回首页</a>
+  <a class="btn btn--primary" href="/?demo=1&seed=yueyang" id="play-link" target="_blank" rel="noopener">直接开演这一课 →</a>
+  <button class="btn" type="button" onclick="window.print()">打印 / 另存为 PDF</button>
+</div>
+<main class="page" id="pack"></main>
+<script>
+const LESSONS = {
+  yueyang: {
+    id: 'yueyang', title: '《岳阳楼记》', author: '北宋 · 范仲淹', civic: '家国情怀 · 先忧后乐',
+    grade: '九年级 / 高一', duration: '40–45 分钟', genre: '古诗文 · 散文',
+    premise: '先天下之忧而忧，后天下之乐而乐——把范仲淹的洞庭湖之夜排成一出三幕幕布剧。',
+    goals: ['梳理“洞庭夜雨 → 阴风浊浪 → 春和景明”三幕场景与人物处境，把握写景、抒情、议论的关系。', '在门控抉择中比较“个人得失”与“天下忧乐”，理解“先天下之忧而忧，后天下之乐而乐”的分量。', '能引用原文名句说明自己的选择，并用一段话为某个结局作价值判断。'],
+    quote: '先天下之忧而忧，后天下之乐而乐。',
+    acts: [
+      ['第一幕 · 洞庭夜雨', '岳阳楼（pavilion）·雨夜·冷调', '登楼听雨，弄清自己为何而忧', '老舟子指着湖上风浪：楼里叹气的，不只你一个', '① 叹一句“迁客之悲” ② 问老舟子湖上风浪 ③ 翻开楼中旧记文', '个人失意 vs 看见他人处境'],
+      ['第二幕 · 阴风浊浪', '洞庭湖（lake）·雨夜·冷调', '在风雨与旧记文之间，看清“忧”从何而来', '老舟子说破：他丢过船，才知一船人的安危比自己的委屈重', '① 下楼避雨 ② 把愁绪写满楼壁 ③ 请知州讲旧事（信任 ≥ 62 解锁）', '把“忧”从自己身上推到一船人、一城人'],
+      ['第三幕 · 春和景明', '岳阳楼（pavilion）·破晓·暖调', '决定把怎样的心事留在岳阳楼上', '天光破云，寒士问：除了叹气，我们还能写点什么？', '① 把万言书交给知州 ② 只留一句个人感慨 ③ 题下“先忧后乐”（真相 ≥ 68 解锁）', '从感叹者到担当者：把价值判断写进选择'],
+    ],
+    endings: [['崩解', '雨夜下楼'], ['坦白', '先忧后乐'], ['未寄出的信', '未寄的记文'], ['余温', '洞庭依旧']],
+    discussion: ['寒士的“牢骚”是否完全没有价值？他与范仲淹的分歧在哪里？', '老舟子丢过一条船的经历，为什么反而让他更懂“先忧”？', '如果你在第三幕选择“只留一句个人感慨”，这个结局合理吗？为什么？'],
+    homework: '改写练习：把第三幕的一个选择换掉，重演一次；用 200 字说明新结局为什么更 / 更不令人信服，并引用至少一句原文。',
+  },
+  mulan: {
+    id: 'mulan', title: '《木兰诗》', author: '北朝民歌', civic: '责任担当 · 家国',
+    grade: '七年级 / 八年级', duration: '40–45 分钟', genre: '乐府民歌',
+    premise: '可汗大点兵，木兰替父从军——把这首北朝民歌排成一出三幕幕布剧。',
+    goals: ['梳理“停机叹息 → 关山度若飞 → 明堂辞官”三幕情节，感受民歌铺陈与详略处理。', '在替父从军、边关守密、辞官还乡等抉择中体会木兰的责任担当与不慕名利。', '能用民歌中的诗句支撑对人物形象的理解，并讨论“英雄”与“女儿”的双重身份。'],
+    quote: '雄兔脚扑朔，雌兔眼迷离；双兔傍地走，安能辨我是雄雌？',
+    acts: [
+      ['第一幕 · 停机叹息', '古厅堂（hall）·夜·暖调', '瞒过家人，替父应征', '父亲把军帖收进袖中，你却在夜里牵出了那匹老马', '① 劝父亲称病不去 ② 说出替父从军的决定 ③ 夜里翻看军帖旧名', '孝亲与担当：家庭责任如何变成家国责任'],
+      ['第二幕 · 关山度若飞', '边关（frontier）·夜·冷调', '在十二年的边关岁月里守住身份与同袍', '黄河边的夜风里，同袍说他早就认出了你', '① 把战功让给别人 ② 独自冒进，想早日结束战争 ③ 向同袍坦白身份（信任 ≥ 62 解锁）', '同袍情谊、身份与自我认同'],
+      ['第三幕 · 明堂辞官', '古厅堂（hall）·日·暖调', '决定战功与高官面前要什么', '可汗问你想要什么赏赐，满朝都在等你开口', '① 跪谢封赏 ② 只求黄金 ③ 愿驰千里足，送儿还故乡（真相 ≥ 68 解锁）', '功成不居：什么是真正的“归来”'],
+    ],
+    endings: [['崩解', '关山孤骑'], ['坦白', '还我女儿装'], ['未寄出的信', '未寄家书'], ['余温', '故乡月明']],
+    discussion: ['木兰替父从军是“孝”还是“忠”，或者二者兼有？请结合诗中原句说明。', '同袍早认出木兰却没说破，这个设定让人物关系发生了什么变化？', '木兰拒绝尚书郎之位，你认为这是“不慕名利”还是另有原因？'],
+    homework: '改写练习：为木兰补写一封未寄出的家书（150–200 字），要求保留民歌的语言节奏，并解释她为何没有寄出。',
+  },
+  shizuo: {
+    id: 'shizuo', title: '《论语·侍坐》', author: '《论语·先进》', civic: '理想与表达 · 文化自信',
+    grade: '高一 / 高二', duration: '40–45 分钟', genre: '文言文 · 对话体',
+    premise: '孔子问志，四个弟子各言其志——把这段对话排成一出三幕幕布剧。',
+    goals: ['疏通“各言其志 → 鼓瑟希 → 暮春之志”三幕对话，理解人物性格与语气。', '比较子路、冉有、公西华与曾点之志，理解孔子“吾与点也”的深意。', '能结合自身经验，用一段具体画面表达自己的理想，并说明理由。'],
+    quote: '暮春者，春服既成，冠者五六人，童子六七人，浴乎沂，风乎舞雩，咏而归。',
+    acts: [
+      ['第一幕 · 各言其志', '古厅堂（hall）·黄昏·暖调', '在先生问志后，说出自己的志向', '子路抢答，冉有谦让，先生只笑不语，轮到你时瑟声渐歇', '① 顺着子路的话夸口 ② 等先生笑过再开口 ③ 追问子路何以立人', '治国、富民、礼乐：志向的不同尺度'],
+      ['第二幕 · 鼓瑟希', '古厅堂（hall）·夜·柔调', '在众说纷纭里，想清楚自己真正向往的志向', '孔子唤你：点，尔何如？瑟声忽然一停', '① 说一句场面话 ② 只谈功名治世 ③ 请先生先说何为志（信任 ≥ 62 解锁）', '表达的勇气：怎样的志向值得说出口'],
+      ['第三幕 · 暮春之志', '沂水畔（lake）·破晓·暖调', '把心里那幅画面说给先生听', '你说出暮春之志，满座安静，孔子叹曰：吾与点也', '① 补充一句治国教化 ② 自嘲志向太小 ③ 说出“浴乎沂，风乎舞雩”（真相 ≥ 68 解锁）', '各得其所：理想不一定只有宏大一种模样'],
+    ],
+    endings: [['崩解', '瑟声中断'], ['坦白', '吾与点也'], ['未寄出的信', '未说出口的志'], ['余温', '杏坛春风']],
+    discussion: ['孔子为什么“哂”子路，却“与”曾点？这是否意味着治国之志不重要？', '曾点的志向看似只是春游，为什么会被孔子赞赏？', '如果你在课堂上被问“你的志向是什么”，你会怎样用一个画面来回答？'],
+    homework: '写作练习：仿照“暮春者，春服既成……”的句式，用 80–120 字写一幅属于你的“理想画面”，并在旁边注明它回应了什么现实问题。',
+  },
+};
+const FLOW = [
+  ['0–3 分钟', '导入', '出示课文 / 原文名句，抛出核心问题', '首页课堂剧场直接开演本课，或点「用这句实时生成」'],
+  ['3–8 分钟', '入戏', '全班对齐三幕背景与人物关系', '排练单 / 读本 / 选角 / 分幕（完整版）；静态版直接进第一幕'],
+  ['8–15 分钟', '第一幕', '分组读台词，投票做第一个选择', '纸剧场舞台、逐字台词、HUD 状态'],
+  ['15–24 分钟', '第二幕', '观察门控选项解锁，讨论“为什么现在才出现”', '信任 ≥ 62 解锁门控；+N/−N 状态反馈'],
+  ['24–32 分钟', '第三幕 · 结局', '对照状态折线与结局原型，复盘另一条路', '真相 ≥ 68 解锁；四结局'],
+  ['32–40 分钟', '复盘与带走', '打开导演视图讲结构 / 角色秘密 / 生成轨迹；导出海报与分享文案', '导演视图、1080×1440 海报、学习单'],
+];
+const RUBRIC = [
+  ['文本理解', '能准确引用原文，解释三幕场景与人物处境', '能复述主要情节，引用基本准确', '情节复述不完整，引用有误'],
+  ['价值判断', '能说明选择与后果的关系，联系现实处境', '能说出选择理由，联系现实较少', '只给结论，缺少理由'],
+  ['表达与合作', '清晰表达观点，能倾听并回应同伴', '能参与讨论，表达基本清楚', '较少参与，表达不清'],
+  ['成果迁移', '能用原文名句 / 画面完成改写或写作任务', '能完成基本写作任务', '未完成或偏离要求'],
+];
+const PARAMS = new URLSearchParams(location.search);
+const initial = LESSONS[PARAMS.get('lesson')] ? PARAMS.get('lesson') : 'yueyang';
+let current = initial;
+const esc = (s) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function render() {
+  const L = LESSONS[current];
+  document.title = `幕间 Interlude · 课堂包 · ${L.title}`;
+  document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.id === current)));
+  document.getElementById('play-link').href = `/?demo=1&seed=${L.id}`;
+  document.getElementById('pack').innerHTML = `
+    <p class="kicker">CLASSROOM PACK · ${esc(L.genre)} · 可打印教案</p>
+    <h1>${esc(L.title)} <span style="font-family:var(--sans);font-weight:400;font-size:15px;color:var(--quiet)">${esc(L.author)}</span></h1>
+    <p class="lead">${esc(L.premise)}</p>
+    <div class="meta">
+      <span class="pill"><b>学段</b>${esc(L.grade)}</span>
+      <span class="pill"><b>课时</b>${esc(L.duration)}</span>
+      <span class="pill"><b>课程思政</b>${esc(L.civic)}</span>
+      <span class="pill"><b>形态</b>三幕互动课堂剧 · 四结局</span>
+      <span class="pill"><b>静态直达</b>/?demo=1&amp;seed=${L.id}</span>
+    </div>
+    <div class="quote">${esc(L.quote)}</div>
+
+    <h2>一、教学目标</h2>
+    <ol>${L.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ol>
+
+    <h2>二、三幕结构与思政落点</h2>
+    <table>
+      <thead><tr><th>幕 / 场景</th><th>本幕目标</th><th>剧情转折</th><th>学生抉择（含门控）</th><th>课程思政落点</th></tr></thead>
+      <tbody>${L.acts.map((a) => `<tr><td><b>${esc(a[0])}</b><br><span style="color:var(--quiet);font-size:12px">${esc(a[1])}</span></td><td>${esc(a[2])}</td><td>${esc(a[3])}</td><td>${esc(a[4])}</td><td>${esc(a[5])}</td></tr>`).join('')}</tbody>
+    </table>
+    <p style="font-size:12.5px;color:var(--quiet)">四种结局（原型）：${L.endings.map((e) => `<b>${esc(e[0])}</b> · ${esc(e[1])}`).join('　｜　')}。共用数值骨架：17 条合法路径，四结局可达 3 / 4 / 3 / 7。</p>
+
+    <h2>三、40 分钟课堂流程</h2>
+    <table>
+      <thead><tr><th>时间</th><th>环节</th><th>教师动作</th><th>幕间对应</th></tr></thead>
+      <tbody>${FLOW.map((f) => `<tr><td>${esc(f[0])}</td><td><b>${esc(f[1])}</b></td><td>${esc(f[2])}</td><td>${esc(f[3])}</td></tr>`).join('')}</tbody>
+    </table>
+
+    <h2>四、课堂讨论问题</h2>
+    <ol>${L.discussion.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>
+
+    <h2>五、评价量规（教师用）</h2>
+    <table>
+      <thead><tr><th>评价维度</th><th>优秀</th><th>合格</th><th>待提升</th></tr></thead>
+      <tbody>${RUBRIC.map((r) => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody>
+    </table>
+
+    <h2>六、学生学习单</h2>
+    <div class="grid2">
+      <div class="box">
+        <h3>课前 · 初读</h3>
+        <p>1. 我最关注的一句原文是：</p>
+        <div class="lines"><span></span><span></span></div>
+        <p>2. 我猜这一课的三幕分别会发生什么：</p>
+        <div class="lines"><span></span><span></span><span></span></div>
+      </div>
+      <div class="box">
+        <h3>课中 · 选择与理由</h3>
+        <ul class="quiz">
+          <li><i></i>第一幕我选择：________，因为 ________</li>
+          <li><i></i>第二幕门控选项出现 / 未出现，说明：________</li>
+          <li><i></i>第三幕我选择：________，我得到的结局是：________</li>
+          <li><i></i>如果重来一次，我会改选：________</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box" style="margin-top:12px">
+      <h3>课后 · 迁移任务</h3>
+      <p>${esc(L.homework)}</p>
+      <p>自评 / 互评：<i style="display:inline-block;width:12px;height:12px;border:1px solid var(--ink);border-radius:2px;vertical-align:-1px"></i> 能引用原文　<i style="display:inline-block;width:12px;height:12px;border:1px solid var(--ink);border-radius:2px;vertical-align:-1px"></i> 理由具体　<i style="display:inline-block;width:12px;height:12px;border:1px solid var(--ink);border-radius:2px;vertical-align:-1px"></i> 联系现实</p>
+    </div>
+
+    <div class="footer">
+      <span>幕间 Interlude · 课堂包 · 与 docs/21-classroom-teaching.md 配套</span>
+      <span>在线试玩：mujian.lokumi.cloud · 仓库：github.com/Bronsan/mujian</span>
+    </div>`;
+}
+document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => {
+  current = b.dataset.id;
+  const url = new URL(location.href);
+  url.searchParams.set('lesson', current);
+  history.replaceState(null, '', url);
+  render();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}));
+render();
+</script>
+</body>
+</html>

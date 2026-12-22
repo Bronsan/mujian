@@ -112,6 +112,7 @@
   </div>
   <div class="hero__links">
     <a class="btn btn--primary" href="https://mujian.lokumi.cloud" target="_blank" rel="noopener">在线试玩 →</a>
+    <a class="btn" href="classroom-pack.html" target="_blank" rel="noopener">可打印课堂包 →</a>
     <a class="btn" href="https://github.com/Bronsan/mujian" target="_blank" rel="noopener">GitHub 源码</a>
     <a class="btn" href="https://mujian.lokumi.cloud/?demo=1&amp;seed=zero" target="_blank" rel="noopener">《零点协议》种子直达</a>
   </div>
@@ -131,6 +132,7 @@
         <li><b>本地完整版</b>：克隆仓库 → <code>pnpm install --frozen-lockfile</code> → <code>cp .env.example .env</code> 填入自己的模型网关 → <code>pnpm dev</code> → 打开 <code>http://localhost:5173</code>。</li>
         <li><b>离线演示</b>：<code>http://localhost:5173/?demo=1</code>，或 <code>?demo=1&amp;seed=yueyang</code> / <code>mulan</code> / <code>shizuo</code> / <code>zero</code> 直达指定剧目。</li>
         <li><b>生产构建</b>：<code>pnpm build &amp;&amp; pnpm start</code>（默认 8787，同源托管 <code>dist/</code> 与 <code>/api</code>）；<code>pnpm smoke &lt;baseUrl&gt;</code> 做 7 项只读健康检查。</li>
+        <li><b>课堂包</b>：打开 <a href="classroom-pack.html">classroom-pack.html</a>（或首页课堂剧场「打印课堂包」），选择课例后一键打印 / 另存为 PDF（教案、三幕结构、思政落点、评价量规、学习单）。</li>
       </ol>
     </div>
     <div>
@@ -165,7 +167,7 @@ pnpm verify            # typecheck → test → build → check:bundle</code></p
   <div class="stats">
     <div class="stat"><b>33</b><span>测试文件</span></div>
     <div class="stat"><b>394</b><span>项测试全绿（pnpm verify）</span></div>
-    <div class="stat"><b>173.86 kB</b><span>首屏 JS gzip（预算 300 kB）</span></div>
+    <div class="stat"><b>173.94 kB</b><span>首屏 JS gzip（预算 300 kB）</span></div>
     <div class="stat"><b>210–258</b><span>场景 SVG 节点数（预算 &lt; 300）</span></div>
   </div>
   <ul class="clean">

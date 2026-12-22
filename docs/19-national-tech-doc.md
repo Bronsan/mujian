@@ -87,7 +87,7 @@
 | 1. 环境 | Node ≥ 20、pnpm ≥ 9；`git clone https://github.com/Bronsan/mujian && cd mujian` | 仓库公开可访问 |
 | 2. 依赖 | `pnpm install --frozen-lockfile` | 锁文件安装通过 |
 | 3. 配置 | `cp .env.example .env`，按需填 `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL`（不提交 `.env`） | `.env` 已在 `.gitignore` |
-| 4. 离线可玩 | `pnpm dev` → <http://localhost:5173/?demo=1&seed=zero> | 不配置模型也能完整演完并导出海报 |
+| 4. 离线可玩 | `pnpm demo`（一键构建静态演示并打开）或 `pnpm dev` → <http://localhost:5173/?demo=1&seed=zero> | 零 Key / 零网络：可玩 8 部预置剧目并导出海报 |
 | 5. 自动化验收 | `pnpm verify` | typecheck → 394 项测试 → build → bundle 预算全部通过 |
 | 6. 线上完整版 | `pnpm build && pnpm start`（或 `deploy/start-online.ps1`）→ `pnpm smoke http://127.0.0.1:8787` | 7 项只读健康检查通过 |
 
@@ -99,7 +99,7 @@
 - **异常路径测试**：坏 JSON 修复一次、持续 500 降级种子、慢网分片心跳、幕间断网、刷新恢复、请求中断、限流 429、端点空体 400 等。
 - **渲染回归**：五部种子 + 三部课堂实例逐幕渲染（对白 1 正面 2 背面 1 五官 / 叙述 3 背面 0 五官）、14 个地点预设与地点 × 3 道具组合、5 套 palette × 5 个 time 极端组合、SVG 节点数 < 300（实测 210–258）、无 `NaN|undefined|Infinity`。
 - **视觉回归截图**：`docs/assets/screenshots/` 八张截图由 `html-to-image` 捕获（见 README）。
-- **冒烟与体积门禁**：`pnpm smoke` 7 项只读健康检查；`pnpm check:bundle` 校验首屏 JS gzip ≤ 300 kB（实测 173.86 kB）、首屏 CSS gzip 27.23 kB、导演视图独立懒加载（3.72 kB）、五部种子 + 三部课堂实例已打包。
+- **冒烟与体积门禁**：`pnpm smoke` 7 项只读健康检查；`pnpm check:bundle` 校验首屏 JS gzip ≤ 300 kB（实测 173.94 kB）、首屏 CSS gzip 27.27 kB、导演视图独立懒加载（3.72 kB）、五部种子 + 三部课堂实例已打包。
 - **AI 辅助测试**：测试用例、夹具与假服务由 AI 在明确验收标准下生成，作者用 `pnpm verify` 与人工浏览器走查复核；发现的问题（如 `useSeedFallback` 缺提示、海报日期、门控印章遮字）均反向补成修复与断言。
 
 ## 7. 用户体验与产品精细度
@@ -136,3 +136,51 @@
 - 固定三幕、三状态、三个配角、四个结局原型；更长剧情、自定义角色卡与多人协作留待 v1.1。
 - GitHub Pages 自定义域 HTTPS 证书由 GitHub 签发，等待期间可用 HTTP 访问静态演示；完整生成版按 §7 本地部署。
 - 模型生成质量仍受所选网关模型能力影响；已通过一次修复、重试与种子降级保证「永远演得完」。
+
+## 11. 安全与稳定性清单（可核验）
+
+| 检查项 | 实现与位置 | 验证方式 / 证据 |
+|---|---|---|
+| 密钥不入库 | `.env` 在 `.gitignore`；`.env.example` 仅占位符（`LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL`）；`deploy/package-submission.ps1` 的 include 白名单不含 `.env`、`holo_*`、`deliverables` | `git ls-files | rg "^\.env$"` 无输出；`unzip -l deliverables/mujian-submission-*.zip | rg "\.env$"` 无输出 |
+| 服务端 Key 不泄露 | Key 只来自服务端环境变量；`GET /api/config` 只返回 `model` / `demoMode` / `hasServerKey` / `promptVersion`，不返回 Key | `tests/server-routes.test.ts` 配置契约用例；`pnpm smoke`「`/api/config` 不泄露密钥」 |
+| 客户端自填 Key 只存本机 | 设置浮层填入的 Key 只写 `localStorage`（`interlude.llm-key.v1`），随请求经 `x-llm-key` 头透传；服务端不落盘、不记日志 | `src/lib/storage.ts` / `src/net/client.ts`；`tests/store-flow.test.ts`「未保存 Key 时不带 x-llm-key 头…」 |
+| 日志脱敏 | 服务端只记 `{stage, ms, attempts, ok}` / 错误码；不记录故事正文、Prompt 与 Key（`server/lib/logger.ts`、`server/routes/story.ts`） | `server/routes/story.ts` 日志行；`pnpm smoke` 无 Key 输出 |
+| 入参校验 | 前后端共用 zod schema（`shared/schema.ts`）；五个端点对请求体做 zod 校验，并对 cast 唯一性、outline 结局规则、ending 原型与状态判定做交叉校验 | `tests/server-routes.test.ts` / `tests/server-stages-routes.test.ts`；`pnpm smoke` 五端点空体 400 |
+| 请求体上限 | 超过 64 KB 返回 413 `BAD_REQUEST`（`server/routes/story.ts` `MAX_BODY_BYTES = 64 * 1024`） | `tests/server-routes.test.ts` limits 用例；`tests/server-stages.test.ts` |
+| 限流与并发 | 每 IP 10 分钟 30 次（429 + `Retry-After` + `X-RateLimit-Remaining`）；在途 LLM 并发信号量 2（FIFO 可取消） | `tests/server-routes.test.ts`「按 IP 限流…」；`tests/server-lib.test.ts` rateLimit / semaphore 用例 |
+| 超时与取消 | 上游超时：brief/cast 30s、outline 35s、act/ending 45s；客户端断开透传 `AbortSignal`；SSE 心跳 15s | `tests/server-routes.test.ts`「上游超时与内部异常映射为 SSE error…」；`tests/e2e-d9.test.ts` 慢网心跳 / 断网降级 |
+| 永远有界 | 校验失败给模型修复一次；重试一次；仍失败 / 超时 / 断网降级到内置剧目或内置结局模板 | `tests/store-flow.test.ts`（幕间失败、429 重试、结局超时回退）；`tests/e2e-d9.test.ts`（第二幕断网切种子） |
+| 安全响应头 | `X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`、`X-Frame-Options: DENY`、`Permissions-Policy: camera=(), microphone=(), geolocation=()`、同源 CSP（`default-src 'self'` 等）、HTTPS 时 HSTS | `tests/server-routes.test.ts`「未知 /api 路由返回 404 JSON 与安全响应头」；`pnpm smoke` 安全响应头项；`server/app.ts` |
+| 错误信息脱敏 | 未预期异常只返回 `INTERNAL` +「服务端内部错误」；上游错误只映射 `StageError` 的 code / message / fallback；不返回堆栈 | `tests/server-routes.test.ts`「上游超时与内部异常映射为 SSE error…」；`tests/errors.test.tsx` |
+| 依赖与漏洞 | `zod 4.6.7`、`@hono/node-server 2.1.13`；`pnpm audit --prod` 0 漏洞 | CI / 本地 `pnpm audit --prod` |
+| 测试凭据隔离 | `tests/fixtures/tls/*.pem` 为本地测试自签证书，仅用于 `server-tls` 单测，不是生产凭据 | `tests/server-tls.test.ts` |
+| 内容安全边界 | 系统 Prompt 约定不诊断、不写可操作自伤方法、不浪漫化伤害；校园心理种子展示资源提示；界面注明「生成内容为虚构故事」 | `server/llm/prompts.ts`；`tests/render-scene.test.tsx` / `tests/views.test.tsx` 资源提示断言 |
+
+## 12. 无性能死循环与预算
+
+| 指标 | 实测 / 预算 | 证据 |
+|---|---|---|
+| 自动化验收 | 33 个测试文件 / **394 项测试**全部通过；`pnpm test` 实测 30.4 s；`pnpm verify` 约 40 s（< 1 分钟） | `pnpm verify`；`docs/12` 11.17 |
+| 构建耗时 | `vite build` 实测 1.24 s（244 modules，最近一次 `pnpm verify`） | 最近一次 `pnpm verify` 输出 |
+| 首屏 JS | raw 558.79 kB / **gzip 173.94 kB**（预算 300 kB）；`manualChunks` 拆为 `index` + `react` + `export` 三块，应用改动不失效基础库缓存 | `pnpm check:bundle` |
+| 首屏 CSS | raw 166.37 kB / gzip 27.27 kB（仅报告） | `pnpm check:bundle` |
+| 导演视图 | `DirectorOverlay` 独立懒加载：raw 12.87 kB / gzip 3.72 kB，不进首屏 | `pnpm check:bundle` |
+| index.html | 0.93 kB | `pnpm check:bundle` |
+| 单场景 SVG | 节点数 210–258（五部种子 15 幕实测）；14 个地点预设、D20 古装/表情回归均断言 < 300 | `tests/render-scene.test.tsx`「…节点数 < 300」「14 个地点…」 |
+| 渲染确定性 | `SceneSpec → 分层 SVG` 纯函数映射；布局用确定性 PRNG（`mulberry32`）与槽位碰撞回退；无随机生图、无网络等待 | `src/render/layout.ts`；`tests/render-layout.test.ts`（含 5 道具密集场景不重叠与全地点穷举） |
+| 有界等待 | 上游超时 30/35/45 s；信号量 2；SSE 心跳 15 s；模型修复 1 次 + 重试 1 次；超时后自动降级，不会无限挂起 | `tests/store-flow.test.ts`（结局挂起 5s 回退 / 429 等待 / 隐式重试）；`tests/server-routes.test.ts` |
+| 循环与边界 | 种子路径穷举（8 部 × 17 条合法路径）与引擎单测覆盖边界；`position` 槽位洗牌最多尝试固定次数后回退 | `tests/seed-paths.test.ts`；`tests/engine-graph.test.ts`；`tests/render-layout.test.ts` |
+| 冒烟健康 | `pnpm smoke` 7 项只读检查（health / config / 首页 / 静态资源 / SPA fallback / API 404 / 五端点空体 400） | `pnpm smoke http://127.0.0.1:8795` |
+
+## 13. 可复现性与提交证据索引（R1 / R2 / R5 / R7）
+
+| 要求 | 对应产出 | 位置 |
+|---|---|---|
+| R1 细粒度演进证据 | 31 行「Commit ↔ 功能模块 ↔ D 编号 ↔ Prompt 链 ↔ 验收断言 ↔ 演示入口」对照表，如实标注首个提交为基线快照 | [22-evidence-map.md](22-evidence-map.md) |
+| R2 AI 对话 / Prompt 快照 | `docs/18-ai-collaboration.md` P1–P7 记录（含 D17–D20 追加）；原始会话导出目录 `docs/ai-prompts/`（作者从 AI 工具导出截图 / 录屏后放入，索引见 `docs/ai-prompts/README.md`） | [18-ai-collaboration.md](18-ai-collaboration.md)、`docs/ai-prompts/` |
+| R5 评委 10 分钟复现 | `pnpm demo` 零 Key 一键构建静态演示；README 顶部「评委快速通道」三步命令；`pnpm verify` 一键验收 | `README.md`、`scripts/demo.mjs` |
+| R6 课堂实用证据 | 可打印课堂包 `public/classroom-pack.html`（三课例教案 / 思政落点 / 评价量规 / 学习单；浏览器打印为 PDF）；课堂手册 `docs/21-classroom-teaching.md` | `public/classroom-pack.html`、[21-classroom-teaching.md](21-classroom-teaching.md) |
+| R7 技术文档 | 本文件（安全、稳定、性能、证据索引），导出 PDF ≤30 页 | `deliverables/mujian-national-tech-doc.pdf` |
+| 输入清单 | 差距分析与整改清单（2026-12-22） | [22-submission-gap-review.md](22-submission-gap-review.md) |
+
+> 复现路径（评委快速通道）：`git clone https://github.com/Bronsan/mujian && cd mujian && pnpm install --frozen-lockfile && pnpm demo`（零 Key、零网络可玩 8 部剧目）；完整生成版：`cp .env.example .env` 填入自己的 Key → `pnpm dev`。验收：`pnpm verify`（typecheck → 394 项测试 → build → check:bundle）。

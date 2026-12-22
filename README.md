@@ -8,6 +8,17 @@
 
 GitHub 仓库：**<https://github.com/Bronsan/mujian>** · 在线试玩（GitHub Pages 静态演示版）：**<https://mujian.lokumi.cloud>** · 种子直达：<https://mujian.lokumi.cloud/?demo=1>
 
+### 评委快速通道（3 条命令，零 Key / 零网络）
+
+```bash
+git clone https://github.com/Bronsan/mujian.git && cd mujian
+pnpm install --frozen-lockfile
+pnpm demo   # 一键构建静态演示并打开 http://127.0.0.1:4173/?demo=1（可玩 8 部预置剧目）
+```
+
+- 自动验收：`pnpm verify`（typecheck → **394 项测试** → build → bundle 预算，约 40 秒）；完整版需要 Key 的路径单列在下方「10 分钟极速复现指南」。
+- 可打印课堂包：`public/classroom-pack.html`（三课例教案 / 思政落点 / 评价量规 / 学习单，浏览器打印为 PDF）；演进证据对照：[docs/22-evidence-map.md](docs/22-evidence-map.md)。
+
 > 在线域名由 GitHub Pages 托管前端静态站（构建时注入 `VITE_STATIC_DEMO=1`）：可直接玩**三部课堂实例剧本**（《岳阳楼记》《木兰诗》《论语·侍坐》，`?demo=1&seed=yueyang|mulan|shizuo`）与五部内置种子、导出海报；「一句话生成」的实时接口需要 Node 单进程服务，见 [部署](#部署) 与 [docs/14-deployment.md](docs/14-deployment.md)。
 
 输入一句古诗文 / 课文 / 主题（或一条自己的日记笔记），模型化身一个小剧组——读本、选角、分幕、写戏。你每做一个选择，下一幕按你的选择和状态**现场生成**；舞台用纸剧场风格的 SVG 实时布景，导演视图同步展示角色、状态与每一次生成的轨迹。三分钟演完一部三幕短剧，带走一张 1080×1440 的结局海报与可分享文案。
@@ -172,7 +183,7 @@ mujian/
 
 ## 测试与质量
 
-- `pnpm verify` 全绿：**33 个测试文件 / 394 项测试**；`pnpm build` 产出首屏 JS gzip **173.86 kB**（预算 300 kB；`manualChunks` 将 React + Zustand 拆为 `react-*.js`、`html-to-image` 拆为 `export-*.js`，应用改动不失效缓存），首屏 CSS gzip 27.23 kB，`DirectorOverlay-*.js` 为独立懒加载 chunk（gzip 3.72 kB），五部种子 + 三部课堂实例全部打包。
+- `pnpm verify` 全绿：**33 个测试文件 / 394 项测试**；`pnpm build` 产出首屏 JS gzip **173.94 kB**（预算 300 kB；`manualChunks` 将 React + Zustand 拆为 `react-*.js`、`html-to-image` 拆为 `export-*.js`，应用改动不失效缓存），首屏 CSS gzip 27.27 kB，`DirectorOverlay-*.js` 为独立懒加载 chunk（gzip 3.72 kB），五部种子 + 三部课堂实例全部打包。
 - 测试覆盖：状态 / 门控 / 结局判定、`simulatePaths` 穷举（17 条路径、四结局 3 / 4 / 3 / 7）、zod 校验与修复、SSE 解析、真实 HTTP/SSE 四条路径 E2E、慢网限速、幕间断网降级、刷新恢复、导演视图、两套皮肤、375px 移动端断点渲染、五部种子校验、角色正 / 背面剪影与 `data-facing`、剪影正 / 背面暗面与高光、场景节点数 < 300（实测 210–258）、海报导出逻辑、静态演示模式（`VITE_STATIC_DEMO=1` 直接切种子）等。
 - 浏览器验收（D10，Edge headless + 本地假 LLM + 真实 Hono 托管 `dist/`）：从首页开演一路玩到《把话说出口》结局并真实点击「保存海报」导出 1080×1440 PNG；《零点协议》《加时赛》第一幕对白逐拍校验「说话人 1 个正面 + 配角 2 个背面 + 仅 1 个五官路径」；全程控制台 0 error / 0 exception。
 - 安全与依赖：`pnpm audit --prod` 0 漏洞（`zod 4.6.7`、`@hono/node-server 2.1.13`）；所有响应带 `nosniff` / `no-referrer` / `X-Frame-Options: DENY` / `Permissions-Policy` / 同源 `Content-Security-Policy`（HTTPS 时 HSTS）；生产构建下首页、种子流程与「保存海报」实测控制台 0 error。
@@ -187,9 +198,10 @@ mujian/
 | 1 | 安装 Node ≥ 20（开发用 24）与 pnpm ≥ 9；`git clone https://github.com/Bronsan/mujian.git && cd mujian` | 仓库公开可访问；`pnpm-lock.yaml` 锁定依赖 |
 | 2 | `pnpm install --frozen-lockfile` | 依赖清单见 `package.json`（React 18、Vite 6、Hono 4、zod、Zustand、Vitest 3 等） |
 | 3 | `cp .env.example .env`，按需填 `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL` | 不配置也能跑：`.env.example` 为占位符，`.env` 不入库 |
-| 4 | `pnpm dev` → <http://localhost:5173>（或用 `?demo=1&seed=zero` 零网络看种子） | Vite 5173 + Hono 8787 |
-| 5 | `pnpm verify` | typecheck → 394 项测试 → build → check:bundle，约 1 分钟 |
-| 6 | `pnpm build && pnpm start` → `pnpm smoke http://127.0.0.1:8787` | 单进程同源托管 `dist/` + `/api`，7 项只读健康检查 |
+| 4 | **零 Key 一键演示**：`pnpm demo` → <http://127.0.0.1:4173/?demo=1>（`?demo=1&seed=yueyang` 直达《岳阳楼记》） | 构建静态演示（`VITE_STATIC_DEMO=1`）并在本机预览；可玩 8 部剧目、导出海报 |
+| 5 | **完整生成版**：`pnpm dev` → <http://localhost:5173> | Vite 5173 + Hono 8787；需要 `.env` 中的模型 Key 才能实时生成 |
+| 6 | `pnpm verify` | typecheck → 394 项测试 → build → check:bundle，约 40 秒 |
+| 7 | `pnpm build && pnpm start` → `pnpm smoke http://127.0.0.1:8787` | 单进程同源托管 `dist/` + `/api`，7 项只读健康检查 |
 
 > 在线静态演示 <https://mujian.lokumi.cloud> 已部署（`VITE_STATIC_DEMO=1`，无需环境变量）；本机完整版实例 `http://127.0.0.1:8795` 由 `deploy/start-online.ps1` 启动。
 
@@ -197,8 +209,11 @@ mujian/
 
 - 提交表单填写与打包步骤：[docs/17-submission-guide.md](docs/17-submission-guide.md)
 - 在线作品介绍页（表单「作品介绍文档」可直接填）：**<https://mujian.lokumi.cloud/intro.html>**（HTTPS 证书签发前用 HTTP 访问；HTTPS 备用：<https://github.com/Bronsan/mujian/blob/main/docs/20-submission-intro.md>），源稿 `public/intro.html` / [docs/20-submission-intro.md](docs/20-submission-intro.md)
-- 国赛技术文档（≤30 页，可打印为 PDF）：[docs/19-national-tech-doc.md](docs/19-national-tech-doc.md)
-- AI 协同演进记录 / Prompt 快照：[docs/18-ai-collaboration.md](docs/18-ai-collaboration.md)
+- 国赛技术文档（≤30 页）：[docs/19-national-tech-doc.md](docs/19-national-tech-doc.md)（PDF：`deliverables/mujian-national-tech-doc.pdf`，含安全 / 稳定 / 性能清单与证据索引 §11–§13）
+- 演进证据对照表（R1，31 行 commit ↔ 模块 ↔ Prompt 链 ↔ 验收）：[docs/22-evidence-map.md](docs/22-evidence-map.md)
+- 差距分析与整改清单（输入）：[docs/22-submission-gap-review.md](docs/22-submission-gap-review.md)
+- 可打印课堂包（R6）：[public/classroom-pack.html](public/classroom-pack.html)（`/classroom-pack.html?lesson=yueyang|mulan|shizuo`）
+- AI 协同演进记录 / Prompt 快照：[docs/18-ai-collaboration.md](docs/18-ai-collaboration.md)、原始会话导出目录说明 `docs/ai-prompts/README.md`（按 R2 放入截图 / 录屏导出）
 - 演示视频（5–8 分钟，含 ≥2 分钟 AI 协同复现）：脚本 [docs/10-demo-pitch.md](docs/10-demo-pitch.md) §7、提词卡 [docs/16-teleprompter.md](docs/16-teleprompter.md)
 - 源码与文档打包：`deploy/package-submission.ps1` → `deliverables/mujian-submission-YYYYMMDD.zip`（不含 `.env` / `node_modules` / `holo_work` / `holo_cards`）
 
@@ -209,7 +224,7 @@ mujian/
   - **背面**：`SILHOUETTE_BACK_PATHS`（后脑发型 / 发髻 / 兜帽、同款衣身背面）+ `SILHOUETTE_BACK_SHADOWS` + `SILHOUETTE_BACK_HIGHLIGHTS` + `SILHOUETTE_BACK_DETAILS`（发旋、后领、育克、背缝、后开衩、后袋、袖折、鞋底），**不画五官**。
   - 主角背影 `PLAYER_PATH` + `PLAYER_SHADOW` / `PLAYER_HIGHLIGHT` / `PLAYER_DETAILS`；结局卡与海报的 `CastRow` 同步使用暗面 / 高光。
 - `CharacterLayer` 按 `actor.speaker` 选择：说话人画正面（并输出 `data-facing="front"` 与唯一一条 `.scene__actor-face`），其余角色画背面（`data-facing="back"`）；叙述 / 内心时全部角色背对观众，主角背影 `PLAYER_PATH` 位于前景；角色带柔焦脚下投影与说话人轮廓光。
-- 场景渲染层（D11）：天空加地平线光晕与三层云；`BackdropLayer` 加地面光池与大气雾；`LightLayer` 加环境光、双主光锥（screen 混合）与暗角；`scene.css` 加镜头光晕伪元素；10 个地点预设全部重绘（墙裙、砖缝、灯晕、玻璃反光、透视光斑），道具符号线条减细并加投影；5 套调色板改为低饱和 + 暖光源。
+- 场景渲染层（D11）：天空加地平线光晕与三层云；`BackdropLayer` 加地面光池与大气雾；`LightLayer` 加环境光、双主光锥（screen 混合）与暗角；`scene.css` 加镜头光晕伪元素；14 个地点预设（含 D19 文史四景 `pavilion / lake / frontier / hall`）全部重绘（墙裙、砖缝、灯晕、玻璃反光、透视光斑），道具符号线条减细并加投影；5 套调色板改为低饱和 + 暖光源。
 
 ## 部署
 

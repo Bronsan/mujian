@@ -394,4 +394,4 @@ useTypewriter(text, {
 - 新增 `src/components/home/ClassroomShowcase.tsx`：用真实 `Scene` 组件渲染三部课堂剧本（`seed-yueyang` / `seed-mulan` / `seed-shizuo`）的当前幕，左侧舞台 16:9 + 幕标签 + 台词字幕 + 三幕切换（含本幕目标 / 转折），右侧课例切换（role=tab）、前提、登场角色、四结局一览、「直接开演《…》→」（`?demo=1&seed=yueyang|mulan|shizuo`）与「用这句实时生成」（回填 `#premise-input` 并滚到工作台）。
 - `HomeView` 用 `ClassroomShowcase` 替换原纯文字课例卡；数字带「10 个地点预设」→「14 个地点预设」；`COPY.home.staticNote` 注明静态演示含三部课堂实例剧本。
 - `src/lib/seed.ts`：`BUILTIN_SEED_IDS`（5 部经典种子，`SEED_LIBRARY` 与设置页 / 附带种子区保持 5 部）与 `CLASSROOM_SEED_IDS`（3 部课堂实例，`CLASSROOM_LIBRARY`）分开；`SEED_IDS` 合并 8 个可加载 id；`PREMISE_HINTS` 优先匹配课堂篇名 / 名句（岳阳楼 / 先天下之忧 / 洞庭湖 → `seed-yueyang`；木兰诗 / 替父从军 / 可汗大点兵 → `seed-mulan`；论语 / 侍坐 / 孔子问志 → `seed-shizuo`）；`params.ts` 增加 `yueyang` / `mulan` / `shizuo` 别名。
-- 测试：33 文件 / 394 项通过（新增课堂种子逐部 17 路径 / 四结局分布回归、静态演示命中课堂剧本、课堂 seed 参数别名、14 地点预设渲染）；首屏 JS gzip 173.86 kB（预算 300 kB）、CSS gzip 27.23 kB。
+- 测试：33 文件 / 394 项通过（新增课堂种子逐部 17 路径 / 四结局分布回归、静态演示命中课堂剧本、课堂 seed 参数别名、14 地点预设渲染）；首屏 JS gzip 173.94 kB（预算 300 kB）、CSS gzip 27.27 kB。

@@ -9941,3 +9941,14 @@ body {
     min-height: 44px;
   }
 }
+
+:root[data-theme] .home__showcase-pack {
+  display: inline-block;
+  margin-top: 2px;
+  color: var(--h-accent);
+  border-bottom: 1px solid rgba(200, 106, 43, 0.35);
+}
+
+:root[data-theme] .home__showcase-pack:hover {
+  border-bottom-color: var(--h-accent);
+}
