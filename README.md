@@ -214,7 +214,7 @@ mujian/
 - 差距分析与整改清单（输入）：[docs/22-submission-gap-review.md](docs/22-submission-gap-review.md)
 - 可打印课堂包（R6）：[public/classroom-pack.html](public/classroom-pack.html)（`/classroom-pack.html?lesson=yueyang|mulan|shizuo`）
 - AI 协同演进记录 / Prompt 快照：[docs/18-ai-collaboration.md](docs/18-ai-collaboration.md)、原始会话导出目录说明 `docs/ai-prompts/README.md`（按 R2 放入截图 / 录屏导出）
-- 演示视频（5–8 分钟，含 ≥2 分钟 AI 协同复现）：`deliverables/mujian-demo-1080p.mp4`（**05:30 · 1920×1080 · 本地 GSV 配音 · AI 协同 02:08–04:48 共 2:39**；说明见 [docs/26-demo-video.md](docs/26-demo-video.md)，封面 `deliverables/mujian-demo-cover.jpg`）；脚本 [docs/10-demo-pitch.md](docs/10-demo-pitch.md) §7、提词卡 [docs/16-teleprompter.md](docs/16-teleprompter.md)
+- 演示视频 v2（按 2026-12-23 老师反馈重制：**本人真实配音，不用 AI 配音**；整体思路 → 核心算法 → 成品展示，保留 AI 协同 ≥2 分钟）：无配音对照版 `deliverables/mujian-demo-v2-animatic.mp4`（07:00 · 1920×1080 · AI 协同 02:38–04:53 共 2:15）；18 段本人配音录制脚本与合成方式见 [docs/27-demo-video-v2-script.md](docs/27-demo-video-v2-script.md)（把录音放到 `deliverables/video_voice/v01.wav…v18.wav` 后运行 `python deliverables/video_assets/make_video_v2.py final` 输出最终 `deliverables/mujian-demo-1080p.mp4`）；v1（AI/GSV 配音）已归档 `deliverables/archive/ai-voice-v1/`，不用于提交。脚本 [docs/10-demo-pitch.md](docs/10-demo-pitch.md) §7、提词卡 [docs/16-teleprompter.md](docs/16-teleprompter.md)
 - 源码与文档打包：`deploy/package-submission.ps1` → `deliverables/mujian-submission-YYYYMMDD.zip`（不含 `.env` / `node_modules` / `holo_work` / `holo_cards`）
 
 ## 渲染：角色正面 / 背面与美术升级（D10 → D11）

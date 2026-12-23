@@ -335,3 +335,11 @@
 - 配音：本地 GSV（GPT-SoVITS v2Pro Roxy，`roxypro.ckpt` / `roxypro.pth`，127.0.0.1:39530，`voice=xinwei`、`speed=1.6`），35 句逐句合成（总合成约 10 分钟），对静音 / 过快 / 过慢的 9 句（s07_1 静音、s04_3、s05_1、s09_2、s11_3、s12_1、s12_3、s03_3、s08_1）用 `redo_gsv.py` 调整文案 / 语速重合成；`timing_final.json` 按静音裁剪对齐字幕；`build_audio` 逐句归一化 + numpy 原创 C–Am–F–G 轻音乐；最终 `loudnorm I=-17`。
 - 章节：0:00 开场 / 0:19 课堂剧场 / 0:39 舞台 / 1:00 选项门控 / 1:29 结局海报 / 1:48 导演+课堂包 / **2:08–4:48 AI 协同（4 条 Prompt 链：骨架与纸剧场、真实修 Bug、课堂成片、调研迭代；2:39.3 ≥ 2:00）** / 4:48 工程 / 5:12 收尾。
 - 验证：ffprobe 1920×1080 25fps H.264/AAC 330.0s；`ffmpeg -af volumedetect` 无 0dB 削波；抽 13 帧检查各章画面与字幕对齐；`docs/26-demo-video.md` 含上传与表单提示。
+
+### 11.22 D25 演示视频 v2 重制方案：本人配音 + 整体思路 / 核心算法 / 成品展示（2026-12-23）
+
+- 反馈：老师指出①配音不要 AI，要用自己的声音；②先介绍整体流程、核心算法，最后是成品展示；③已有整体思路，还需加核心算法。
+- 重排：18 段单段口播（`v01`–`v18`），顺序为 开场 → 整体思路/架构（v02–v03）→ 核心算法（v04 状态机/门控/结局；v05 受约束生成/修复/重试/降级；v06 SceneSpec→7 层 SVG 确定性渲染）→ AI 协同复现 v07–v11（2:15.4）→ 成品展示 v12–v16 → 工程/收尾 v17–v18。新增脚本 `docs/27-demo-video-v2-script.md`、`deliverables/video_voice/README.txt`。
+- 动画：`deliverables/video_assets/make_video_v2.py` 新增 v02–v06 算法/架构场景；复用实测截图场景并适配单段口播（按场景内比例 reveal）；`make_video_v2.py animatic` 输出无配音对照版 `deliverables/mujian-demo-v2-animatic.mp4`（420.1s ≈ 7:00，1920×1080 25fps H.264/AAC，102MB，字幕 + 原创轻音乐，AI 协同 2:38–4:53 = 2:15）；`make_video_v2.py final` 读取 `deliverables/video_voice/v01…v18.(wav|mp3|m4a)`，裁静音/归一化/按真实录音时长重排画面与字幕、混入原创轻音乐并输出最终 `deliverables/mujian-demo-1080p.mp4`（已用 18 段 2s 测试音频验证 timeline 与混音路径）。
+- 归档：旧 AI 配音成片与封面移至 `deliverables/archive/ai-voice-v1/`（不用于提交）；v2 封面 `deliverables/mujian-demo-v2-cover.jpg`、分镜 `docs/assets/screenshots/demo-video-v2-storyboard.jpg`；同步 docs/26 顶部警示、README、docs/README、docs/11。
+- 待作者：按 docs/27 用本人声音录制 18 段（v01–v18）放入 `deliverables/video_voice/`，运行 `python deliverables/video_assets/make_video_v2.py final` 或告知我合成，然后上传 B 站 / 抖音并填表。

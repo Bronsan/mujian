@@ -48,6 +48,8 @@
 
 > 进度（2026-12-22，D24 国赛演示视频）：按赛题 R3 制作 `deliverables/mujian-demo-1080p.mp4`——05:30.0 · 1920×1080 · 25fps · H.264 High + AAC 48k，集成响度 −17.6 LUFS / 无削波；13 章（首页课堂剧场 → 舞台 / 选项门控 / 结局回响 / 海报 → 导演课堂提示 / 课堂包 → **AI 协同复现 02:08.4–04:47.8 = 2:39.3** → 工程与收尾）。画面来自 headless Edge CDP 对 `dist/` 的真实 1920×1080 流程截取 + 基于 docs/18/22/23/24/25 的证据化 AI 协同分镜；配音全部使用本地 GSV（GPT-SoVITS v2Pro Roxy，`H:\GPT-SoVITS\venv`，`roxy_tts_server.py` 127.0.0.1:39530，voice xinwei，speed 1.6，逐句合成 + 9 句重合成），背景音乐为 numpy 原创合成，字幕逐句烧录；新增 `docs/26-demo-video.md`、封面 `deliverables/mujian-demo-cover.jpg`、分镜 `docs/assets/screenshots/demo-video-storyboard.jpg`。待作者：上传 B 站 / 抖音公开链接并填入表单。
 
+> 进度（2026-12-23，D25 演示视频 v2 重制）：按老师反馈「配音不要 AI，自己的声音配音」「先介绍整体流程、核心算法，最后成品展示」「整体思路也有，再加一点核心算法」，重排为 18 章并制作无配音对照版 `deliverables/mujian-demo-v2-animatic.mp4`（07:00 · 1920×1080 · 25fps · 字幕 + 原创轻音乐）：v01 开场 → v02–v06 整体思路/架构图 + 三个核心算法（状态机门控结局、受约束五阶段生成与修复/重试/降级、SceneSpec 确定性纸剧场渲染）→ v07–v11 AI 协同复现（2:15.4 ≥ 2:00）→ v12–v16 成品展示（课堂剧场/舞台/门控/结局回响/导演与课堂包）→ v17–v18 工程与收尾。新增 `docs/27-demo-video-v2-script.md`（18 段本人配音原文、文件命名 `deliverables/video_voice/v01…v18.wav`、录制与 `make_video_v2.py final` 合成说明）；旧 AI 配音 v1 归档至 `deliverables/archive/ai-voice-v1/`；本人录音到位后即可按真实时长重排并输出最终 `deliverables/mujian-demo-1080p.mp4`。
+
 ## 1. 总览
 
 | 天 | 日期 | 目标 | 交付 | 验收 |
