@@ -343,3 +343,8 @@
 - 动画：`deliverables/video_assets/make_video_v2.py` 新增 v02–v06 算法/架构场景；复用实测截图场景并适配单段口播（按场景内比例 reveal）；`make_video_v2.py animatic` 输出无配音对照版 `deliverables/mujian-demo-v2-animatic.mp4`（420.1s ≈ 7:00，1920×1080 25fps H.264/AAC，102MB，字幕 + 原创轻音乐，AI 协同 2:38–4:53 = 2:15）；`make_video_v2.py final` 读取 `deliverables/video_voice/v01…v18.(wav|mp3|m4a)`，裁静音/归一化/按真实录音时长重排画面与字幕、混入原创轻音乐并输出最终 `deliverables/mujian-demo-1080p.mp4`（已用 18 段 2s 测试音频验证 timeline 与混音路径）。
 - 归档：旧 AI 配音成片与封面移至 `deliverables/archive/ai-voice-v1/`（不用于提交）；v2 封面 `deliverables/mujian-demo-v2-cover.jpg`、分镜 `docs/assets/screenshots/demo-video-v2-storyboard.jpg`；同步 docs/26 顶部警示、README、docs/README、docs/11。
 - 待作者：按 docs/27 用本人声音录制 18 段（v01–v18）放入 `deliverables/video_voice/`，运行 `python deliverables/video_assets/make_video_v2.py final` 或告知我合成，然后上传 B 站 / 抖音并填表。
+
+### 11.23 D26 作品介绍页重设计（2026-12-23）
+
+- 页面：`public/intro.html` 参考 LofiBot `design.html` 重写为编辑式长文（sticky 编号 TOC / 自动编号章节 / `docmeta` / 暗色模式 / 移动端折叠目录）；按提交表单 7 项要求重新编号为 01–07 并加第 08 节文档索引；交互含四步旅程、可点击架构 SVG（五视角 + 9 节点详情 + 键盘 Enter）、三个算法页签、8 张截图 masonry 画廊 + 灯箱（Esc 关闭）、复制命令。
+- 验证：headless Edge CDP（`deliverables/video_assets/test_intro.py`）走查 1440×1000 与 390×844、暗色模式：文档无横向溢出、8 张截图加载成功、架构筛选 / 节点点击 / 旅程 / 算法页签 / 灯箱开关 / 目录 scrollspy 全部通过、SVG 标签均在节点框内、控制台 0 error；同步 `docs/20-submission-intro.md`、`docs/README.md`、`docs/11-roadmap.md`。

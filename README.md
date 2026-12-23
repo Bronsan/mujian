@@ -208,7 +208,7 @@ mujian/
 ## 国赛提交材料（2026-12-27 15:00 截止）
 
 - 提交表单填写与打包步骤：[docs/17-submission-guide.md](docs/17-submission-guide.md)
-- 在线作品介绍页（表单「作品介绍文档」可直接填）：**<https://mujian.lokumi.cloud/intro.html>**（HTTPS 证书签发前用 HTTP 访问；HTTPS 备用：<https://github.com/Bronsan/mujian/blob/main/docs/20-submission-intro.md>），源稿 `public/intro.html` / [docs/20-submission-intro.md](docs/20-submission-intro.md)
+- 在线作品介绍页（表单「作品介绍文档」可直接填）：**<https://mujian.lokumi.cloud/intro.html>**（HTTPS 证书签发前用 HTTP 访问；HTTPS 备用：<https://github.com/Bronsan/mujian/blob/main/docs/20-submission-intro.md>），源稿 `public/intro.html` / [docs/20-submission-intro.md](docs/20-submission-intro.md)。页面采用 LofiBot 架构设计页式编号目录 + 可交互架构图 / 分步旅程 / 核心算法页签 / 截图灯箱，完整对应比赛 7 项要求。
 - 国赛技术文档（≤30 页）：[docs/19-national-tech-doc.md](docs/19-national-tech-doc.md)（PDF：`deliverables/mujian-national-tech-doc.pdf`，含安全 / 稳定 / 性能清单与证据索引 §11–§13）
 - 演进证据对照表（R1，34 行 commit ↔ 模块 ↔ Prompt 链 ↔ 验收）：[docs/22-evidence-map.md](docs/22-evidence-map.md)
 - 差距分析与整改清单（输入）：[docs/22-submission-gap-review.md](docs/22-submission-gap-review.md)

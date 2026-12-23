@@ -28,7 +28,7 @@
 | [17-submission-guide.md](17-submission-guide.md) | 国赛提交清单、表单三字段、网盘打包与检查 | 提交 / 评审 |
 | [18-ai-collaboration.md](18-ai-collaboration.md) | AI 协同演进记录：真实 Prompt 快照、修复链与 Prompt 策略 | 评审 |
 | [19-national-tech-doc.md](19-national-tech-doc.md) | 国赛技术文档（≤30 页，可打印 PDF） | 评审 |
-| [20-submission-intro.md](20-submission-intro.md) | 作品介绍文档 Markdown 源稿（在线页 `public/intro.html`） | 评审 / 提交 |
+| [20-submission-intro.md](20-submission-intro.md) | 作品介绍文档 Markdown 源稿（在线页 `public/intro.html`，LofiBot 式可交互架构介绍页） | 评审 / 提交 |
 | [21-classroom-teaching.md](21-classroom-teaching.md) | 课堂情景化教学使用手册（中小学语文 / 编剧课堂 · 课程思政 · 课例 · 评价量规） | 教师 / 评审 |
 | [22-submission-gap-review.md](22-submission-gap-review.md) | 国赛提交差距分析与整改清单（R1–R7 · 2026-12-22） | 作者 / 评审 |
 | [22-evidence-map.md](22-evidence-map.md) | 演进证据对照表（34 行 commit ↔ 模块 ↔ Prompt 链 ↔ 验收断言） | 评审 |
@@ -83,4 +83,5 @@ D22 调研驱动迭代（2026-12-22）：新增 docs/23-competitive-research.md�
 D23 调研驱动迭代二轮（2026-12-22）：按 docs/23 差距 G4 与延迟后果可视化，新增 Web Speech 舞台「朗读本句」、结局页「选择回响」（三幕选择 + 状态增减胶囊）、导演视图课堂实例「课堂提示」（当前幕讨论问题 / 思政点 / 课堂包链接）；测试 33 文件 / 396 项，首屏 JS gzip 175.34 kB / CSS gzip 28.30 kB，DirectorOverlay 4.78 kB。
 D24 国赛演示视频（2026-12-22）：制作 `deliverables/mujian-demo-1080p.mp4`——05:30 · 1920×1080 · 25fps · H.264/AAC，本地 GSV（GPT-SoVITS v2Pro Roxy · xinwei · speed 1.6）逐句配音 + 原创轻音乐 + 烧录字幕；AI 协同复现 02:08.4–04:47.8（2:39.3）覆盖 4 条真实 Prompt 链与终端 `pnpm verify`；素材含 1920×1080 实机截图与真实证据；说明见 docs/26-demo-video.md，封面 deliverables/mujian-demo-cover.jpg，分镜 docs/assets/screenshots/demo-video-storyboard.jpg。
 D25 演示视频 v2 重制（2026-12-23，按老师反馈）：老师指出①配音不要 AI、要用本人声音；②先讲整体流程、核心算法，最后成品展示；③已有整体思路还需补核心算法。重排 18 章脚本：开场 → 整体思路/架构图 → 核心算法（状态机门控结局 / 受约束生成与容错 / SceneSpec 确定性纸剧场渲染）→ AI 协同复现（2:15）→ 成品展示 5 章 → 工程与收尾；生成无配音对照版 `deliverables/mujian-demo-v2-animatic.mp4`（07:00 · 1080p · 字幕 + 原创轻音乐），新增 `docs/27-demo-video-v2-script.md`（18 段口播原文 / 文件名 / 录制与合成步骤）与 `deliverables/video_voice/`；旧 AI 配音 v1 归档至 `deliverables/archive/ai-voice-v1/`；`make_video_v2.py final` 可按本人 18 段录音自动重排画面与混音输出最终成片。
+D26 作品介绍页重设计（2026-12-23）：参考 LofiBot 架构设计页（`design.html`）重写 `public/intro.html`——左侧 sticky 编号目录 + 760px 正文 + 自动编号章节 + `docmeta` + 暗色模式 + 移动端折叠目录；新增「一条选择的旅程」四步交互、「整体架构」可点击 SVG 五视角（全貌 / 生成 / 状态 / 渲染 / 兜底）、三个核心算法页签（状态机 / 受约束生成 / SceneSpec 渲染）、8 张截图 masonry 画廊 + 灯箱放大、复制命令；保留并强化比赛 7 项要求（按提交表单原序编号），新增第 8 节文档索引；同步更新 `docs/20-submission-intro.md`。
 线上演示：**https://mujian.lokumi.cloud**（GitHub Pages 静态演示站，方式 F；完整 Node 版见方式 E / 自部署；仓库 <https://github.com/Bronsan/mujian>）。
