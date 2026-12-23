@@ -9,7 +9,7 @@
 | 表单字段 | 要填什么 | 本项目对应物 | 状态 |
 |---|---|---|---|
 | **完整作品文件链接**（作品文档、作品源码等） | 把完整作品文件上传到百度网盘 / 夸克网盘 / 阿里云盘等，填**可访问的网盘链接**（建议长期有效并带提取码） | 运行 `deploy/package-submission.ps1` 生成 `deliverables/mujian-submission-YYYYMMDD.zip` 上传网盘 | 脚本已备；**上传网盘由你完成** |
-| **作品介绍文档**（在线链接） | 生成在线链接后粘贴（`https://`） | ① 在线页（HTTP 当前可用）：<http://mujian.lokumi.cloud/intro.html>；② **HTTPS 备用链接（推荐在域名 HTTPS 未签发时使用）**：<https://github.com/Bronsan/mujian/blob/main/docs/20-submission-intro.md>（7 项内容 + 6 张内嵌图，GitHub 渲染）；也可将 [docs/20-submission-intro.md](20-submission-intro.md) 粘贴到腾讯文档 / 飞书文档生成在线链接 | 已准备；**提交前点开确认可访问** |
+| **作品介绍文档**（在线链接） | 生成在线链接后粘贴（`https://`） | ① 在线页（Cloudflare Pages，HTTPS 已启用）：<https://mujian.lokumi.cloud/intro.html>；② 备用链接：<https://github.com/Bronsan/mujian/blob/main/docs/20-submission-intro.md>（7 项内容 + 内嵌图，GitHub 渲染）；也可将 [docs/20-submission-intro.md](20-submission-intro.md) 粘贴到腾讯文档 / 飞书文档生成在线链接 | 已准备；**提交前点开确认可访问** |
 | **演示视频地址** | **不要填百度网盘链接**；把视频上传到 B 站 / 抖音等公开视频平台，填视频链接（`https://`） | 按 [docs/16-teleprompter.md](16-teleprompter.md) 的**国赛版 5–8 分钟**提词卡录制（含 ≥2 分钟 AI 协同过程复现），上传 B 站 / 抖音后填链接 | **录屏与上传由你完成** |
 | 勾选原创确认 | 确认作品为本人（团队）原创，不含抄袭内容，同意赛事方用于评审与展示 | 见 §5 原创性说明 | 提交时勾选 |
 
@@ -64,6 +64,6 @@
 ## 7. 提交前 5 分钟检查
 
 - [ ] 网盘链接在无痕窗口可打开，带提取码，文件为最新 zip。
-- [ ] `https://mujian.lokumi.cloud/intro.html`（或 GitHub 链接）在无痕窗口可打开，7 项内容与 6 张图完整。
+- [ ] `https://mujian.lokumi.cloud/intro.html`（或 GitHub 链接）在无痕窗口可打开，7 项内容与 8 张图完整。
 - [ ] 视频在无痕窗口可播放，时长 5–8 分钟、1080p，含 ≥2 分钟 AI 协同复现。
 - [ ] 勾选原创确认并提交；提交后再次打开确认链接可访问；以最后一次提交为准，尽量提前于 12-27 15:00。

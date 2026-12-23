@@ -348,3 +348,8 @@
 
 - 页面：`public/intro.html` 参考 LofiBot `design.html` 重写为编辑式长文（sticky 编号 TOC / 自动编号章节 / `docmeta` / 暗色模式 / 移动端折叠目录）；按提交表单 7 项要求重新编号为 01–07 并加第 08 节文档索引；交互含四步旅程、可点击架构 SVG（五视角 + 9 节点详情 + 键盘 Enter）、三个算法页签、8 张截图 masonry 画廊 + 灯箱（Esc 关闭）、复制命令。
 - 验证：headless Edge CDP（`deliverables/video_assets/test_intro.py`）走查 1440×1000 与 390×844、暗色模式：文档无横向溢出、8 张截图加载成功、架构筛选 / 节点点击 / 旅程 / 算法页签 / 灯箱开关 / 目录 scrollspy 全部通过、SVG 标签均在节点框内、控制台 0 error；同步 `docs/20-submission-intro.md`、`docs/README.md`、`docs/11-roadmap.md`。
+
+### 11.24 D27 Cloudflare Pages 迁移（2026-12-23）
+
+- 迁移：`wrangler@4.177.0 pages project create mujian --production-branch=main --force` 创建 Pages 项目，`pnpm deploy:cf` 以 `VITE_STATIC_DEMO=1` 构建并上传 `dist/`（30 个文件 / 14 MB，含 `404.html`），生产部署 `https://987beadc.mujian-8z4.pages.dev` / 项目域 `https://mujian-8z4.pages.dev`；绑定自定义域 `mujian.lokumi.cloud`（Pages API，状态 `active`，证书 `validation_data.status=active`），Cloudflare DNS CNAME `mujian.lokumi.cloud → mujian-8z4.pages.dev`（Proxied）。
+- 验证：`https://mujian.lokumi.cloud/intro.html` 308 → `/intro` 200（内容与本地一致），根路径 200、`submission/07-classroom.png` 200、`classroom-pack.html` 308 → `/classroom-pack`、HTTP 301 → HTTPS、未知路径 404；默认子域 `mujian-8z4.pages.dev` 同源。新增 `scripts/deploy-cf.mjs` 与 `pnpm deploy:cf`；同步 README、docs/14（方式 G）、docs/17、docs/20、docs/README。

@@ -6,7 +6,7 @@
 
 **主场景**：中小学语文 / 编剧课堂的**情景化教学互动教具**（结合课程思政）——输入一句古诗文、一段课文或一个主题（也可以是学生的一条日记笔记），现场生成三幕幕布剧：学生在门控选项里做价值判断，教师在导演视图里讲结构、角色与因果，最后导出结局海报与分享文案。课堂使用手册、三个课例与评价量规见 [docs/21-classroom-teaching.md](docs/21-classroom-teaching.md)。
 
-GitHub 仓库：**<https://github.com/Bronsan/mujian>** · 在线试玩（GitHub Pages 静态演示版）：**<https://mujian.lokumi.cloud>** · 种子直达：<https://mujian.lokumi.cloud/?demo=1>
+GitHub 仓库：**<https://github.com/Bronsan/mujian>** · 在线试玩（Cloudflare Pages 静态演示版，HTTPS）：**<https://mujian.lokumi.cloud>** · 种子直达：<https://mujian.lokumi.cloud/?demo=1>
 
 ### 评委快速通道（3 条命令，零 Key / 零网络）
 
@@ -19,7 +19,7 @@ pnpm demo   # 一键构建静态演示并打开 http://127.0.0.1:4173/?demo=1（
 - 自动验收：`pnpm verify`（typecheck → **396 项测试** → build → bundle 预算，约 40 秒）；完整版需要 Key 的路径单列在下方「10 分钟极速复现指南」。
 - 可打印课堂包：`public/classroom-pack.html`（三课例教案 / 思政落点 / 评价量规 / 学习单，浏览器打印为 PDF）；演进证据对照：[docs/22-evidence-map.md](docs/22-evidence-map.md)。
 
-> 在线域名由 GitHub Pages 托管前端静态站（构建时注入 `VITE_STATIC_DEMO=1`）：可直接玩**三部课堂实例剧本**（《岳阳楼记》《木兰诗》《论语·侍坐》，`?demo=1&seed=yueyang|mulan|shizuo`）与五部内置种子、导出海报；「一句话生成」的实时接口需要 Node 单进程服务，见 [部署](#部署) 与 [docs/14-deployment.md](docs/14-deployment.md)。
+> 在线域名由 Cloudflare Pages 托管前端静态站（构建时注入 `VITE_STATIC_DEMO=1`，HTTPS 已启用）：可直接玩**三部课堂实例剧本**（《岳阳楼记》《木兰诗》《论语·侍坐》，`?demo=1&seed=yueyang|mulan|shizuo`）与五部内置种子、导出海报；「一句话生成」的实时接口需要 Node 单进程服务，见 [部署](#部署) 与 [docs/14-deployment.md](docs/14-deployment.md)。
 
 输入一句古诗文 / 课文 / 主题（或一条自己的日记笔记），模型化身一个小剧组——读本、选角、分幕、写戏。你每做一个选择，下一幕按你的选择和状态**现场生成**；舞台用纸剧场风格的 SVG 实时布景，导演视图同步展示角色、状态与每一次生成的轨迹。三分钟演完一部三幕短剧，带走一张 1080×1440 的结局海报与可分享文案。
 
@@ -48,7 +48,7 @@ AI 已经会写故事，但写出来的是「文章」，不是「作品」。�
 - **纸剧场渲染**：模型只输出 `SceneSpec`（地点 / 时间 / 调色板 / 道具 / 氛围），前端用分层 SVG 确定性渲染——不发一次生图请求，风格统一、零等待、刷新不跳变。14 个地点预设（含岳阳楼 `pavilion`、洞庭湖 `lake`、边关 `frontier`、古厅堂 `hall` 四个课堂文史场景）、13 个道具符号、5 套调色 × 5 个时间 × 5 种氛围；天空光晕、大气雾、地面光池、双主光锥与暗角叠加出舞台纵深。5 套角色剪影各有**正面 / 背面两版**：说话人正面朝向观众（带五官与衣服正面线稿），其余角色背对观众（后脑、背缝、后领）；2026-12-16 重绘为修长比例、分层发束与服装结构，加入暗面 / 高光 / 投影；2026-12-18（D20）文史地点（岳阳楼 / 洞庭湖 / 边关 / 古厅堂）角色自动换古装（文士 / 官员 / 老者 / 少年 / 武士五套正背面 + 点睛层），五官随场景情绪微调并轻眨眼，室内夜间 / 雨天整体压暗布景，角色身后加径向暗场衬底。
 - **双视图**：舞台负责好看；导演视图（`D` 键或「导演」按钮）展示结构图、角色秘密、状态条与每次生成的耗时 / 模型 / 原始输出摘要，负责可信。
 - **永远演得完**：模型坏 JSON 自动修复一次；失败 / 超时重试后降级到内置种子剧本；断网直接进入种子演示（`?demo=1`），零网络完整演完三幕并导出海报；刷新可从 localStorage 恢复上一场。
-- **静态演示站**：GitHub Pages 构建注入 `VITE_STATIC_DEMO=1`；没有 Node 服务时点「开演」不请求模型，按前提关键词直接切到最贴近的内置剧目并提示（课堂实例篇名 / 名句 → 对应课堂剧本 `seed-yueyang` / `seed-mulan` / `seed-shizuo`，其余 → 五部种子）；八部剧目、导演视图、两套皮肤与海报都可用。
+- **静态演示站**：Cloudflare Pages（及 GitHub Pages 备用）构建注入 `VITE_STATIC_DEMO=1`；没有 Node 服务时点「开演」不请求模型，按前提关键词直接切到最贴近的内置剧目并提示（课堂实例篇名 / 名句 → 对应课堂剧本 `seed-yueyang` / `seed-mulan` / `seed-shizuo`，其余 → 五部种子）；八部剧目、导演视图、两套皮肤与海报都可用。
 - **两套皮肤**：纸剧场 `theatre`（默认，Ink & Ivory 编辑台视觉）与旧报纸 `newspaper`（报头外框、纸面舞台、翻页转场），以及 375px 移动端适配。
 - **Ink & Ivory 视觉**：参考 Winc（<https://winc.si>）的暖纸 `#f7f6f1` / 墨黑 `#1a1a18` / 克制橙配色、斜线 hatch 页边纹理、居中大字号宋体标题、胶囊按钮与编辑器窗口 chrome（仅借鉴设计语言，未使用其 GPL 代码或资源）；首页是浅色编辑台落地页——hero 下方先呈现主展示「课堂剧场」三课例卡与五步流程，再是附带的「自由创作台」窗口（真实种子舞台循环三幕、台词逐字打出 1.06s 步进光标），入场分层上浮、滚动渐进显现、卡片 hover 轻抬；舞台 / 排练 / 结局保持深色剧场，舞台等宽 HUD 与等宽小标签统一成套；每幕开场幕布拉开、首页顶栏下滑收起 / 上滑回来、工作台窗口指针微视差、种子行箭头微移与舞台顶栏 / 提示区入场（D15）。
 - **结局海报**：结局由状态判定原型、模型写收束；`html-to-image` 导出 1080×1440 PNG。
@@ -159,7 +159,7 @@ flowchart LR
 
 ```
 mujian/
-├─ .github/workflows/       # deploy-pages.yml：构建静态站并发布到 GitHub Pages
+├─ .github/workflows/       # deploy-pages.yml：构建静态站并发布到 GitHub Pages（备用）
 ├─ docs/                    # 设计文档（见下方索引）与截图 docs/assets/screenshots/
 ├─ public/                  # 字体子集（OFL）、纸纹、全息结局卡图集、holo、CNAME（自定义域）
 ├─ shared/                  # 前后端共用：schema.ts（zod）、constants.ts
@@ -203,12 +203,12 @@ mujian/
 | 6 | `pnpm verify` | typecheck → 396 项测试 → build → check:bundle，约 40 秒 |
 | 7 | `pnpm build && pnpm start` → `pnpm smoke http://127.0.0.1:8787` | 单进程同源托管 `dist/` + `/api`，7 项只读健康检查 |
 
-> 在线静态演示 <https://mujian.lokumi.cloud> 已部署（`VITE_STATIC_DEMO=1`，无需环境变量）；本机完整版实例 `http://127.0.0.1:8795` 由 `deploy/start-online.ps1` 启动。
+> 在线静态演示 <https://mujian.lokumi.cloud> 已部署在 **Cloudflare Pages**（项目 `mujian`，`mujian-8z4.pages.dev`，自定义域 HTTPS 已启用；`pnpm deploy:cf` 构建并发布，`VITE_STATIC_DEMO=1`，无需环境变量）；本机完整版实例 `http://127.0.0.1:8795` 由 `deploy/start-online.ps1` 启动。
 
 ## 国赛提交材料（2026-12-27 15:00 截止）
 
 - 提交表单填写与打包步骤：[docs/17-submission-guide.md](docs/17-submission-guide.md)
-- 在线作品介绍页（表单「作品介绍文档」可直接填）：**<https://mujian.lokumi.cloud/intro.html>**（HTTPS 证书签发前用 HTTP 访问；HTTPS 备用：<https://github.com/Bronsan/mujian/blob/main/docs/20-submission-intro.md>），源稿 `public/intro.html` / [docs/20-submission-intro.md](docs/20-submission-intro.md)。页面采用 LofiBot 架构设计页式编号目录 + 可交互架构图 / 分步旅程 / 核心算法页签 / 截图灯箱，完整对应比赛 7 项要求。
+- 在线作品介绍页（表单「作品介绍文档」可直接填）：**<https://mujian.lokumi.cloud/intro.html>**（HTTPS 已启用；备用：<https://github.com/Bronsan/mujian/blob/main/docs/20-submission-intro.md>），源稿 `public/intro.html` / [docs/20-submission-intro.md](docs/20-submission-intro.md)。页面采用 LofiBot 架构设计页式编号目录 + 可交互架构图 / 分步旅程 / 核心算法页签 / 截图灯箱，完整对应比赛 7 项要求。
 - 国赛技术文档（≤30 页）：[docs/19-national-tech-doc.md](docs/19-national-tech-doc.md)（PDF：`deliverables/mujian-national-tech-doc.pdf`，含安全 / 稳定 / 性能清单与证据索引 §11–§13）
 - 演进证据对照表（R1，34 行 commit ↔ 模块 ↔ Prompt 链 ↔ 验收）：[docs/22-evidence-map.md](docs/22-evidence-map.md)
 - 差距分析与整改清单（输入）：[docs/22-submission-gap-review.md](docs/22-submission-gap-review.md)
@@ -228,7 +228,8 @@ mujian/
 
 ## 部署
 
-- **在线静态演示（GitHub Pages）**：**<https://mujian.lokumi.cloud>** ← `Bronsan/mujian` 的 `main` 每次推送由 [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) 自动构建并发布（`VITE_STATIC_DEMO=1`；自定义域来自 `public/CNAME`）。仅托管前端：五部种子、导演视图、两套皮肤、海报保存可用，`/api/*` 实时生成不可用。
+- **在线静态演示（Cloudflare Pages，当前生产域）**：**<https://mujian.lokumi.cloud>**（HTTPS 已启用）← Cloudflare Pages 项目 `mujian`（`https://mujian-8z4.pages.dev`，生产分支 `main`）；Cloudflare DNS 的 `mujian` 记录为 `CNAME mujian-8z4.pages.dev`（Proxied / 橙色云）。本地部署：`pnpm deploy:cf`（以 `VITE_STATIC_DEMO=1` 构建并调用 Wrangler 上传 `dist/`，自动生成 `dist/404.html`；需先 `npx wrangler login` 或配置 `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`）。仅托管前端：8 部离线剧目、导演视图、两套皮肤、海报保存可用，`/api/*` 实时生成不可用。
+- **GitHub Pages（备用）**：[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) 仍在 `main` 推送后自动构建并发布到 GitHub Pages；如 Cloudflare 不可用，把 Cloudflare DNS 的 `mujian` CNAME 改回 `bronsan.github.io`（DNS only）即可切回。
 - **完整版（Node 单进程 + 实时生成）**：`pnpm build && pnpm start`（默认 `http://127.0.0.1:8787`）；本机线上实例由 `deploy/start-online.ps1` 启动在 `127.0.0.1:8795`（日志 `%LOCALAPPDATA%\mujian\`），Cloudflare Tunnel 配置保留在 `deploy/cloudflared.yml`，把 `mujian.lokumi.cloud` 的 CNAME 指回 Tunnel 即可让域名恢复完整版。
 - 任意 VPS / Docker：见 [`docs/14-deployment.md`](docs/14-deployment.md)（`Dockerfile`、`deploy/Caddyfile`、`deploy/mujian.service`、HTTPS 直连与反代两种方式、健康检查与冒烟脚本）。
 - Node 部署自检：`pnpm smoke https://<host>`。

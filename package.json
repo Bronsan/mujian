@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "concurrently -k -n web,api -c cyan,magenta \"vite\" \"tsx watch server/index.ts\"",
     "demo": "node scripts/demo.mjs",
+    "deploy:cf": "node scripts/deploy-cf.mjs",
     "dev:web": "vite",
     "dev:server": "tsx watch server/index.ts",
     "start": "tsx server/index.ts",

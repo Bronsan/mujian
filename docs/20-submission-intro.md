@@ -1,6 +1,6 @@
 # 20 · 作品介绍文档（在线页 Markdown 源稿）
 
-> 在线页：<https://mujian.lokumi.cloud/intro.html>（源码 `public/intro.html`，随 GitHub Pages 自动部署）。页面采用 **LofiBot 架构设计页**（<https://lofisu.github.io/LofiBot/design.html>）的编辑式版式：左侧 sticky 编号目录、760px 正文、自动编号章节、可点击架构图、分步旅程、算法页签、图片放大与暗色模式；仅参考版式结构，未复用其业务内容或代码。
+> 在线页：<https://mujian.lokumi.cloud/intro.html>（源码 `public/intro.html`，随 Cloudflare Pages 部署，`pnpm deploy:cf`；HTTPS 已启用）。页面采用 **LofiBot 架构设计页**（<https://lofisu.github.io/LofiBot/design.html>）的编辑式版式：左侧 sticky 编号目录、760px 正文、自动编号章节、可点击架构图、分步旅程、算法页签、图片放大与暗色模式；仅参考版式结构，未复用其业务内容或代码。
 > 以下内容对应提交表单「作品介绍文档」要求的 7 个方面，并附第 8 节文档索引，可直接粘贴到腾讯文档 / 飞书文档等在线文档平台生成链接，或直接提交在线页链接。
 
 ## （1）项目详情及使用方式
@@ -20,7 +20,7 @@
 
 **使用方式**
 
-1. 在线试玩（GitHub Pages 静态演示）：<https://mujian.lokumi.cloud> —— 首页课堂剧场可直接开演《岳阳楼记》《木兰诗》《论语·侍坐》三部课堂剧本（或 `?demo=1&seed=yueyang|mulan|shizuo` 直达），另有五部经典种子（`?demo=1&seed=zero|overtime|bus|desk|piano`）、导演视图、两套皮肤、海报直接可玩。
+1. 在线试玩（Cloudflare Pages 静态演示，HTTPS）：<https://mujian.lokumi.cloud> —— 首页课堂剧场可直接开演《岳阳楼记》《木兰诗》《论语·侍坐》三部课堂剧本（或 `?demo=1&seed=yueyang|mulan|shizuo` 直达），另有五部经典种子（`?demo=1&seed=zero|overtime|bus|desk|piano`）、导演视图、两套皮肤、海报直接可玩。
 2. 本地完整版（实时生成）：`git clone https://github.com/Bronsan/mujian && cd mujian && pnpm install --frozen-lockfile && cp .env.example .env`（填入自己的 `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL`）→ `pnpm dev` → 打开 <http://localhost:5173>。不想配置模型可直接运行 `pnpm demo`（零 Key / 零网络，构建静态演示并打开 `http://localhost:4173/?demo=1`）。
 3. 生产单进程：`pnpm build && pnpm start`（默认 `http://127.0.0.1:8787`，同源托管 `dist/` 与 `/api`）；`pnpm smoke <baseUrl>` 可做 7 项只读健康检查。
 4. 游玩：点击画面 / 空格推进对白，或按数字键 1–3 选择回应；按 `D` 或「导演」打开导演视图；舞台「朗读本句」使用浏览器 Web Speech；结局页点「保存海报」导出 PNG，或点「复制分享文案」一键分享。
@@ -66,7 +66,7 @@
 - **生成管线**：OpenAI 兼容协议 + SSE；zod 4 校验 + 一次修复 + 重试；状态与结局判定外置在 `src/engine/`；`LLM_MODEL` 等所有配置来自环境变量，`.env` 不入库。
 - **舞台渲染**：`SceneSpec → 分层 SVG`（天空 / 地点 / 道具 / 灯光 / 角色 / 特效 / 外框七层），确定性布局；14 个地点预设（含岳阳楼 / 洞庭湖 / 边关 / 古厅堂）、20 个道具（13 个专属符号）、5 套剪影正 / 背面两版（含暗面 / 高光 / 线稿 / 五官），文史地点自动换古装。
 - **课堂支持**：3 部可离线课堂剧本 + 5 部经典种子；导演视图课堂提示（讨论问题 / 课程思政点 / 课堂包链接）；可打印课堂包（教案 / 三幕结构 / 评价量规 / 学习单）；舞台朗读；结局页「选择回响」。
-- **安全与部署**：同源 `Content-Security-Policy`、`X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`、`X-Frame-Options: DENY`、`Permissions-Policy`、HTTPS 时 HSTS；服务器错误信息脱敏；GitHub Pages 静态站（`VITE_STATIC_DEMO=1`，自动部署工作流 + 自定义域 `mujian.lokumi.cloud`）；Node 单进程 + Dockerfile / Caddyfile / systemd / Cloudflare Tunnel 配置；`pnpm smoke` 健康检查。
+- **安全与部署**：同源 `Content-Security-Policy`、`X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`、`X-Frame-Options: DENY`、`Permissions-Policy`、HTTPS 时 HSTS；服务器错误信息脱敏；Cloudflare Pages 静态站（`VITE_STATIC_DEMO=1`，项目 `mujian` / `mujian-8z4.pages.dev` + 自定义域 `mujian.lokumi.cloud`，Proxied CNAME，HTTPS 已启用；GitHub Pages 为备用）；Node 单进程 + Dockerfile / Caddyfile / systemd / Cloudflare Tunnel 配置；`pnpm smoke` 健康检查。
 
 ## （5）项目相关的图片 / 照片
 

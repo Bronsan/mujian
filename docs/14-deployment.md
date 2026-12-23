@@ -89,7 +89,7 @@ curl http://127.0.0.1:8787/api/health
 
 ### 方式 E：本机 + Cloudflare Tunnel（完整 Node 版）
 
-本机完整版地址：`http://127.0.0.1:8795`；隧道配置把 `mujian.lokumi.cloud` 回源到本机 `127.0.0.1:8795`（Cloudflare 边缘终止 TLS）。**注意**：2026-12-15 起域名 `mujian.lokumi.cloud` 的 CNAME 已改为 GitHub Pages 静态站（方式 F）；如需域名重新指向完整版，把 Cloudflare DNS 的 `mujian` CNAME 改回 `527c0a18-3709-4d0d-8cd5-f6569780a5f7.cfargotunnel.com`（Proxied）即可。
+本机完整版地址：`http://127.0.0.1:8795`；隧道配置把 `mujian.lokumi.cloud` 回源到本机 `127.0.0.1:8795`（Cloudflare 边缘终止 TLS）。**注意**：2026-12-15 起域名 `mujian.lokumi.cloud` 指向静态站；2026-12-23 起 CNAME 改为 Cloudflare Pages（方式 G，`mujian-8z4.pages.dev`，Proxied）。如需域名重新指向完整版，把 Cloudflare DNS 的 `mujian` CNAME 改回 `527c0a18-3709-4d0d-8cd5-f6569780a5f7.cfargotunnel.com`（Proxied）即可。
 
 - **隧道**：`mujian`（UUID `527c0a18-3709-4d0d-8cd5-f6569780a5f7`），由 `cloudflared tunnel create mujian` 创建，凭据在 `~/.cloudflared/<UUID>.json`（不入库）；`cloudflared tunnel route dns mujian mujian.lokumi.cloud` 创建过 DNS CNAME（现已被方式 F 的静态站 CNAME 覆盖）。与既有 `lkm-blg` 隧道（`blog.lokumi.cloud`）相互独立，不共用配置。
 - **隧道配置**：[`deploy/cloudflared.yml`](../deploy/cloudflared.yml)——`mujian.lokumi.cloud → http://127.0.0.1:8795`，其余请求 `http_status:404`；校验命令 `cloudflared --config deploy/cloudflared.yml tunnel ingress validate`。
@@ -104,15 +104,25 @@ curl http://127.0.0.1:8787/api/health
 - **验证**：`pnpm smoke http://127.0.0.1:8795`（只读，不调模型）；隧道状态可用 `cloudflared tunnel info mujian` 查看。
 - **注意**：实例运行在当前这台电脑上，需保持开机联网；关机 / 重启后重新执行上面的脚本即可恢复。
 
-### 方式 F：GitHub Pages 静态演示站（当前自定义域）
+### 方式 F：GitHub Pages 静态演示站（备用）
 
-当前 **https://mujian.lokumi.cloud** 由 GitHub Pages 托管前端静态站（公开仓库 `Bronsan/mujian`）：
+GitHub Pages 仍托管前端静态站（公开仓库 `Bronsan/mujian`），2026-12-23 起自定义域切到 Cloudflare Pages（方式 G），本方式保留为备用：
 
 - **自动部署**：`.github/workflows/deploy-pages.yml` 在 `main` 推送（或手动 `workflow_dispatch`）后执行 `pnpm install --frozen-lockfile` → `pnpm build`（`VITE_STATIC_DEMO=1`）→ 复制 `dist/index.html` 为 `404.html`、写 `.nojekyll` → 发布到 GitHub Pages。构建结果在仓库 Actions → GitHub Pages 环境可查。构建产物同时包含在线作品介绍页 `/intro.html` 与 `/submission/*.png`（供国赛表单「作品介绍文档」在线链接使用）。
 - **静态模式**：`src/lib/static-mode.ts` 读取构建期变量 `VITE_STATIC_DEMO`；开启时首页显示「静态演示版」说明，点「开演」不请求 `/api/*`，按前提关键词 `matchSeedByPremise` 直接切到最贴近的内置种子并提示（`COPY.notices.staticDemo`）。种子设置入口、导演视图、两套皮肤、结局海报全部可用。实时生成需要部署 Node 单进程服务（方式 A–E）。
-- **自定义域**：Pages 设置里 `cname = mujian.lokumi.cloud`，`public/CNAME` 随构建产物写入；Cloudflare DNS 的 `mujian` 记录为 `CNAME bronsan.github.io`，**Proxy status = DNS only**（关闭橙色云，便于 GitHub 自动签发 Let's Encrypt 证书）。首次切换后证书签发需几分钟到数十分钟，期间 HTTP 可用、HTTPS 可能连接重置。
+- **自定义域（历史）**：GitHub Pages 的 `public/CNAME` 为 `mujian.lokumi.cloud`；如切回本方式，把 Cloudflare DNS 的 `mujian` 记录改为 `CNAME bronsan.github.io`，**Proxy status = DNS only**（关闭橙色云，便于 GitHub 签发 Let's Encrypt 证书）。
 - **保留的 Tunnel**：`deploy/cloudflared.yml` 与本机 `127.0.0.1:8795` 进程保留，用于完整版；把 DNS 改回 Tunnel CNAME 即可切回。
 - **验证**：`curl -I https://mujian.lokumi.cloud/`；页面引用 `assets/index-*.js`（静态构建 hash）；`/?demo=1&seed=zero` 可直接开演。
+
+### 方式 G：Cloudflare Pages 静态演示站（当前生产域，2026-12-23）
+
+当前 **https://mujian.lokumi.cloud** 由 Cloudflare Pages 托管前端静态站，解决国内不挂加速访问 GitHub Pages 不稳定的问题，并同时启用 HTTPS。
+
+- **项目**：Cloudflare Pages 项目 `mujian`，生产分支 `main`，默认子域 `https://mujian-8z4.pages.dev`；当前生产部署由 `pnpm deploy:cf` 上传。
+- **自定义域**：Cloudflare DNS（zone `lokumi.cloud`）中 `mujian` 记录为 `CNAME mujian-8z4.pages.dev`，**Proxied（橙色云）**；Pages 项目已绑定 `mujian.lokumi.cloud`，验证与证书状态均已 `active`；HTTP 自动 301 到 HTTPS。Cloudflare Pages 的 Pretty URLs 会将 `/intro.html` 308 到 `/intro`、`/classroom-pack.html` 308 到 `/classroom-pack`，静态资源与 `submission/*.png` 正常返回。
+- **部署命令**：`pnpm deploy:cf`（`scripts/deploy-cf.mjs`：`VITE_STATIC_DEMO=1 pnpm build` → 复制 `dist/index.html` 为 `dist/404.html` → `wrangler pages deploy dist --project-name=mujian --branch=main`）。首次需 `npx wrangler@4.177.0 login`，或在环境变量 / CI 中配置 `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`。
+- **回退**：Cloudflare DNS 的 `mujian` CNAME 改回 `bronsan.github.io`（DNS only）即切回 GitHub Pages（方式 F）；完整版 Tunnel 仍保留（方式 E）。
+- **验证**：`curl -IL https://mujian.lokumi.cloud/intro.html`（200，最终 `/intro`）；`curl -I https://mujian.lokumi.cloud/`；页面引用 `assets/index-*.js`；`/?demo=1&seed=zero` 可直接开演。
 
 ## 4. 健康检查与冒烟
 
