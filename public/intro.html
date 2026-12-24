@@ -233,6 +233,31 @@
   .foot .r { margin-left: auto; }
   .kbd { font-family: var(--mono); font-size: 11.5px; border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; background: var(--bg-2); color: var(--ink-2); }
 
+  /* 竖屏专用：分步列表与 HTML 架构流（桌面隐藏） */
+  .jmobile, .arch-m { display: none; }
+  .jstep { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; cursor: pointer; }
+  .jstep + .jstep { margin-top: 6px; }
+  .jstep .num { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--rule); display: inline-flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; color: var(--ink-3); flex: none; }
+  .jstep .txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .jstep .txt b { font-size: 14px; font-weight: 600; }
+  .jstep .txt small { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+  .jstep.cur { border-color: var(--accent); background: var(--accent-soft); }
+  .jstep.cur .num { border-color: var(--accent); color: var(--accent); }
+  .jstep.past .num { background: var(--ink-3); border-color: var(--ink-3); color: var(--bg); }
+  .jstep.future { opacity: .55; }
+  .arch-m { flex-direction: column; gap: 0; padding: 12px 14px 6px; }
+  .am-node { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; cursor: pointer; }
+  .am-node.soft { background: var(--bg-2); }
+  .am-k { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); display: block; line-height: 1.4; }
+  .am-t { font-size: 14px; font-weight: 600; display: block; line-height: 1.45; }
+  .am-s { font-size: 12px; color: var(--ink-3); display: block; margin-top: 1px; line-height: 1.5; }
+  .am-node.on, .am-node.sel { border-color: var(--accent); }
+  .am-node.sel { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
+  .arch-m.dim .am-node:not(.on):not(.sel) { opacity: .32; }
+  .am-arrow { text-align: center; color: var(--ink-3); font-size: 13px; line-height: 1; padding: 4px 0; }
+  .am-sep { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); margin: 10px 0 6px; }
+  .am-sep::before, .am-sep::after { content: ""; flex: 1; border-top: 1px dashed var(--rule); }
+
   @media (max-width: 960px) {
     .doc { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 28px; }
     .toc { position: static; max-height: none; border-bottom: 1px solid var(--rule); padding: 0 0 14px; margin-bottom: 8px; }
@@ -244,19 +269,80 @@
   }
   @media (max-width: 820px) {
     .wrap { padding: 0 20px; }
+    .nav .wrap { gap: 12px; }
     .nav .links { gap: 14px; font-size: 13px; }
     .nav .links .hide-sm { display: none; }
-    article > header h1 { font-size: 29px; }
-    article h2 { font-size: 22px; }
-    .docmeta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .doc { padding-top: 20px; }
+    .toc { padding-bottom: 10px; margin-bottom: 4px; }
+    article > header { padding-bottom: 22px; }
+    article > header h1 { font-size: 28px; line-height: 1.28; }
+    article > header .lede { font-size: 16px; line-height: 1.8; margin: 14px 0 18px; }
+    article h2 { font-size: 22px; gap: 10px; align-items: baseline; }
+    article section { padding-top: 42px; }
+    .docmeta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; }
     .toc ol { columns: 1; }
-    .row { grid-template-columns: 1fr; gap: 4px; }
+    .row { grid-template-columns: 1fr; gap: 4px; padding: 15px 0; }
     .steps3, .two, .algo-grid { grid-template-columns: 1fr; gap: 18px; }
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .gallery { columns: 1; }
-    .ifig-stage { padding: 10px 8px 4px; overflow-x: auto; }
-    .ifig-canvas svg, .jsvg { min-width: 560px; }
+    .ifig-bar { padding: 8px 10px; gap: 6px 8px; }
+    .ifig-bar .hint { display: none; }
+    .tbtn, .seg button { padding: 6px 11px; min-height: 34px; }
+    .ifig-stage { padding: 10px 8px 4px; overflow: visible; }
+    .ifig-canvas svg { width: 100%; }
     .ifig-panel { padding: 12px 14px 14px; }
+    .ifig-panel h4 { font-size: 15px; }
+    .ifig-panel p { font-size: 14px; }
+    .actions .button { flex: 1 1 calc(50% - 5px); text-align: center; padding: 9px 10px; }
+    .banner { margin-top: 20px; }
+    .banner figcaption { font-size: 12px; }
+  }
+  @media (max-width: 700px) {
+    .journey-desktop, .arch-desktop { display: none; }
+    .jmobile { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 4px; }
+    .arch-m { display: flex; }
+    .algo-tabs { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 4px 0 12px; }
+    .algo-tabs button { width: 100%; text-align: left; border: 1px solid var(--rule); border-radius: 6px; padding: 9px 12px; background: var(--bg); }
+    .algo-tabs button.on { border-color: var(--accent); background: var(--accent-soft); }
+    .algo-card { padding: 12px 13px; }
+    .algo-card h4 { font-size: 14px; }
+    .algo-card pre { font-size: 11.5px; padding: 10px 11px; }
+    .kv, .kv tbody, .kv tr, .kv td { display: block; width: 100%; }
+    .kv tr { border-bottom: 1px solid var(--rule); padding: 10px 0; }
+    .kv tr:first-child { border-top: 1px solid var(--rule); }
+    .kv td { border: 0; padding: 0; }
+    .kv td:first-child, .kv.mini td:first-child { width: auto; padding: 0 0 3px; font-size: 11.5px; color: var(--ink-3); }
+    .kv tr:first-child td { border-top: 0; }
+    .kv td:last-child { font-size: 14px; line-height: 1.75; }
+    .kv.mini td { padding: 0; font-size: 13.5px; }
+    .kv.mini td:first-child { padding-bottom: 3px; }
+    .t-wrap { overflow: visible; }
+    table.t, table.t tbody, table.t tr, table.t td { display: block; width: 100%; }
+    table.t thead { display: none; }
+    table.t tr { border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; background: var(--bg); }
+    table.t tr:last-child { margin-bottom: 0; }
+    table.t td { border: 0; padding: 5px 0; display: block; font-size: 13.5px; line-height: 1.7; }
+    table.t td::before { content: attr(data-label); display: block; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); line-height: 1.45; margin-bottom: 1px; }
+    table.t td:first-child { color: var(--ink); font-weight: 600; }
+    table.t td code { word-break: break-word; }
+    pre { font-size: 12px; padding: 13px 12px; }
+    .copy { top: 6px; right: 6px; }
+    .note { padding-left: 13px; }
+    .ref { padding: 12px 13px; }
+  }
+  @media (max-width: 560px) {
+    .docmeta { grid-template-columns: 1fr; gap: 7px; }
+    .docmeta div { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+    .docmeta dt { margin: 0; padding-top: 2px; }
+    .stats { gap: 8px; }
+    .stat { padding: 10px 11px; }
+    .stat b { font-size: 19px; }
+    .stat span { font-size: 11.5px; }
+  }
+  @media (max-width: 380px) {
+    .wordmark em { display: none; }
+    .nav .links { gap: 10px; }
+    article > header h1 { font-size: 26px; }
   }
   @media print {
     .nav, .toc, .actions, .copy, .ifig-bar, .algo-tabs, .lightbox { display: none !important; }
@@ -340,7 +426,7 @@
           <span class="grow"></span>
           <span class="dots" id="jDots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="ifig-stage ifig-canvas">
+        <div class="ifig-stage ifig-canvas journey-desktop">
           <svg class="jsvg" viewBox="0 0 720 160" role="img" aria-label="一条选择的旅程：选课例、生成与校验、舞台与门控、结局与成果">
             <g class="jn" data-step="0" tabindex="0" role="button" aria-label="第一步：选课例或写前提">
               <rect x="14" y="34" width="154" height="76" rx="5"></rect>
@@ -372,6 +458,12 @@
               <text class="s" x="588" y="84">海报 · 课堂包</text>
             </g>
           </svg>
+        </div>
+        <div class="jmobile" id="jMobile" role="group" aria-label="一条选择的旅程步骤">
+          <button type="button" class="jstep" data-step="0"><span class="num">01</span><span class="txt"><b>选课例 / 写前提</b><small>3 个课例 · 任意前提</small></span></button>
+          <button type="button" class="jstep" data-step="1"><span class="num">02</span><span class="txt"><b>生成与校验</b><small>五阶段 + zod 校验</small></span></button>
+          <button type="button" class="jstep" data-step="2"><span class="num">03</span><span class="txt"><b>舞台与门控</b><small>信任 62 · 真相 68</small></span></button>
+          <button type="button" class="jstep" data-step="3"><span class="num">04</span><span class="txt"><b>结局与成果</b><small>海报 · 课堂包</small></span></button>
         </div>
         <div class="ifig-panel" id="jPanel" aria-live="polite"></div>
       </figure>
@@ -429,10 +521,10 @@ pnpm verify            # typecheck → 33 文件 / 396 项测试 → build → b
         <table class="t">
           <thead><tr><th>核心迭代</th><th>真实 Prompt 摘要</th><th>AI 修改与修复</th><th>可复核证据</th></tr></thead>
           <tbody>
-            <tr><td>纸剧场与角色（D4 / D10 / D11）</td><td>「开始做 D4 吧…」「优化角色的模型，分清角色的正面背面再画…」</td><td>SceneSpec → 七层 SVG 确定性布局；正 / 背面剪影与 <code>data-facing</code>；节点数 &lt; 300 回归</td><td><code>render-scene.test.tsx</code>；<code>bd7d562</code> / <code>4357fed</code></td></tr>
-            <tr><td>首页改版与真实修 Bug（D12 / D16）</td><td>「首页界面排版有问题…」→ 截图「没修好」</td><td>定位 <code>user-select</code> 挡不住 Ctrl+A 与 600px 宽度下限；补捕获阶段守卫、<code>100dvh</code> 画幅公式与紧凑模式</td><td>960×727 / 768×582 等视口复测；<code>682681f</code></td></tr>
-            <tr><td>课堂剧场成片（D17–D19）</td><td>评审补痛点叙事 → 「把课堂实例作为主要展示」→ 「植入了，那你得做出展示的啊」</td><td>三部可离线课堂剧本 + 四个文史场景 + 首页真实 <code>Scene</code> 舞台预览与静态直达</td><td><code>seed-paths.test.ts</code> / <code>static-demo.test.ts</code>；<code>f8c1333</code> / <code>f4ecbcc</code></td></tr>
-            <tr><td>调研驱动迭代（D22 / D23）</td><td>「查询同类型项目…总结成 md 结合 md 分析项目并迭代」</td><td>真实流式阶段 + 可读草稿；后果文字胶囊与门控阈值；页签键盘；舞台朗读；选择回响；导演视图课堂提示</td><td><code>docs/23</code>–<code>docs/25</code>；<code>88786c1</code> / <code>c5ee183</code></td></tr>
+            <tr><td data-label="核心迭代">纸剧场与角色（D4 / D10 / D11）</td><td data-label="真实 Prompt 摘要">「开始做 D4 吧…」「优化角色的模型，分清角色的正面背面再画…」</td><td data-label="AI 修改与修复">SceneSpec → 七层 SVG 确定性布局；正 / 背面剪影与 <code>data-facing</code>；节点数 &lt; 300 回归</td><td data-label="可复核证据"><code>render-scene.test.tsx</code>；<code>bd7d562</code> / <code>4357fed</code></td></tr>
+            <tr><td data-label="核心迭代">首页改版与真实修 Bug（D12 / D16）</td><td data-label="真实 Prompt 摘要">「首页界面排版有问题…」→ 截图「没修好」</td><td data-label="AI 修改与修复">定位 <code>user-select</code> 挡不住 Ctrl+A 与 600px 宽度下限；补捕获阶段守卫、<code>100dvh</code> 画幅公式与紧凑模式</td><td data-label="可复核证据">960×727 / 768×582 等视口复测；<code>682681f</code></td></tr>
+            <tr><td data-label="核心迭代">课堂剧场成片（D17–D19）</td><td data-label="真实 Prompt 摘要">评审补痛点叙事 → 「把课堂实例作为主要展示」→ 「植入了，那你得做出展示的啊」</td><td data-label="AI 修改与修复">三部可离线课堂剧本 + 四个文史场景 + 首页真实 <code>Scene</code> 舞台预览与静态直达</td><td data-label="可复核证据"><code>seed-paths.test.ts</code> / <code>static-demo.test.ts</code>；<code>f8c1333</code> / <code>f4ecbcc</code></td></tr>
+            <tr><td data-label="核心迭代">调研驱动迭代（D22 / D23）</td><td data-label="真实 Prompt 摘要">「查询同类型项目…总结成 md 结合 md 分析项目并迭代」</td><td data-label="AI 修改与修复">真实流式阶段 + 可读草稿；后果文字胶囊与门控阈值；页签键盘；舞台朗读；选择回响；导演视图课堂提示</td><td data-label="可复核证据"><code>docs/23</code>–<code>docs/25</code>；<code>88786c1</code> / <code>c5ee183</code></td></tr>
           </tbody>
         </table>
       </div>
@@ -456,7 +548,7 @@ pnpm verify            # typecheck → 33 文件 / 396 项测试 → build → b
           <span class="grow"></span>
           <span class="hint">点击方块 / 键盘 Enter 查看职责</span>
         </div>
-        <div class="ifig-stage ifig-canvas">
+        <div class="ifig-stage ifig-canvas arch-desktop">
           <svg class="dg" id="archSvg" viewBox="0 0 720 420" role="img" aria-label="幕间整体架构：输入、五阶段生成、zod 校验、确定性引擎、SceneSpec、纸剧场 SVG、舞台互动、成果、离线剧目">
             <text class="gl" x="20" y="16">一条前提 / 一个课堂实例的旅程</text>
             <g class="nd" data-node="input" tabindex="0" role="button" aria-label="输入">
@@ -541,6 +633,7 @@ pnpm verify            # typecheck → 33 文件 / 396 项测试 → build → b
             </g>
           </svg>
         </div>
+        <div class="arch-m" id="archM" role="group" aria-label="整体架构移动视图"></div>
         <div class="ifig-panel" id="archPanel" aria-live="polite"></div>
       </figure>
 
@@ -631,7 +724,7 @@ svg = Sky + Backdrop + Props + Light + Characters + FX + Frame
         <tr><td>纸剧场渲染</td><td>分层 SVG 七层；14 地点预设（含岳阳楼 / 洞庭湖 / 边关 / 古厅堂）、13 个专属道具符号、5 套剪影正 / 背面、古装与情绪表情、室内夜间压暗、角色衬底。</td></tr>
         <tr><td>课堂支持</td><td>3 部可离线课堂剧本（《岳阳楼记》《木兰诗》《论语·侍坐》，各三幕四结局）+ 5 部经典种子；导演视图课堂提示（当前幕讨论问题 / 思政点 / 课堂包链接）；可打印课堂包（教案 / 三幕结构 / 评价量规 / 学习单）；舞台朗读（Web Speech）。</td></tr>
         <tr><td>安全与可靠性</td><td>同源 CSP、<code>X-Content-Type-Options: nosniff</code>、<code>Referrer-Policy: no-referrer</code>、<code>X-Frame-Options: DENY</code>、<code>Permissions-Policy</code>、HTTPS 时 HSTS；错误信息脱敏；<code>pnpm audit --prod</code> 0 漏洞（zod 4.6.7 / @hono/node-server 2.1.13）。</td></tr>
-        <tr><td>部署与复现</td><td>GitHub Pages 静态演示（<code>VITE_STATIC_DEMO=1</code> + 自定义域）与 Node 单进程完整版；<code>pnpm demo</code> 零 Key 本地构建静态演示；<code>pnpm verify</code> 一键验收；<code>pnpm doc:pdf</code> 导出技术文档 PDF；Dockerfile / Caddyfile / systemd / Cloudflare Tunnel 配置齐备。</td></tr>
+        <tr><td>部署与复现</td><td>Cloudflare Pages 静态演示（<code>VITE_STATIC_DEMO=1</code> + 自定义域，HTTPS 已启用；<code>pnpm deploy:cf</code>，GitHub Pages 备用）与 Node 单进程完整版；<code>pnpm demo</code> 零 Key 本地构建静态演示；<code>pnpm verify</code> 一键验收；<code>pnpm doc:pdf</code> 导出技术文档 PDF；Dockerfile / Caddyfile / systemd / Cloudflare Tunnel 配置齐备。</td></tr>
       </table>
     </section>
 
@@ -738,19 +831,46 @@ svg = Sky + Backdrop + Props + Light + Characters + FX + Frame
   var archBtns = Array.prototype.slice.call(document.querySelectorAll('#archSeg button'));
   var archNodes = Array.prototype.slice.call(document.querySelectorAll('#archSvg .nd'));
   var archEdges = Array.prototype.slice.call(document.querySelectorAll('#archSvg .eg'));
+  var archM = document.getElementById('archM');
+  var ARCH_M = [
+    { id: 'input', k: 'INPUT · 输入', t: '一句前提 / 课例', s: '≤ 120 字 · 3 个课堂课例' },
+    { id: 'gen', k: 'GENERATION · 生成', t: '五阶段生成', s: 'brief → cast → outline → act → ending' },
+    { id: 'zod', k: 'VALIDATION · 校验', t: 'zod 校验与修复', s: '修复 → 重试' },
+    { id: 'engine', k: 'ENGINE · 确定性引擎', t: '状态机 / 门控 / 结局', s: '17 条路径 · 四结局' },
+    { id: 'spec', k: 'SCENESPEC · 场景规格', t: 'SceneSpec', s: 'location / time / palette / props' },
+    { id: 'svg', k: 'RENDER · 纸剧场', t: '七层确定性 SVG', s: '14 地点 · 20 道具 · 5 套剪影' },
+    { id: 'stage', k: 'STAGE · 舞台互动', t: '点击推进 / 选择 / 门控', s: '后果胶囊 · 火漆印 · 朗读' },
+    { id: 'ending', k: 'OUTPUT · 成果', t: '结局与成果', s: '选择回响 · 海报 · 课堂包' },
+    { id: 'fallback', k: 'FALLBACK · 兜底', t: '8 部离线剧目', s: '失败 / 超时 / 断网永不空白', soft: true }
+  ];
+  archM.innerHTML = ARCH_M.map(function (item, i) {
+    var sep = '';
+    if (i > 0) sep = item.id === 'fallback' ? '<div class="am-sep">失败 / 超时 / 断网时</div>' : '<div class="am-arrow" aria-hidden="true">↓</div>';
+    return sep + '<button type="button" class="am-node' + (item.soft ? ' soft' : '') + '" data-node="' + item.id + '"><span><span class="am-k">' + item.k + '</span><span class="am-t">' + item.t + '</span><span class="am-s">' + item.s + '</span></span></button>';
+  }).join('');
+  var archMButtons = Array.prototype.slice.call(archM.querySelectorAll('.am-node'));
+  function archMNode(id) { return archM.querySelector('.am-node[data-node="' + id + '"]'); }
   function archPanelHtml(k, t, p, tags) {
     return '<div class="k">' + k + '</div><h4>' + t + '</h4><p>' + p + '</p>' + (tags ? '<p class="hint">' + tags + '</p>' : '');
   }
   function archClear() {
     archNodes.forEach(function (n) { n.classList.remove('on', 'sel'); });
+    archMButtons.forEach(function (n) { n.classList.remove('on', 'sel'); });
     archEdges.forEach(function (e) { e.classList.remove('on'); });
     archSvg.classList.remove('dim');
+    archM.classList.remove('dim');
+  }
+  function archMark(id, cls) {
+    var n = archSvg.querySelector('.nd[data-node="' + id + '"]');
+    if (n) n.classList.add(cls);
+    var m = archMNode(id);
+    if (m) m.classList.add(cls);
   }
   function archReset(group) {
     var g = ARCH_GROUPS[group || 'all'];
     archClear();
     if (group && group !== 'all') {
-      g.nodes.forEach(function (id) { var n = archSvg.querySelector('.nd[data-node="' + id + '"]'); if (n) n.classList.add('on'); });
+      g.nodes.forEach(function (id) { archMark(id, 'on'); });
       archEdges.forEach(function (e) { if (g.nodes.indexOf(e.getAttribute('data-from')) >= 0 && g.nodes.indexOf(e.getAttribute('data-to')) >= 0) e.classList.add('on'); });
     }
     archPanel.innerHTML = archPanelHtml(g.k, g.t, g.p, '');
@@ -760,8 +880,9 @@ svg = Sky + Backdrop + Props + Light + Characters + FX + Frame
     if (!ARCH[id]) return;
     archClear();
     archSvg.classList.add('dim');
-    var node = archSvg.querySelector('.nd[data-node="' + id + '"]');
-    if (node) { node.classList.add('sel'); node.classList.add('on'); }
+    archM.classList.add('dim');
+    archMark(id, 'sel');
+    archMark(id, 'on');
     archEdges.forEach(function (e) { if (e.getAttribute('data-from') === id || e.getAttribute('data-to') === id) e.classList.add('on'); });
     var d = ARCH[id];
     archPanel.innerHTML = archPanelHtml(d.k, d.t, d.p, d.tags);
@@ -770,6 +891,9 @@ svg = Sky + Backdrop + Props + Light + Characters + FX + Frame
   archNodes.forEach(function (n) {
     n.addEventListener('click', function (ev) { ev.stopPropagation(); archSelect(n.getAttribute('data-node')); });
     n.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); archSelect(n.getAttribute('data-node')); } });
+  });
+  archMButtons.forEach(function (n) {
+    n.addEventListener('click', function () { archSelect(n.getAttribute('data-node')); });
   });
   archBtns.forEach(function (b) { b.addEventListener('click', function () { archReset(b.getAttribute('data-arch')); }); });
   archSvg.addEventListener('click', function (ev) { if (!ev.target.closest('.nd')) archReset('all'); });
@@ -783,6 +907,7 @@ svg = Sky + Backdrop + Props + Light + Characters + FX + Frame
     { k: 'STEP 04 · 结局与成果', t: '状态判定结局，带走海报与课堂包', p: '结局由三个状态按优先级判定（压力 ≥ 75 崩解 → 信任 ≥ 65 且真相 ≥ 60 坦白 → 真相 ≥ 65 未寄出的信 → 余温），不是随机抽；结局页「选择回响」复盘三次选择与状态增减；可导出 1080×1440 海报、复制分享文案，并打开可打印课堂包（教案 / 三量规 / 学习单）。', tags: '选择回响 · 1080×1440 海报 · A4 课堂包' }
   ];
   var jSvg = document.querySelector('.jsvg');
+  var jMob = Array.prototype.slice.call(document.querySelectorAll('#jMobile .jstep'));
   var jPanel = document.getElementById('jPanel');
   var jDots = document.getElementById('jDots');
   var jPrev = document.getElementById('jPrev'), jNext = document.getElementById('jNext'), jReset = document.getElementById('jReset');
@@ -801,6 +926,12 @@ svg = Sky + Backdrop + Props + Light + Characters + FX + Frame
       e.classList.toggle('past', from < jStep);
       e.classList.toggle('cur', from === jStep);
     });
+    jMob.forEach(function (n, i) {
+      n.classList.toggle('cur', i === jStep);
+      n.classList.toggle('past', i < jStep);
+      n.classList.toggle('future', i > jStep);
+      if (i === jStep) n.setAttribute('aria-current', 'step'); else n.removeAttribute('aria-current');
+    });
     Array.prototype.forEach.call(jDots.children, function (dot, i) {
       dot.className = i === jStep ? 'cur' : i < jStep ? 'done' : '';
     });
@@ -813,6 +944,9 @@ svg = Sky + Backdrop + Props + Light + Characters + FX + Frame
   Array.prototype.forEach.call(jSvg.querySelectorAll('.jn'), function (n) {
     n.addEventListener('click', function () { jStep = Number(n.getAttribute('data-step')); renderJourney(); });
     n.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); jStep = Number(n.getAttribute('data-step')); renderJourney(); } });
+  });
+  jMob.forEach(function (n) {
+    n.addEventListener('click', function () { jStep = Number(n.getAttribute('data-step')); renderJourney(); });
   });
   renderJourney();
 

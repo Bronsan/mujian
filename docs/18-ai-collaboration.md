@@ -156,4 +156,5 @@
 
 > 追加（2026-12-23，D26 作品介绍页重设计）：作者提供 LofiBot 架构设计页 <https://lofisu.github.io/LofiBot/design.html>，要求据此并按比赛要求修改介绍页。AI 先抓取参考页结构与样式（单强调色 + 细线 + 左侧 sticky 编号目录 + 760px 正文 + 可点击架构图 + 分步旅程 + 参考清单），再重写 `public/intro.html`：保持比赛 7 项要求原序与全部真实指标，新增四步旅程、五视角可点击架构 SVG、三个核心算法页签、截图 masonry 画廊 + 灯箱与暗色模式；随后用 headless Edge CDP 检查桌面 / 移动 / 暗色布局与全部交互，修复移动端横向溢出（灯箱空 `src`）、SVG 文字碰边、算法代码块溢出与画廊留白；并同步 `docs/20-submission-intro.md` 与文档索引。
 
+> 追加（2026-12-24，D28 介绍页竖屏适配）：作者指出线上 `/intro` 竖屏未适配。AI 用 headless Edge 在 390×844 复现，发现旅程与架构 SVG 被 `min-width:560px` 横向裁切、AI 协同表列宽挤压；补救为 ≤700px 的纵向分步列表与 HTML 架构卡片流（与桌面筛选 / 选中双向同步）、对比表卡片化、键值表堆叠、`docmeta` 单列，并在 320 / 375 / 390 / 430px 视口验证零横向溢出、交互与桌面回归均通过。
 > 追加（2026-12-23，D27 Cloudflare Pages 迁移）：作者反馈「不挂加速打不开 GitHub Pages」，要求迁移到 Cloudflare Pages。AI 检查后确认域名 `lokumi.cloud` 托管于 Cloudflare（zone `9c26faa5f892d972b5e9170c4f9b11be`），经 Wrangler OAuth 登录创建 Pages 项目 `mujian` 并部署静态演示构建；再经 Cloudflare CLI 授权取得 DNS 编辑权限，把 `mujian` CNAME 从 `bronsan.github.io` 改为 `mujian-8z4.pages.dev`（Proxied），自定义域验证与证书均激活；新增 `pnpm deploy:cf` 与 docs/14 方式 G，保留 GitHub Pages / Tunnel 回退路径。

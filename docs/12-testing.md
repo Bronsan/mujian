@@ -353,3 +353,9 @@
 
 - 迁移：`wrangler@4.177.0 pages project create mujian --production-branch=main --force` 创建 Pages 项目，`pnpm deploy:cf` 以 `VITE_STATIC_DEMO=1` 构建并上传 `dist/`（30 个文件 / 14 MB，含 `404.html`），生产部署 `https://987beadc.mujian-8z4.pages.dev` / 项目域 `https://mujian-8z4.pages.dev`；绑定自定义域 `mujian.lokumi.cloud`（Pages API，状态 `active`，证书 `validation_data.status=active`），Cloudflare DNS CNAME `mujian.lokumi.cloud → mujian-8z4.pages.dev`（Proxied）。
 - 验证：`https://mujian.lokumi.cloud/intro.html` 308 → `/intro` 200（内容与本地一致），根路径 200、`submission/07-classroom.png` 200、`classroom-pack.html` 308 → `/classroom-pack`、HTTP 301 → HTTPS、未知路径 404；默认子域 `mujian-8z4.pages.dev` 同源。新增 `scripts/deploy-cf.mjs` 与 `pnpm deploy:cf`；同步 README、docs/14（方式 G）、docs/17、docs/20、docs/README。
+
+### 11.25 D28 介绍页竖屏适配（2026-12-24）
+
+- 问题：线上 `/intro` 竖屏下 `.jsvg` / `#archSvg` 因 `min-width:560px` 被横向裁切，AI 协同表在窄屏挤压。
+- 修复：`public/intro.html` 增加 `.jmobile` 四步纵向列表与 `#archM` 九节点 HTML 架构卡片流（随筛选 / 选择与 `#archPanel` 同步），`table.t td[data-label]` 卡片化，`.kv` 堆叠，`docmeta` 单列；≤700px 隐藏桌面 SVG；触控按钮 34px+。
+- 验证：`deliverables/video_assets/test_intro_mobile.py` 走查 320 / 375 / 390 / 430px：无横向溢出、无越界元素；旅程点击、架构视角筛选、节点点击、桌面→移动同步、算法页签、灯箱开关均通过，控制台 0 error；`test_intro.py` 桌面 1440px 回归通过。

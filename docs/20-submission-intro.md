@@ -1,6 +1,6 @@
 # 20 · 作品介绍文档（在线页 Markdown 源稿）
 
-> 在线页：<https://mujian.lokumi.cloud/intro.html>（源码 `public/intro.html`，随 Cloudflare Pages 部署，`pnpm deploy:cf`；HTTPS 已启用）。页面采用 **LofiBot 架构设计页**（<https://lofisu.github.io/LofiBot/design.html>）的编辑式版式：左侧 sticky 编号目录、760px 正文、自动编号章节、可点击架构图、分步旅程、算法页签、图片放大与暗色模式；仅参考版式结构，未复用其业务内容或代码。
+> 在线页：<https://mujian.lokumi.cloud/intro.html>（源码 `public/intro.html`，随 Cloudflare Pages 部署，`pnpm deploy:cf`；HTTPS 已启用）。页面采用 **LofiBot 架构设计页**（<https://lofisu.github.io/LofiBot/design.html>）的编辑式版式：左侧 sticky 编号目录、760px 正文、自动编号章节、可点击架构图、分步旅程、算法页签、图片放大与暗色模式；**竖屏适配**（≤700px：旅程与架构图切换为纵向卡片流，对比表转为卡片，算法页签纵向排列，`docmeta` 单列，320–430px 实测零横向溢出）；仅参考版式结构，未复用其业务内容或代码。
 > 以下内容对应提交表单「作品介绍文档」要求的 7 个方面，并附第 8 节文档索引，可直接粘贴到腾讯文档 / 飞书文档等在线文档平台生成链接，或直接提交在线页链接。
 
 ## （1）项目详情及使用方式
